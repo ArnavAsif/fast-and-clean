@@ -1,0 +1,1929 @@
+<section
+  class="baf-section"
+  id="baf-{{ section.id }}"
+  style="
+    --baf-bg: {{ section.settings.background_color }};
+    --baf-accent: {{ section.settings.accent_color }};
+    --baf-primary: {{ section.settings.primary_color }};
+    --baf-heading-color: {{ section.settings.heading_color }};
+    --baf-text-color: {{ section.settings.text_color }};
+    --baf-pt: {{ section.settings.padding_top }}px;
+    --baf-pb: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="baf-container">
+
+    {%- comment %} ══ HEADER ══ {%- endcomment %}
+    {%- if section.settings.show_header -%}
+      <div class="baf-header">
+
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="baf-eyebrow baf-fade" style="--d:0s;">
+            <span class="baf-eyebrow__dot" aria-hidden="true"></span>
+            <span class="baf-eyebrow__text">{{ section.settings.eyebrow }}</span>
+            <span class="baf-eyebrow__dot" aria-hidden="true"></span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="baf-heading baf-fade" style="--d:0.08s; font-size:{{ section.settings.heading_size }}px;">
+            {%- if section.settings.heading_highlight != blank -%}
+              {%- assign hl   = section.settings.heading_highlight -%}
+              {%- assign full = section.settings.heading -%}
+              {%- if full contains hl -%}
+                {{ full | split: hl | first }}<span class="baf-heading__hl">{{ hl }}</span>{{ full | split: hl | last }}
+              {%- else -%}
+                {{ full }}
+              {%- endif -%}
+            {%- else -%}
+              {{ section.settings.heading }}
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.subheading != blank -%}
+          <p class="baf-subheading baf-fade" style="--d:0.14s;">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+
+        {%- comment %} Case counter {%- endcomment %}
+        {%- assign total_cases = section.blocks | where: "type", "case_slide" | size -%}
+        {%- if total_cases > 0 -%}
+          <div class="baf-case-count baf-fade" style="--d:0.2s;" aria-label="{{ total_cases }} casi reali">
+            <span class="baf-case-count__number">{{ total_cases }}</span>
+            <span class="baf-case-count__label">{{ section.settings.case_count_label | default: 'Casi Reali Documentati' }}</span>
+          </div>
+        {%- endif -%}
+
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ══ GALLERY TABS (case selector) ══ {%- endcomment %}
+    {%- assign cases = section.blocks | where: "type", "case_slide" -%}
+    {%- if cases.size > 1 -%}
+      <div
+        class="baf-tabs baf-fade"
+        style="--d:0.24s;"
+        role="tablist"
+        aria-label="Seleziona caso"
+        id="baf-tabs-{{ section.id }}"
+      >
+        {%- for block in cases -%}
+          <button
+            class="baf-tab{% if forloop.first %} baf-tab--active{% endif %}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="baf-slide-{{ section.id }}-{{ forloop.index0 }}"
+            data-index="{{ forloop.index0 }}"
+            id="baf-tab-{{ section.id }}-{{ forloop.index0 }}"
+          >
+            <span class="baf-tab__num">{{ forloop.index }}</span>
+            <span class="baf-tab__label">{{ block.settings.location | default: 'Caso' | append: ' ' | append: forloop.index }}</span>
+            {%- if block.settings.room_type != blank -%}
+              <span class="baf-tab__room">{{ block.settings.room_type }}</span>
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ══ SLIDES WRAPPER ══ {%- endcomment %}
+    <div
+      class="baf-slides-wrap baf-fade"
+      style="--d:0.3s;"
+      id="baf-slides-{{ section.id }}"
+    >
+
+      {%- for block in cases -%}
+        <div
+          class="baf-slide{% if forloop.first %} baf-slide--active{% endif %}"
+          id="baf-slide-{{ section.id }}-{{ forloop.index0 }}"
+          role="tabpanel"
+          aria-labelledby="baf-tab-{{ section.id }}-{{ forloop.index0 }}"
+          aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+          data-index="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+
+          <div class="baf-layout">
+
+            {%- comment %} ── DRAG SLIDER ── {%- endcomment %}
+            <div class="baf-slider-wrap">
+
+              {%- comment %} CLIENT PROOF LABEL {%- endcomment %}
+              <div class="baf-proof-label" aria-hidden="true">
+                <span class="baf-proof-label__dot"></span>
+                <span>{{ section.settings.proof_label | default: 'Casa Reale del Cliente' }}</span>
+              </div>
+
+              {%- comment %} Swipe hint {%- endcomment %}
+              <div class="baf-swipe-hint" aria-hidden="true" id="baf-hint-{{ section.id }}-{{ forloop.index0 }}">
+                <span class="baf-swipe-hint__arrow baf-swipe-hint__arrow--left">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="baf-swipe-hint__icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 8V5.5C7 4.672 7.672 4 8.5 4C9.328 4 10 4.672 10 5.5V8M10 7.5C10 6.672 10.672 6 11.5 6C12.328 6 13 6.672 13 7.5V9M13 8.5C13 7.672 13.672 7 14.5 7C15.328 7 16 7.672 16 8.5V12C16 14.209 14.209 16 12 16H10C8.667 16 7.5 15.333 6.8 14.3L4.2 10.7C3.8 10.1 4 9.3 4.6 8.9C5.2 8.5 6 8.7 6.4 9.3L7 10.2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="baf-swipe-hint__arrow baf-swipe-hint__arrow--right">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M5 2L10 7L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="baf-swipe-hint__text">Trascina per confrontare</span>
+              </div>
+
+              {%- comment %} DRAG SLIDER COMPONENT {%- endcomment %}
+              <div
+                class="baf-slider"
+                data-slider="{{ section.id }}-{{ forloop.index0 }}"
+                role="group"
+                aria-label="Confronto prima e dopo"
+                style="border-radius:{{ section.settings.slider_radius }}px;"
+              >
+
+                {%- comment %} BEFORE image (full) {%- endcomment %}
+                <div class="baf-img-before">
+                  {%- if block.settings.image_before != blank -%}
+                    <img
+                      src="{{ block.settings.image_before | image_url: width: 1200 }}"
+                      srcset="
+                        {{ block.settings.image_before | image_url: width: 600  }} 600w,
+                        {{ block.settings.image_before | image_url: width: 900  }} 900w,
+                        {{ block.settings.image_before | image_url: width: 1200 }} 1200w
+                      "
+                      sizes="(max-width: 768px) 100vw, 60vw"
+                      alt="{{ block.settings.image_before.alt | default: 'Prima della pulizia' }}"
+                      class="baf-img baf-img--before"
+                      loading="lazy"
+                      draggable="false"
+                      width="1200"
+                      height="800"
+                    >
+                  {%- else -%}
+                    <div class="baf-img-ph baf-img-ph--before">
+                      <span>Prima</span>
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {%- comment %} AFTER image (clipped via clip-path) {%- endcomment %}
+                <div class="baf-img-after">
+                  {%- if block.settings.image_after != blank -%}
+                    <img
+                      src="{{ block.settings.image_after | image_url: width: 1200 }}"
+                      srcset="
+                        {{ block.settings.image_after | image_url: width: 600  }} 600w,
+                        {{ block.settings.image_after | image_url: width: 900  }} 900w,
+                        {{ block.settings.image_after | image_url: width: 1200 }} 1200w
+                      "
+                      sizes="(max-width: 768px) 100vw, 60vw"
+                      alt="{{ block.settings.image_after.alt | default: 'Dopo la pulizia' }}"
+                      class="baf-img baf-img--after"
+                      loading="lazy"
+                      draggable="false"
+                      width="1200"
+                      height="800"
+                    >
+                  {%- else -%}
+                    <div class="baf-img-ph baf-img-ph--after">
+                      <span>Dopo</span>
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {%- comment %}
+                  LABELS — direct children of .baf-slider so they are NOT clipped
+                  with the before/after containers.
+                {%- endcomment %}
+                <div class="baf-label baf-label--before">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <circle cx="7" cy="7" r="6.25" stroke="currentColor" stroke-width="1.3"/>
+                    <path d="M4.5 7H9.5M4.5 7L6.5 5M4.5 7L6.5 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  {{ section.settings.label_before | default: 'Prima' }}
+                </div>
+
+                <div class="baf-label baf-label--after">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <circle cx="7" cy="7" r="6.25" stroke="currentColor" stroke-width="1.3"/>
+                    <path d="M4 7L6.2 9.2L10.2 4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  {{ section.settings.label_after | default: 'Dopo' }}
+                </div>
+
+                {%- comment %} DRAG HANDLE {%- endcomment %}
+                <div
+                  class="baf-handle"
+                  role="slider"
+                  aria-label="Trascina per confrontare prima e dopo"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="50"
+                  tabindex="0"
+                >
+                  <div class="baf-handle__line baf-handle__line--top"></div>
+                  <div class="baf-handle__knob">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M7 5L3 10L7 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M13 5L17 10L13 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="baf-handle__line baf-handle__line--bottom"></div>
+                </div>
+
+              </div>
+
+              {%- comment %} PERCENTAGE INDICATOR {%- endcomment %}
+              <div class="baf-pct-indicator" aria-hidden="true" id="baf-pct-{{ section.id }}-{{ forloop.index0 }}">
+                <span class="baf-pct-indicator__fill" id="baf-pct-fill-{{ section.id }}-{{ forloop.index0 }}"></span>
+              </div>
+
+            </div>
+
+            {%- comment %} ── STORY PANEL (right) ── {%- endcomment %}
+            <div class="baf-story">
+
+              {%- comment %} Case header {%- endcomment %}
+              <div class="baf-story__header">
+                {%- if block.settings.case_number != blank -%}
+                  <span class="baf-story__case-num">{{ block.settings.case_number }}</span>
+                {%- endif -%}
+                {%- if block.settings.location != blank -%}
+                  <span class="baf-story__location">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                      <path d="M6.5 1C4.567 1 3 2.567 3 4.5C3 7.25 6.5 12 6.5 12C6.5 12 10 7.25 10 4.5C10 2.567 8.433 1 6.5 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                      <circle cx="6.5" cy="4.5" r="1.25" stroke="currentColor" stroke-width="1.2"/>
+                    </svg>
+                    {{ block.settings.location }}
+                  </span>
+                {%- endif -%}
+              </div>
+
+              {%- comment %} Title {%- endcomment %}
+              {%- if block.settings.title != blank -%}
+                <h3 class="baf-story__title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+
+              {%- comment %} Story text {%- endcomment %}
+              {%- if block.settings.story != blank -%}
+                <p class="baf-story__text">{{ block.settings.story }}</p>
+              {%- endif -%}
+
+              {%- comment %} Result tags {%- endcomment %}
+              {%- assign t1 = block.settings.tag_1 -%}
+              {%- assign t2 = block.settings.tag_2 -%}
+              {%- assign t3 = block.settings.tag_3 -%}
+              {%- if t1 != blank or t2 != blank or t3 != blank -%}
+                <div class="baf-story__tags">
+                  {%- if t1 != blank -%}<span class="baf-story__tag">{{ t1 }}</span>{%- endif -%}
+                  {%- if t2 != blank -%}<span class="baf-story__tag">{{ t2 }}</span>{%- endif -%}
+                  {%- if t3 != blank -%}<span class="baf-story__tag">{{ t3 }}</span>{%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- comment %} Key metrics {%- endcomment %}
+              {%- if block.settings.metric_1_value != blank or block.settings.metric_2_value != blank -%}
+                <div class="baf-story__metrics">
+                  {%- if block.settings.metric_1_value != blank -%}
+                    <div class="baf-story__metric">
+                      <span class="baf-story__metric-val">{{ block.settings.metric_1_value }}</span>
+                      <span class="baf-story__metric-lbl">{{ block.settings.metric_1_label }}</span>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.metric_2_value != blank and block.settings.metric_1_value != blank -%}
+                    <span class="baf-story__metric-div" aria-hidden="true"></span>
+                  {%- endif -%}
+                  {%- if block.settings.metric_2_value != blank -%}
+                    <div class="baf-story__metric">
+                      <span class="baf-story__metric-val">{{ block.settings.metric_2_value }}</span>
+                      <span class="baf-story__metric-lbl">{{ block.settings.metric_2_label }}</span>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- comment %} Testimonial quote {%- endcomment %}
+              {%- if block.settings.quote != blank -%}
+                <blockquote class="baf-story__quote">
+                  <svg width="24" height="18" viewBox="0 0 24 18" fill="none" class="baf-story__quote-icon" aria-hidden="true">
+                    <path d="M0 18V11.25C0 8.25 0.875 5.75 2.625 3.75C4.375 1.75 6.875 0.5 10.125 0V3C8.375 3.25 7 4 6 5.25C5 6.5 4.625 7.875 4.875 9.375H9V18H0ZM13.875 18V11.25C13.875 8.25 14.75 5.75 16.5 3.75C18.25 1.75 20.75 0.5 24 0V3C22.25 3.25 20.875 4 19.875 5.25C18.875 6.5 18.5 7.875 18.75 9.375H23.625V18H13.875Z" fill="currentColor" opacity="0.15"/>
+                  </svg>
+                  <p class="baf-story__quote-text">{{ block.settings.quote }}</p>
+                  {%- if block.settings.quote_author != blank -%}
+                    <footer class="baf-story__quote-author">
+                      <span class="baf-story__quote-dash">—</span>
+                      {{ block.settings.quote_author }}
+                    </footer>
+                  {%- endif -%}
+                </blockquote>
+              {%- endif -%}
+
+              {%- comment %} Service badge {%- endcomment %}
+              {%- if block.settings.service_type != blank -%}
+                <div class="baf-story__service">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M7 1L8.18 4.27L11.66 4.27L8.9 6.33L9.9 9.61L7 7.65L4.1 9.61L5.1 6.33L2.34 4.27L5.82 4.27L7 1Z" fill="currentColor"/>
+                  </svg>
+                  <span>{{ block.settings.service_type }}</span>
+                </div>
+              {%- endif -%}
+
+            </div>
+
+          </div>
+
+        </div>
+      {%- endfor -%}
+
+    </div>
+
+    {%- comment %} ══ NAVIGATION ══ {%- endcomment %}
+    {%- if cases.size > 1 -%}
+      <div class="baf-nav baf-fade" style="--d:0.38s;" aria-label="Navigazione casi">
+
+        <button
+          class="baf-nav__btn baf-nav__btn--prev"
+          id="baf-prev-{{ section.id }}"
+          aria-label="Caso precedente"
+          disabled
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 4L7.5 10L12.5 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="baf-nav__dots" role="list" aria-label="Casi disponibili">
+          {%- for block in cases -%}
+            <button
+              class="baf-nav__dot{% if forloop.first %} baf-nav__dot--active{% endif %}"
+              role="listitem"
+              aria-label="Vai al caso {{ forloop.index }}"
+              data-index="{{ forloop.index0 }}"
+            ></button>
+          {%- endfor -%}
+        </div>
+
+        <button
+          class="baf-nav__btn baf-nav__btn--next"
+          id="baf-next-{{ section.id }}"
+          aria-label="Caso successivo"
+          {% if cases.size <= 1 %}disabled{% endif %}
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7.5 4L12.5 10L7.5 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ══ BOTTOM CTA ══ {%- endcomment %}
+    {%- if section.settings.cta_text != blank -%}
+      <div class="baf-cta-wrap baf-fade" style="--d:0.44s;">
+        <a
+          href="{{ section.settings.cta_url | default: '#' }}"
+          class="baf-cta"
+          style="background:{{ section.settings.cta_bg }}; color:{{ section.settings.cta_fg }}; border-radius:{{ section.settings.cta_radius }}px;"
+        >
+          <span>{{ section.settings.cta_text }}</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        {%- if section.settings.cta_note != blank -%}
+          <p class="baf-cta-note">{{ section.settings.cta_note }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<style>
+/* =============================================
+   BEFORE / AFTER — DRAG SLIDER STORY v1.1
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.baf-section {
+  background: var(--baf-bg, #FFFFFF);
+  padding-top: var(--baf-pt, 100px);
+  padding-bottom: var(--baf-pb, 100px);
+  overflow: hidden;
+}
+
+.baf-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+.baf-fade {
+  opacity: 0;
+  animation: bafFadeUp 0.6s cubic-bezier(.22,.68,0,1.1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes bafFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+
+.baf-header {
+  text-align: center;
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.baf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.baf-eyebrow__dot {
+  width: 5px;
+  height: 5px;
+  background: var(--baf-accent, #2F6F57);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.baf-eyebrow__text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--baf-accent, #2F6F57);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.baf-heading {
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 800;
+  color: var(--baf-heading-color, #1F3D36);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 0 0 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  max-width: 640px;
+}
+
+.baf-heading__hl {
+  color: var(--baf-accent, #2F6F57);
+}
+
+.baf-subheading {
+  font-size: 16px;
+  color: var(--baf-text-color, #6B8078);
+  line-height: 1.75;
+  margin: 0 0 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  max-width: 520px;
+}
+
+.baf-case-count {
+  {% comment %} display: inline-flex; {% endcomment %}
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: var(--baf-primary, #1F3D36);
+  border-radius: 100px;
+  padding: 8px 18px;
+}
+
+.baf-case-count__number {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1;
+}
+
+.baf-case-count__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.05em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =============================================
+   TABS
+   ============================================= */
+
+.baf-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.baf-tabs::-webkit-scrollbar { display: none; }
+
+.baf-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0,0,0,0.08);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.baf-tab:hover {
+  border-color: rgba(47,111,87,0.25);
+}
+
+.baf-tab--active {
+  background: var(--baf-primary, #1F3D36);
+  border-color: var(--baf-primary, #1F3D36);
+  box-shadow: 0 4px 12px rgba(31,61,54,0.18);
+}
+
+.baf-tab__num {
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(31,61,54,0.4);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.baf-tab--active .baf-tab__num { color: rgba(255,255,255,0.5); }
+
+.baf-tab__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--baf-primary, #1F3D36);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: color 0.2s ease;
+}
+
+.baf-tab--active .baf-tab__label { color: #FFFFFF; }
+
+.baf-tab__room {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6B8078;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  padding: 2px 8px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 100px;
+  transition: all 0.2s ease;
+}
+
+.baf-tab--active .baf-tab__room {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.7);
+}
+
+/* =============================================
+   SLIDES
+   ============================================= */
+
+.baf-slides-wrap {
+  position: relative;
+  min-height: 400px;
+}
+
+.baf-slide {
+  display: none;
+}
+
+.baf-slide--active {
+  display: block;
+  animation: bafSlideIn 0.4s cubic-bezier(.4,0,.2,1) both;
+}
+
+@keyframes bafSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.baf-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* =============================================
+   SLIDER WRAP
+   ============================================= */
+
+.baf-slider-wrap {
+  position: relative;
+  user-select: none;
+}
+
+/* Proof label */
+.baf-proof-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--baf-accent, #2F6F57);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.baf-proof-label__dot {
+  width: 7px;
+  height: 7px;
+  background: var(--baf-accent, #2F6F57);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(47,111,87,0.15);
+}
+
+/* Swipe hint */
+.baf-swipe-hint {
+  position: absolute;
+  top: calc(50% - 6px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 100px;
+  padding: 10px 18px;
+  pointer-events: none;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.08),
+    0 8px 24px rgba(0,0,0,0.12);
+  animation: bafHintPulse 2.4s cubic-bezier(.4,0,.2,1) 0.8s both;
+}
+
+@keyframes bafHintPulse {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  70%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); pointer-events: none; }
+}
+
+.baf-swipe-hint--hidden {
+  display: none !important;
+}
+
+.baf-swipe-hint__arrow--left,
+.baf-swipe-hint__arrow--right {
+  display: flex;
+  align-items: center;
+  color: var(--baf-primary, #1F3D36);
+}
+
+.baf-swipe-hint__arrow--left {
+  animation: bafArrowLeft 1.2s ease 1.2s infinite;
+}
+
+.baf-swipe-hint__arrow--right {
+  animation: bafArrowRight 1.2s ease 1.2s infinite;
+}
+
+@keyframes bafArrowLeft {
+  0%,100% { transform: translateX(0); }
+  50%      { transform: translateX(-3px); }
+}
+
+@keyframes bafArrowRight {
+  0%,100% { transform: translateX(0); }
+  50%      { transform: translateX(3px); }
+}
+
+.baf-swipe-hint__icon {
+  display: flex;
+  align-items: center;
+  color: var(--baf-primary, #1F3D36);
+}
+
+.baf-swipe-hint__text {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--baf-primary, #1F3D36);
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =============================================
+   DRAG SLIDER CORE
+   ============================================= */
+
+.baf-slider {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: {{ section.settings.image_aspect_ratio | default: '4 / 3' }};
+  cursor: col-resize;
+  touch-action: pan-y;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.04),
+    0 20px 40px rgba(31,61,54,0.1);
+}
+
+/* ── Before image: sits at bottom of stack, always full visible ── */
+.baf-img-before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/*
+  ── After image container: uses clip-path to reveal left portion ──
+  clip-path: inset(top right bottom left)
+  We animate the "right" value from 50% → 0% as slider moves right.
+  The image itself is full-size so it always looks correct.
+*/
+.baf-img-after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  clip-path: inset(0 50% 0 0);
+}
+
+/* Both images: identical full-size positioning */
+.baf-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+}
+
+/* Placeholder */
+.baf-img-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.baf-img-ph--before {
+  background: linear-gradient(135deg, #D9D9D9, #BEBEBE);
+}
+
+.baf-img-ph--after {
+  background: linear-gradient(135deg, #1F3D36, #2F6F57);
+}
+
+.baf-img-ph span {
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/*
+  ── Labels: direct children of .baf-slider (z-index 3) ──
+  They are NOT inside the clipped containers, so always fully visible.
+*/
+.baf-label {
+  position: absolute;
+  bottom: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.baf-label--before {
+  left: 16px;
+  background: rgba(0,0,0,0.55);
+  color: rgba(255,255,255,0.85);
+}
+
+.baf-label--after {
+  right: 16px;
+  background: var(--baf-accent, #2F6F57);
+  color: #FFFFFF;
+}
+
+/* Handle */
+.baf-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+}
+
+.baf-handle__line--top,
+.baf-handle__line--bottom {
+  flex: 1;
+  width: 2.5px;
+  background: #FFFFFF;
+  box-shadow: 0 0 8px rgba(0,0,0,0.25);
+}
+
+.baf-handle__knob {
+  width: 48px;
+  height: 48px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--baf-primary, #1F3D36);
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.12),
+    0 8px 24px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.baf-slider:active .baf-handle__knob,
+.baf-slider.baf-dragging .baf-handle__knob {
+  transform: scale(1.1);
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.15),
+    0 12px 32px rgba(0,0,0,0.22);
+}
+
+/* Percentage indicator */
+.baf-pct-indicator {
+  height: 4px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 100px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.baf-pct-indicator__fill {
+  display: block;
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, var(--baf-primary, #1F3D36), var(--baf-accent, #2F6F57));
+  border-radius: 100px;
+  transition: width 0.05s linear;
+}
+
+/* =============================================
+   STORY PANEL
+   ============================================= */
+
+.baf-story {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 8px;
+}
+
+.baf-story__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.baf-story__case-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--baf-accent, #2F6F57);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(47,111,87,0.08);
+  border: 1px solid rgba(47,111,87,0.15);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.baf-story__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8FA8A0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.baf-story__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--baf-heading-color, #1F3D36);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.baf-story__text {
+  font-size: 14.5px;
+  color: var(--baf-text-color, #6B8078);
+  line-height: 1.75;
+  margin: 0 0 18px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Tags */
+.baf-story__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.baf-story__tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--baf-primary, #1F3D36);
+  background: rgba(31,61,54,0.07);
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Metrics */
+.baf-story__metrics {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 16px 20px;
+  background: #F7F7F7;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.baf-story__metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.baf-story__metric-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--baf-primary, #1F3D36);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.baf-story__metric-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #8FA8A0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-align: center;
+}
+
+.baf-story__metric-div {
+  width: 1px;
+  height: 36px;
+  background: rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+
+/* Quote */
+.baf-story__quote {
+  position: relative;
+  background: linear-gradient(135deg, rgba(31,61,54,0.03), rgba(47,111,87,0.04));
+  border-left: 3px solid var(--baf-accent, #2F6F57);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 18px 16px 20px;
+  margin: 0 0 20px;
+}
+
+.baf-story__quote-icon {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: var(--baf-accent, #2F6F57);
+}
+
+.baf-story__quote-text {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--baf-primary, #1F3D36);
+  line-height: 1.65;
+  margin: 0 0 8px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+.baf-story__quote-author {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--baf-accent, #2F6F57);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.baf-story__quote-dash {
+  opacity: 0.5;
+}
+
+/* Service badge */
+.baf-story__service {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--baf-accent, #2F6F57);
+  background: rgba(47,111,87,0.07);
+  border: 1px solid rgba(47,111,87,0.15);
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  width: fit-content;
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+
+.baf-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.baf-nav__btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--baf-primary, #1F3D36);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.baf-nav__btn:hover:not(:disabled) {
+  background: var(--baf-primary, #1F3D36);
+  color: #FFFFFF;
+  border-color: var(--baf-primary, #1F3D36);
+  box-shadow: 0 4px 14px rgba(31,61,54,0.2);
+}
+
+.baf-nav__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.baf-nav__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.baf-nav__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(31,61,54,0.15);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.baf-nav__dot--active {
+  width: 24px;
+  border-radius: 100px;
+  background: var(--baf-primary, #1F3D36);
+}
+
+/* =============================================
+   CTA
+   ============================================= */
+
+.baf-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.baf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  padding: 15px 36px;
+  box-shadow:
+    0 2px 4px rgba(31,61,54,0.1),
+    0 8px 20px rgba(31,61,54,0.16);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.baf-cta:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 8px rgba(31,61,54,0.12),
+    0 16px 36px rgba(31,61,54,0.22);
+  text-decoration: none;
+  color: inherit;
+}
+
+.baf-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.baf-cta:hover svg { transform: translateX(4px); }
+
+.baf-cta-note {
+  font-size: 12.5px;
+  color: var(--baf-text-color, #6B8078);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  text-align: center;
+}
+
+/* =============================================
+   RESPONSIVE — 1024px
+   ============================================= */
+
+@media (max-width: 1024px) {
+  .baf-container { padding: 0 32px; }
+
+  .baf-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .baf-story { padding-top: 0; }
+}
+
+/* =============================================
+   RESPONSIVE — 768px
+   ============================================= */
+
+@media (max-width: 768px) {
+  .baf-container { padding: 0 24px; }
+
+  .baf-tabs { gap: 6px; justify-content: center;}
+
+  .baf-tab { padding: 8px 14px; }
+
+  .baf-tab__room { display: none; }
+}
+
+/* =============================================
+   RESPONSIVE — 640px (MOBILE)
+   ============================================= */
+
+@media (max-width: 640px) {
+  .baf-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .baf-container { padding: 0 20px; }
+
+  .baf-header { margin-bottom: 32px; }
+
+  .baf-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Mobile: story on top, slider below */
+  .baf-slider-wrap { order: 2; margin-top: 24px; }
+  .baf-story       { order: 1; }
+
+  /* Story compact */
+  .baf-story__title { font-size: 18px; }
+  .baf-story__text  { font-size: 14px; }
+
+  .baf-story__metrics { padding: 12px 16px; }
+  .baf-story__metric-val { font-size: 20px; }
+
+  /* Slider: keep aspect ratio from settings, just fix border-radius */
+  .baf-slider {
+    border-radius: 12px !important;
+  }
+
+  .baf-handle__knob {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Swipe hint smaller */
+  .baf-swipe-hint {
+    padding: 8px 14px;
+    gap: 6px;
+  }
+
+  .baf-swipe-hint__text { font-size: 10.5px; }
+
+  /* Nav */
+  .baf-nav { margin-top: 24px; }
+  .baf-nav__btn { width: 40px; height: 40px; }
+
+  /* CTA */
+  .baf-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+  }
+
+  .baf-cta-wrap { margin-top: 36px; }
+
+  /* Tabs */
+  .baf-tabs { margin-bottom: 20px; }
+  .baf-tab__room { display: none; }
+}
+
+/* =============================================
+   REDUCED MOTION
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .baf-fade { animation: none; opacity: 1; transform: none; }
+  .baf-slide--active { animation: none; }
+  .baf-swipe-hint { animation: none; opacity: 0; }
+  .baf-cta:hover { transform: none; }
+  .baf-swipe-hint__arrow--left,
+  .baf-swipe-hint__arrow--right { animation: none; }
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  var sectionId = '{{ section.id }}';
+
+  /* =============================================
+     DRAG SLIDER LOGIC
+     ============================================= */
+
+  function initSlider(sliderId) {
+    var slider  = document.querySelector('[data-slider="' + sliderId + '"]');
+    if (!slider) return;
+
+    /*
+      "after" is the container with clip-path.
+      We animate clip-path: inset(0 <rightPct>% 0 0)
+      rightPct = 100 - sliderPct
+      so at 50% → clip-path: inset(0 50% 0 0) → shows left half
+      at 80% → clip-path: inset(0 20% 0 0) → shows 80% of after image
+    */
+    var after   = slider.querySelector('.baf-img-after');
+    var handle  = slider.querySelector('.baf-handle');
+    var pctFill = document.getElementById('baf-pct-fill-' + sliderId);
+    var hint    = document.getElementById('baf-hint-' + sliderId);
+
+    if (!after || !handle) return;
+
+    var isDragging   = false;
+    var hasInteracted = false;
+
+    function getPos(e) {
+      var rect    = slider.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      var pct     = ((clientX - rect.left) / rect.width) * 100;
+      return Math.min(Math.max(pct, 2), 98);
+    }
+
+    function setPos(pct) {
+      /* clip-path reveals left <pct>% of the after image */
+      after.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+
+      /* centre the handle line on the clip boundary */
+      handle.style.left = pct + '%';
+
+      /* progress bar */
+      if (pctFill) pctFill.style.width = pct + '%';
+
+      /* accessibility */
+      handle.setAttribute('aria-valuenow', Math.round(pct));
+    }
+
+    function onStart(e) {
+      isDragging = true;
+      slider.classList.add('baf-dragging');
+      if (!hasInteracted && hint) {
+        hasInteracted = true;
+        hint.classList.add('baf-swipe-hint--hidden');
+      }
+      e.preventDefault();
+    }
+
+    function onMove(e) {
+      if (!isDragging) return;
+      setPos(getPos(e));
+      e.preventDefault();
+    }
+
+    function onEnd() {
+      isDragging = false;
+      slider.classList.remove('baf-dragging');
+    }
+
+    /* Mouse */
+    slider.addEventListener('mousedown',  onStart, { passive: false });
+    window.addEventListener('mousemove',  onMove,  { passive: false });
+    window.addEventListener('mouseup',    onEnd);
+
+    /* Touch */
+    slider.addEventListener('touchstart', onStart, { passive: false });
+    window.addEventListener('touchmove',  onMove,  { passive: false });
+    window.addEventListener('touchend',   onEnd);
+
+    /* Keyboard */
+    handle.addEventListener('keydown', function(e) {
+      /* read current clip value */
+      var cs  = window.getComputedStyle(after);
+      var cp  = cs.clipPath || after.style.clipPath || 'inset(0 50% 0 0)';
+      var m   = cp.match(/inset\(0\s+([\d.]+)%/);
+      var rightPct = m ? parseFloat(m[1]) : 50;
+      var pct = 100 - rightPct;
+
+      if (e.key === 'ArrowLeft')  { setPos(Math.max(pct - 2, 2));  e.preventDefault(); }
+      if (e.key === 'ArrowRight') { setPos(Math.min(pct + 2, 98)); e.preventDefault(); }
+    });
+
+    /* Set initial position */
+    setPos(50);
+  }
+
+  /* =============================================
+     GALLERY TABS + SLIDE SWITCHING
+     ============================================= */
+
+  function initGallery() {
+    var tabs    = document.querySelectorAll('#baf-tabs-'   + sectionId + ' .baf-tab');
+    var slides  = document.querySelectorAll('#baf-slides-' + sectionId + ' .baf-slide');
+    var dots    = document.querySelectorAll('.baf-nav__dot');
+    var prevBtn = document.getElementById('baf-prev-' + sectionId);
+    var nextBtn = document.getElementById('baf-next-' + sectionId);
+
+    if (!slides.length) return;
+
+    var current      = 0;
+    var total        = slides.length;
+    var sliderInited = {};
+
+    function goTo(index) {
+      if (index < 0 || index >= total) return;
+
+      /* Deactivate current */
+      slides[current].classList.remove('baf-slide--active');
+      slides[current].setAttribute('aria-hidden', 'true');
+      if (tabs[current]) { tabs[current].classList.remove('baf-tab--active'); tabs[current].setAttribute('aria-selected', 'false'); }
+      if (dots[current])   dots[current].classList.remove('baf-nav__dot--active');
+
+      current = index;
+
+      /* Activate new */
+      slides[current].classList.add('baf-slide--active');
+      slides[current].setAttribute('aria-hidden', 'false');
+      if (tabs[current]) { tabs[current].classList.add('baf-tab--active'); tabs[current].setAttribute('aria-selected', 'true'); }
+      if (dots[current])   dots[current].classList.add('baf-nav__dot--active');
+
+      /* Init slider on first view */
+      var sid = sectionId + '-' + current;
+      if (!sliderInited[sid]) {
+        sliderInited[sid] = true;
+        initSlider(sid);
+      }
+
+      /* Nav buttons state */
+      if (prevBtn) prevBtn.disabled = (current === 0);
+      if (nextBtn) nextBtn.disabled = (current === total - 1);
+    }
+
+    /* Tab clicks */
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        goTo(parseInt(this.dataset.index, 10));
+      });
+    });
+
+    /* Dot clicks */
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        goTo(parseInt(this.dataset.index, 10));
+      });
+    });
+
+    /* Prev / Next */
+    if (prevBtn) prevBtn.addEventListener('click', function() { goTo(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { goTo(current + 1); });
+
+    /* Boot */
+    goTo(0);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGallery);
+  } else {
+    initGallery();
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "🔄 Prima & Dopo — Gallery",
+  "tag": "section",
+  "class": "baf-root",
+  "max_blocks": 6,
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📐 Layout & Spaziatura"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Spazio sopra (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Spazio sotto (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Proporzioni immagine slider",
+      "options": [
+        { "value": "16 / 9", "label": "16:9 — Panoramica"  },
+        { "value": "4 / 3",  "label": "4:3 — Standard"     },
+        { "value": "3 / 2",  "label": "3:2 — Fotografica"  },
+        { "value": "1 / 1",  "label": "1:1 — Quadrata"     }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "range",
+      "id": "slider_radius",
+      "label": "Raggio angoli slider (px)",
+      "min": 0,
+      "max": 28,
+      "step": 2,
+      "default": 16
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🎨 Colori"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Sfondo sezione",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Colore accento",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Colore primario",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Colore titoli",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Colore testo",
+      "default": "#6B8078"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📋 Intestazione Sezione"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Mostra intestazione",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Testo eyebrow",
+      "default": "Trasformazioni Reali"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titolo sezione",
+      "default": "Vedi la differenza con i tuoi occhi"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Dimensione titolo (px)",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Parola da evidenziare",
+      "default": "differenza"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Sottotitolo",
+      "default": "Ogni immagine racconta una storia reale. Trascina il cursore per scoprire la trasformazione."
+    },
+    {
+      "type": "text",
+      "id": "case_count_label",
+      "label": "Etichetta contatore casi",
+      "default": "Casi Reali Documentati"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🏷️ Etichette Slider"
+    },
+    {
+      "type": "text",
+      "id": "label_before",
+      "label": "Etichetta PRIMA",
+      "default": "Prima"
+    },
+    {
+      "type": "text",
+      "id": "label_after",
+      "label": "Etichetta DOPO",
+      "default": "Dopo"
+    },
+    {
+      "type": "text",
+      "id": "proof_label",
+      "label": "Etichetta proof sopra lo slider",
+      "default": "Casa Reale del Cliente"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🔘 CTA Sezione"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Testo pulsante",
+      "default": "Prenota la tua Trasformazione"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link pulsante"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "Sfondo pulsante",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "cta_fg",
+      "label": "Testo pulsante",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "cta_radius",
+      "label": "Raggio bordo pulsante (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "cta_note",
+      "label": "Nota sotto il pulsante",
+      "default": "Preventivo gratuito · Risposta in 24h"
+    }
+
+  ],
+
+  "blocks": [
+    {
+      "type": "case_slide",
+      "name": "📸 Caso Prima & Dopo",
+      "settings": [
+
+        {
+          "type": "header",
+          "content": "🖼️ Immagini"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_before",
+          "label": "Immagine PRIMA",
+          "info": "Stessa inquadratura dell'immagine dopo. Min 1200px larghezza."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_after",
+          "label": "Immagine DOPO",
+          "info": "Stessa inquadratura dell'immagine prima. Min 1200px larghezza."
+        },
+
+        {
+          "type": "header",
+          "content": "🏷️ Tab & Identificazione"
+        },
+        {
+          "type": "text",
+          "id": "case_number",
+          "label": "Numero caso (pill)",
+          "default": "Caso #01"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Luogo / Città (tab + header)",
+          "default": "Milano"
+        },
+        {
+          "type": "text",
+          "id": "room_type",
+          "label": "Tipo stanza (nel tab)",
+          "default": "Cucina"
+        },
+
+        {
+          "type": "header",
+          "content": "✍️ Storia del Caso"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titolo del caso",
+          "default": "Cucina trasformata in 4 ore"
+        },
+        {
+          "type": "textarea",
+          "id": "story",
+          "label": "Descrizione storia",
+          "default": "Una cucina trascurata da anni, con grasso accumulato su ogni superficie. Il nostro team ha eseguito una pulizia profonda completa, restituendo brillantezza e igiene totale in una singola sessione."
+        },
+
+        {
+          "type": "header",
+          "content": "🏷️ Tag Risultati"
+        },
+        {
+          "type": "text",
+          "id": "tag_1",
+          "label": "Tag 1",
+          "default": "Pulizia Profonda"
+        },
+        {
+          "type": "text",
+          "id": "tag_2",
+          "label": "Tag 2",
+          "default": "Sgrassaggio"
+        },
+        {
+          "type": "text",
+          "id": "tag_3",
+          "label": "Tag 3",
+          "default": "4 Ore"
+        },
+
+        {
+          "type": "header",
+          "content": "📊 Metriche Chiave"
+        },
+        {
+          "type": "text",
+          "id": "metric_1_value",
+          "label": "Metrica 1 — Valore",
+          "default": "4h"
+        },
+        {
+          "type": "text",
+          "id": "metric_1_label",
+          "label": "Metrica 1 — Etichetta",
+          "default": "Durata Intervento"
+        },
+        {
+          "type": "text",
+          "id": "metric_2_value",
+          "label": "Metrica 2 — Valore",
+          "default": "100%"
+        },
+        {
+          "type": "text",
+          "id": "metric_2_label",
+          "label": "Metrica 2 — Etichetta",
+          "default": "Soddisfazione"
+        },
+
+        {
+          "type": "header",
+          "content": "💬 Testimonianza Cliente"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Citazione cliente",
+          "default": "Non credevo fosse possibile! La cucina non era così pulita neanche quando era nuova. Servizio incredibile."
+        },
+        {
+          "type": "text",
+          "id": "quote_author",
+          "label": "Nome cliente",
+          "default": "Martina R., Milano"
+        },
+
+        {
+          "type": "header",
+          "content": "⭐ Badge Servizio"
+        },
+        {
+          "type": "text",
+          "id": "service_type",
+          "label": "Tipo di servizio eseguito",
+          "default": "Pulizia Profonda Casa"
+        }
+
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "🔄 Prima & Dopo — Gallery",
+      "category": "Social Proof",
+      "blocks": [
+        {
+          "type": "case_slide",
+          "settings": {
+            "case_number": "Caso #01",
+            "location": "Milano",
+            "room_type": "Cucina",
+            "title": "Cucina trasformata in 4 ore",
+            "story": "Una cucina trascurata da anni, con grasso accumulato su ogni superficie. Il nostro team ha eseguito una pulizia profonda completa, restituendo brillantezza e igiene totale.",
+            "tag_1": "Pulizia Profonda",
+            "tag_2": "Sgrassaggio",
+            "tag_3": "4 Ore",
+            "metric_1_value": "4h",
+            "metric_1_label": "Durata Intervento",
+            "metric_2_value": "100%",
+            "metric_2_label": "Soddisfazione",
+            "quote": "Non credevo fosse possibile! La cucina non era così pulita neanche quando era nuova.",
+            "quote_author": "Martina R., Milano",
+            "service_type": "Pulizia Profonda Casa"
+          }
+        },
+        {
+          "type": "case_slide",
+          "settings": {
+            "case_number": "Caso #02",
+            "location": "Roma",
+            "room_type": "Bagno",
+            "title": "Bagno igienizzato e come nuovo",
+            "story": "Bagno con calcaire e macchie resistenti su ogni superficie. Dopo il nostro intervento di sanificazione professionale, ogni superficie brilla come al primo giorno.",
+            "tag_1": "Sanificazione",
+            "tag_2": "Anticalcare",
+            "tag_3": "2 Ore",
+            "metric_1_value": "2h",
+            "metric_1_label": "Durata Intervento",
+            "metric_2_value": "5★",
+            "metric_2_label": "Valutazione",
+            "quote": "Risultato straordinario. Il bagno era irrecuperabile, ora sembra appena ristrutturato.",
+            "quote_author": "Giuseppe T., Roma",
+            "service_type": "Sanificazione Bagno"
+          }
+        },
+        {
+          "type": "case_slide",
+          "settings": {
+            "case_number": "Caso #03",
+            "location": "Torino",
+            "room_type": "Divano",
+            "title": "Divano in pelle rigenerato",
+            "story": "Divano in pelle con macchie di caffè, vino e anni di usura quotidiana. Il trattamento professionale ha rimosso ogni macchia e rigenerato il tessuto completamente.",
+            "tag_1": "Lavaggio Divano",
+            "tag_2": "Rimozione Macchie",
+            "tag_3": "3 Ore",
+            "metric_1_value": "3h",
+            "metric_1_label": "Durata Intervento",
+            "metric_2_value": "98%",
+            "metric_2_label": "Macchie Rimosse",
+            "quote": "Pensavo di dover buttare il divano. Invece è tornato come nuovo. Incredibile.",
+            "quote_author": "Lucia M., Torino",
+            "service_type": "Lavaggio Professionale Divani"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

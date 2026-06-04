@@ -1,0 +1,2021 @@
+{% comment %}
+  Custom Header Section — Premium Sticky Navigation
+  File: sections/header-premium.liquid
+  Version: 1.1 — Fix: spacer initial height set via Liquid (no flash/overlap on load)
+{% endcomment %}
+
+{%- assign st = section.settings -%}
+
+{%- comment %} ── SPACER HEIGHT PRE-CALCULATE ── {%- endcomment %}
+{%- assign initial_spacer_height = st.header_height -%}
+{%- if st.show_announcement and st.announcement_text != blank -%}
+  {%- assign initial_spacer_height = initial_spacer_height | plus: 38 -%}
+{%- endif -%}
+
+<header
+  class="ph-header"
+  id="ph-{{ section.id }}"
+  data-sticky="{{ st.sticky_behavior }}"
+  data-transparent="{{ st.transparent_on_hero }}"
+  style="
+    --ph-bg: {{ st.header_bg }};
+    --ph-bg-scroll: {{ st.header_bg_scrolled }};
+    --ph-text: {{ st.text_color }};
+    --ph-text-scroll: {{ st.text_color_scrolled }};
+    --ph-accent: {{ st.accent_color }};
+    --ph-border: {{ st.border_color }};
+    --ph-height: {{ st.header_height }}px;
+    --ph-height-scroll: {{ st.header_height_scrolled }}px;
+    --ph-logo-height: {{ st.logo_height }}px;
+    --ph-logo-height-scroll: {{ st.logo_height_scrolled }}px;
+    --ph-radius: {{ st.dropdown_radius }}px;
+    --ph-font-size: {{ st.nav_font_size }}px;
+    --ph-mobile-bg: {{ st.mobile_menu_bg }};
+    --ph-mobile-text: {{ st.mobile_text_color }};
+  "
+  role="banner"
+  aria-label="Navigazione principale"
+>
+
+  {%- comment %} ── ANNOUNCEMENT BAR ── {%- endcomment %}
+  {%- if st.show_announcement and st.announcement_text != blank -%}
+    <div
+      class="ph-announce"
+      style="background:{{ st.announce_bg }}; color:{{ st.announce_text_color }};"
+      id="ph-announce-{{ section.id }}"
+      role="complementary"
+      aria-label="Annuncio"
+    >
+      <div class="ph-announce__inner">
+        {%- if st.announce_icon -%}
+          <span class="ph-announce__icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M7 1L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1Z" fill="currentColor"/>
+            </svg>
+          </span>
+        {%- endif -%}
+        <p class="ph-announce__text">
+          {{ st.announcement_text }}
+          {%- if st.announce_cta_text != blank and st.announce_cta_url != blank -%}
+            <a href="{{ st.announce_cta_url }}" class="ph-announce__link">{{ st.announce_cta_text }}</a>
+          {%- endif -%}
+        </p>
+        {%- if st.announce_dismissible -%}
+          <button
+            class="ph-announce__close"
+            id="ph-announce-close-{{ section.id }}"
+            aria-label="Chiudi annuncio"
+            type="button"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment %} ── MAIN NAV ── {%- endcomment %}
+  <div class="ph-nav" id="ph-nav-{{ section.id }}">
+    <div class="ph-nav__inner">
+
+      {%- comment %} ── LOGO ── {%- endcomment %}
+      <div class="ph-logo">
+        <a
+          href="{{ routes.root_url }}"
+          class="ph-logo__link"
+          aria-label="{{ st.logo_alt | default: shop.name | append: ' — Homepage' }}"
+        >
+          {%- if st.logo != blank -%}
+            <img
+              src="{{ st.logo | image_url: height: 120 }}"
+              srcset="
+                {{ st.logo | image_url: height: 60  }} 1x,
+                {{ st.logo | image_url: height: 120 }} 2x
+              "
+              alt="{{ st.logo.alt | default: shop.name }}"
+              class="ph-logo__img ph-logo__img--primary"
+              height="{{ st.logo_height }}"
+              loading="eager"
+              fetchpriority="high"
+            >
+            {%- if st.logo_scrolled != blank -%}
+              <img
+                src="{{ st.logo_scrolled | image_url: height: 120 }}"
+                srcset="
+                  {{ st.logo_scrolled | image_url: height: 60  }} 1x,
+                  {{ st.logo_scrolled | image_url: height: 120 }} 2x
+                "
+                alt="{{ st.logo_scrolled.alt | default: shop.name }}"
+                class="ph-logo__img ph-logo__img--scrolled"
+                loading="eager"
+              >
+            {%- endif -%}
+          {%- else -%}
+            <span class="ph-logo__text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      {%- comment %} ── DESKTOP NAV LINKS ── {%- endcomment %}
+      {%- if st.menu != blank -%}
+        {%- assign nav_menu = linklists[st.menu] -%}
+        <nav
+          class="ph-desktop-nav"
+          aria-label="Menu principale"
+          id="ph-desktop-nav-{{ section.id }}"
+        >
+          <ul class="ph-desktop-nav__list" role="list">
+            {%- for link in nav_menu.links -%}
+              {%- assign has_children = false -%}
+              {%- if link.links.size > 0 -%}
+                {%- assign has_children = true -%}
+              {%- endif -%}
+
+              <li
+                class="ph-nav-item{% if has_children %} ph-nav-item--has-dropdown{% endif %}{% if link.active %} ph-nav-item--active{% endif %}"
+                role="none"
+              >
+                <a
+                  href="{{ link.url }}"
+                  class="ph-nav-item__link"
+                  {% if has_children %}
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    id="ph-nav-link-{{ forloop.index }}-{{ section.id }}"
+                  {% endif %}
+                  {% if link.current %}aria-current="page"{% endif %}
+                >
+                  <span>{{ link.title }}</span>
+                  {%- if has_children -%}
+                    <svg class="ph-nav-item__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {%- endif -%}
+                </a>
+
+                {%- if has_children -%}
+                  <div
+                    class="ph-dropdown"
+                    role="region"
+                    aria-labelledby="ph-nav-link-{{ forloop.index }}-{{ section.id }}"
+                  >
+                    <ul class="ph-dropdown__list" role="list">
+                      {%- for child in link.links -%}
+                        <li role="none">
+                          <a
+                            href="{{ child.url }}"
+                            class="ph-dropdown__link{% if child.active %} ph-dropdown__link--active{% endif %}"
+                            role="menuitem"
+                            {% if child.current %}aria-current="page"{% endif %}
+                          >
+                            {%- if st.dropdown_show_dots -%}
+                              <span class="ph-dropdown__dot" aria-hidden="true"></span>
+                            {%- endif -%}
+                            {{ child.title }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- comment %} ── RIGHT SIDE ACTIONS ── {%- endcomment %}
+      <div class="ph-actions">
+
+        {%- if st.show_search -%}
+          <button
+            class="ph-action-btn ph-action-btn--search"
+            id="ph-search-toggle-{{ section.id }}"
+            aria-label="Apri ricerca"
+            aria-expanded="false"
+            type="button"
+          >
+            <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="6.75" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        {%- endif -%}
+
+        {%- if st.show_phone and st.phone_number != blank -%}
+          <a
+            href="tel:{{ st.phone_number | remove: ' ' | remove: '-' }}"
+            class="ph-phone-link"
+            aria-label="Chiamaci: {{ st.phone_number }}"
+          >
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M3 2.5H6L7.5 5.5L5.5 6.5C6.3 8.2 7.8 9.7 9.5 10.5L10.5 8.5L13.5 10V13C13.5 13.552 13.052 14 12.5 14C6.977 14 2.5 9.523 2.5 4C2.5 3.448 2.948 2.5 3.5 2.5H3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ st.phone_number }}</span>
+          </a>
+        {%- endif -%}
+
+        {%- if st.show_cta and st.cta_text != blank -%}
+          <a
+            href="{{ st.cta_url | default: '#' }}"
+            class="ph-cta-btn"
+            style="
+              background: {{ st.cta_bg }};
+              color: {{ st.cta_fg }};
+              border-radius: {{ st.cta_radius }}px;
+            "
+            aria-label="{{ st.cta_text }}"
+          >
+            {{ st.cta_text }}
+          </a>
+        {%- endif -%}
+
+        {%- if st.show_cart -%}
+          <a
+            href="{{ routes.cart_url }}"
+            class="ph-action-btn ph-action-btn--cart"
+            aria-label="Carrello ({{ cart.item_count }} articoli)"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M2.5 2.5H4.5L6 12.5H15L16.5 6H5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="8" cy="15.5" r="1.25" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="13" cy="15.5" r="1.25" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            {%- if cart.item_count > 0 -%}
+              <span class="ph-cart-count" aria-label="{{ cart.item_count }} articoli nel carrello">
+                {{ cart.item_count }}
+              </span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+
+        <button
+          class="ph-hamburger"
+          id="ph-hamburger-{{ section.id }}"
+          aria-label="Apri menu"
+          aria-expanded="false"
+          aria-controls="ph-mobile-menu-{{ section.id }}"
+          type="button"
+        >
+          <span class="ph-hamburger__bar ph-hamburger__bar--1"></span>
+          <span class="ph-hamburger__bar ph-hamburger__bar--2"></span>
+          <span class="ph-hamburger__bar ph-hamburger__bar--3"></span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  {%- comment %} ── SEARCH BAR ── {%- endcomment %}
+  {%- if st.show_search -%}
+    <div
+      class="ph-search-bar"
+      id="ph-search-bar-{{ section.id }}"
+      aria-hidden="true"
+      role="search"
+      aria-label="Ricerca nel sito"
+    >
+      <div class="ph-search-bar__inner">
+        <form action="{{ routes.search_url }}" method="get" class="ph-search-bar__form" role="search">
+          <input type="hidden" name="type" value="product,article,page">
+          <span class="ph-search-bar__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M13 13L16.5 16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            name="q"
+            class="ph-search-bar__input"
+            id="ph-search-input-{{ section.id }}"
+            placeholder="{{ st.search_placeholder | default: 'Cerca...' }}"
+            autocomplete="off"
+            aria-label="Cerca nel sito"
+          >
+          <button type="submit" class="ph-search-bar__submit" aria-label="Avvia ricerca">
+            {{ st.search_btn_text | default: 'Cerca' }}
+          </button>
+        </form>
+        <button
+          class="ph-search-bar__close"
+          id="ph-search-close-{{ section.id }}"
+          aria-label="Chiudi ricerca"
+          type="button"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment %} ── MOBILE MENU ── {%- endcomment %}
+  <div
+    class="ph-mobile-menu"
+    id="ph-mobile-menu-{{ section.id }}"
+    aria-hidden="true"
+    aria-label="Menu mobile"
+    role="dialog"
+  >
+    <div
+      class="ph-mobile-backdrop"
+      id="ph-backdrop-{{ section.id }}"
+      aria-hidden="true"
+    ></div>
+
+    <div class="ph-mobile-panel" role="document">
+
+      <div class="ph-mobile-panel__header">
+        <div class="ph-mobile-logo">
+          {%- if st.logo != blank -%}
+            <img
+              src="{{ st.logo | image_url: height: 80 }}"
+              alt="{{ st.logo.alt | default: shop.name }}"
+              class="ph-mobile-logo__img"
+              height="{{ st.logo_height | times: 0.7 | round }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <span class="ph-mobile-logo__text">{{ shop.name }}</span>
+          {%- endif -%}
+        </div>
+        <button
+          class="ph-mobile-close"
+          id="ph-mobile-close-{{ section.id }}"
+          aria-label="Chiudi menu"
+          type="button"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      {%- if st.menu != blank -%}
+        {%- assign mob_menu = linklists[st.menu] -%}
+        <nav class="ph-mobile-nav" aria-label="Menu mobile">
+          <ul class="ph-mobile-nav__list" role="list">
+            {%- for link in mob_menu.links -%}
+              {%- assign has_ch = false -%}
+              {%- if link.links.size > 0 -%}
+                {%- assign has_ch = true -%}
+              {%- endif -%}
+
+              <li class="ph-mobile-item{% if has_ch %} ph-mobile-item--expandable{% endif %}">
+                {%- if has_ch -%}
+                  <button
+                    class="ph-mobile-item__btn"
+                    aria-expanded="false"
+                    aria-controls="ph-mob-sub-{{ section.id }}-{{ forloop.index }}"
+                    type="button"
+                  >
+                    <span>{{ link.title }}</span>
+                    <svg class="ph-mobile-item__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6.5L8 10.5L12 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <ul
+                    class="ph-mobile-sub"
+                    id="ph-mob-sub-{{ section.id }}-{{ forloop.index }}"
+                    aria-hidden="true"
+                    role="list"
+                  >
+                    {%- for child in link.links -%}
+                      <li>
+                        <a
+                          href="{{ child.url }}"
+                          class="ph-mobile-sub__link{% if child.active %} ph-mobile-sub__link--active{% endif %}"
+                          {% if child.current %}aria-current="page"{% endif %}
+                        >
+                          {{ child.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- else -%}
+                  <a
+                    href="{{ link.url }}"
+                    class="ph-mobile-item__link{% if link.active %} ph-mobile-item__link--active{% endif %}"
+                    {% if link.current %}aria-current="page"{% endif %}
+                  >
+                    {{ link.title }}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <div class="ph-mobile-footer">
+        {%- if st.show_phone and st.phone_number != blank -%}
+          <a href="tel:{{ st.phone_number | remove: ' ' | remove: '-' }}" class="ph-mobile-phone">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 2.5H6L7.5 5.5L5.5 6.5C6.3 8.2 7.8 9.7 9.5 10.5L10.5 8.5L13.5 10V13C13.5 13.552 13.052 14 12.5 14C6.977 14 2.5 9.523 2.5 4C2.5 3.448 2.948 2.5 3.5 2.5H3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            {{ st.phone_number }}
+          </a>
+        {%- endif -%}
+
+        {%- if st.show_cta and st.cta_text != blank -%}
+          <a
+            href="{{ st.cta_url | default: '#' }}"
+            class="ph-mobile-cta"
+            style="background:{{ st.cta_bg }}; color:{{ st.cta_fg }}; border-radius:{{ st.cta_radius }}px;"
+          >
+            {{ st.cta_text }}
+          </a>
+        {%- endif -%}
+
+        {%- if st.mobile_footer_note != blank -%}
+          <p class="ph-mobile-note">{{ st.mobile_footer_note }}</p>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+
+</header>
+
+{%- comment %} Spacer — header fixed হলে content jump prevent করে {%- endcomment %}
+{%- comment %}
+  FIX v1.1: initial height এখন Liquid দিয়ে সরাসরি set করা হচ্ছে।
+  এতে JS run হওয়ার আগেও content overlap হবে না।
+  announcement bar থাকলে তার height (~38px) যোগ করা হয়েছে।
+  JS তারপর fine-tune করবে।
+{%- endcomment %}
+<div
+  class="ph-spacer"
+  id="ph-spacer-{{ section.id }}"
+  aria-hidden="true"
+  style="
+    {% if st.sticky_behavior == 'none' %}
+      display: none;
+    {% else %}
+      height: {{ initial_spacer_height }}px;
+    {% endif %}
+  "
+></div>
+
+<style>
+/* =============================================
+   PREMIUM HEADER — v1.1
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── HEADER BASE ── */
+.ph-header {
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--ph-bg, #FFFFFF);
+}
+
+.ph-header[data-sticky="always"],
+.ph-header[data-sticky="scroll-up"] {
+  position: fixed;
+}
+
+.ph-header[data-sticky="none"] {
+  position: relative;
+}
+
+/* Scrolled */
+.ph-header.ph-header--scrolled {
+  background: var(--ph-bg-scroll, #FFFFFF) !important;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.06);
+}
+
+/* Transparent on hero */
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) {
+  background: transparent !important;
+}
+
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) .ph-nav-item__link,
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) .ph-action-btn,
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) .ph-phone-link,
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) .ph-hamburger__bar {
+  color: #FFFFFF !important;
+}
+
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) .ph-hamburger__bar {
+  background: #FFFFFF !important;
+}
+
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) .ph-logo__img--primary {
+  filter: brightness(0) invert(1);
+}
+
+/* Hidden (scroll-up mode) */
+.ph-header.ph-header--hidden {
+  transform: translateY(-100%);
+}
+
+.ph-header {
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* =============================================
+   SPACER
+   ============================================= */
+
+.ph-spacer {
+  width: 100%;
+  display: block;
+  flex-shrink: 0;
+  /* initial height is set inline via Liquid; JS fine-tunes after load */
+}
+
+/* =============================================
+   ANNOUNCEMENT BAR
+   ============================================= */
+
+.ph-announce {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.ph-announce__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 9px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+}
+
+.ph-announce__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.ph-announce__text {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-align: center;
+}
+
+.ph-announce__link {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.ph-announce__link:hover { opacity: 0.8; color: inherit; }
+
+.ph-announce__close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 4px;
+  transition: opacity 0.18s ease;
+}
+
+.ph-announce__close:hover { opacity: 1; }
+
+/* =============================================
+   MAIN NAV BAR
+   ============================================= */
+
+.ph-nav {
+  background: var(--ph-bg, #FFFFFF);
+  transition: background 0.3s ease;
+}
+
+.ph-header--scrolled .ph-nav {
+  background: var(--ph-bg-scroll, #FFFFFF);
+}
+
+.ph-header[data-transparent="true"]:not(.ph-header--scrolled) .ph-nav {
+  background: transparent;
+}
+
+.ph-nav__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  height: var(--ph-height, 72px);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  transition: height 0.3s ease;
+}
+
+.ph-header--scrolled .ph-nav__inner {
+  height: var(--ph-height-scroll, 60px);
+}
+
+/* =============================================
+   LOGO
+   ============================================= */
+
+.ph-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ph-logo__link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.ph-logo__img {
+  height: var(--ph-logo-height, 36px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+.ph-header--scrolled .ph-logo__img {
+  height: var(--ph-logo-height-scroll, 30px);
+}
+
+.ph-logo__img--scrolled { display: none; }
+.ph-header--scrolled .ph-logo__img--primary { display: none; }
+.ph-header--scrolled .ph-logo__img--scrolled { display: block; }
+
+.ph-logo__text {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ph-text, #1F3D36);
+  letter-spacing: -0.02em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ph-header--scrolled .ph-logo__text { color: var(--ph-text-scroll, #1F3D36); }
+
+/* =============================================
+   DESKTOP NAV
+   ============================================= */
+
+.ph-desktop-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.ph-desktop-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ph-nav-item { position: relative; }
+
+.ph-nav-item__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  font-size: var(--ph-font-size, 14px);
+  font-weight: 600;
+  color: var(--ph-text, #1F3D36);
+  text-decoration: none;
+  border-radius: 8px;
+  letter-spacing: -0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: color 0.18s ease, background 0.18s ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.ph-header--scrolled .ph-nav-item__link { color: var(--ph-text-scroll, #1F3D36); }
+
+.ph-nav-item__link:hover {
+  background: rgba(31,61,54,0.05);
+  color: var(--ph-accent, #2F6F57);
+  text-decoration: none;
+}
+
+.ph-nav-item--active .ph-nav-item__link,
+.ph-nav-item__link[aria-current="page"] {
+  color: var(--ph-accent, #2F6F57);
+}
+
+.ph-nav-item--active .ph-nav-item__link::after,
+.ph-nav-item__link[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: var(--ph-accent, #2F6F57);
+  border-radius: 2px;
+}
+
+.ph-nav-item__chevron {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+  opacity: 0.6;
+}
+
+.ph-nav-item--has-dropdown:hover .ph-nav-item__chevron,
+.ph-nav-item--has-dropdown:focus-within .ph-nav-item__chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ── DROPDOWN ── */
+.ph-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  min-width: 200px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: var(--ph-radius, 12px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.04), 0 12px 32px rgba(31,61,54,0.12);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.ph-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 6px;
+  background: #FFFFFF;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  filter: drop-shadow(0 -1px 0 rgba(0,0,0,0.06));
+}
+
+.ph-nav-item--has-dropdown:hover .ph-dropdown,
+.ph-nav-item--has-dropdown:focus-within .ph-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.ph-dropdown__list { list-style: none; margin: 0; padding: 0; }
+
+.ph-dropdown__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1F3D36;
+  text-decoration: none;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ph-dropdown__link:hover {
+  background: rgba(47,111,87,0.07);
+  color: var(--ph-accent, #2F6F57);
+  text-decoration: none;
+}
+
+.ph-dropdown__link--active { color: var(--ph-accent, #2F6F57); font-weight: 700; }
+
+.ph-dropdown__dot {
+  width: 5px;
+  height: 5px;
+  background: var(--ph-accent, #2F6F57);
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.ph-dropdown__link:hover .ph-dropdown__dot { opacity: 1; }
+
+/* =============================================
+   RIGHT SIDE ACTIONS
+   ============================================= */
+
+.ph-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.ph-action-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ph-text, #1F3D36);
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.ph-action-btn:hover {
+  background: rgba(31,61,54,0.06);
+  color: var(--ph-accent, #2F6F57);
+}
+
+.ph-header--scrolled .ph-action-btn { color: var(--ph-text-scroll, #1F3D36); }
+
+.ph-action-btn--search.ph-active {
+  background: rgba(47,111,87,0.1);
+  color: var(--ph-accent, #2F6F57);
+}
+
+.ph-cart-count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: var(--ph-accent, #2F6F57);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1;
+  border: 1.5px solid #FFFFFF;
+}
+
+.ph-phone-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ph-text, #1F3D36);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.ph-phone-link:hover {
+  background: rgba(31,61,54,0.05);
+  color: var(--ph-accent, #2F6F57);
+  text-decoration: none;
+}
+
+.ph-header--scrolled .ph-phone-link { color: var(--ph-text-scroll, #1F3D36); }
+
+.ph-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+  box-shadow: 0 2px 8px rgba(31,61,54,0.18);
+}
+
+.ph-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(31,61,54,0.24);
+  text-decoration: none;
+  color: inherit;
+}
+
+.ph-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.18s ease;
+  padding: 0;
+}
+
+.ph-hamburger:hover { background: rgba(31,61,54,0.06); }
+
+.ph-hamburger__bar {
+  display: block;
+  width: 22px;
+  height: 1.8px;
+  background: var(--ph-text, #1F3D36);
+  border-radius: 2px;
+  transition: transform 0.25s cubic-bezier(.4,0,.2,1), opacity 0.2s ease, width 0.25s ease;
+  transform-origin: center;
+}
+
+.ph-header--scrolled .ph-hamburger__bar { background: var(--ph-text-scroll, #1F3D36); }
+
+.ph-hamburger[aria-expanded="true"] .ph-hamburger__bar--1 {
+  transform: translateY(6.8px) rotate(45deg);
+}
+
+.ph-hamburger[aria-expanded="true"] .ph-hamburger__bar--2 {
+  opacity: 0;
+  width: 0;
+}
+
+.ph-hamburger[aria-expanded="true"] .ph-hamburger__bar--3 {
+  transform: translateY(-6.8px) rotate(-45deg);
+}
+
+/* =============================================
+   SEARCH BAR
+   ============================================= */
+
+.ph-search-bar {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.ph-search-bar--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ph-search-bar__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ph-search-bar__form {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  background: #F7F7F7;
+  border: 1.5px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ph-search-bar__form:focus-within {
+  border-color: rgba(47,111,87,0.45);
+  box-shadow: 0 0 0 3px rgba(47,111,87,0.1);
+}
+
+.ph-search-bar__icon {
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  color: #8FA8A0;
+  flex-shrink: 0;
+}
+
+.ph-search-bar__input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 0;
+  font-size: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: #1F3D36;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.ph-search-bar__input::placeholder { color: #8FA8A0; }
+
+.ph-search-bar__submit {
+  padding: 0 20px;
+  height: 100%;
+  background: var(--ph-accent, #2F6F57);
+  color: #FFFFFF;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+  min-height: 44px;
+}
+
+.ph-search-bar__submit:hover { background: #1F3D36; }
+
+.ph-search-bar__close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: rgba(0,0,0,0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6B8078;
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.ph-search-bar__close:hover { background: rgba(0,0,0,0.1); color: #1F3D36; }
+
+/* =============================================
+   MOBILE MENU
+   ============================================= */
+
+.ph-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ph-mobile-menu--open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.ph-mobile-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background 0.3s ease;
+}
+
+.ph-mobile-menu--open .ph-mobile-backdrop {
+  background: rgba(0,0,0,0.45);
+}
+
+.ph-mobile-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 90vw);
+  background: var(--ph-mobile-bg, #FFFFFF);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(.4,0,.2,1);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.ph-mobile-menu--open .ph-mobile-panel {
+  transform: translateX(0);
+}
+
+.ph-mobile-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  flex-shrink: 0;
+}
+
+.ph-mobile-logo { display: flex; align-items: center; }
+
+.ph-mobile-logo__img {
+  height: calc(var(--ph-logo-height, 36px) * 0.75);
+  width: auto;
+  object-fit: contain;
+}
+
+.ph-mobile-logo__text {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ph-mobile-text, #1F3D36);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.ph-mobile-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: rgba(0,0,0,0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6B8078;
+  transition: background 0.18s ease;
+}
+
+.ph-mobile-close:hover { background: rgba(0,0,0,0.1); }
+
+.ph-mobile-nav { flex: 1; padding: 12px 0; }
+
+.ph-mobile-nav__list { list-style: none; margin: 0; padding: 0; }
+
+.ph-mobile-item { border-bottom: 1px solid rgba(0,0,0,0.05); }
+.ph-mobile-item:last-child { border-bottom: none; }
+
+.ph-mobile-item__link,
+.ph-mobile-item__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ph-mobile-text, #1F3D36);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.ph-mobile-item__link:hover,
+.ph-mobile-item__btn:hover {
+  color: var(--ph-accent, #2F6F57);
+  background: rgba(47,111,87,0.04);
+  text-decoration: none;
+}
+
+.ph-mobile-item__link--active { color: var(--ph-accent, #2F6F57); }
+
+.ph-mobile-item__chevron {
+  flex-shrink: 0;
+  color: #8FA8A0;
+  transition: transform 0.24s ease;
+}
+
+.ph-mobile-item__btn[aria-expanded="true"] .ph-mobile-item__chevron {
+  transform: rotate(180deg);
+  color: var(--ph-accent, #2F6F57);
+}
+
+.ph-mobile-sub {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s cubic-bezier(.4,0,.2,1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(0,0,0,0.02);
+}
+
+.ph-mobile-sub--open { max-height: 400px; }
+
+.ph-mobile-sub__link {
+  display: block;
+  padding: 13px 24px 13px 40px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #6B8078;
+  text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: color 0.15s ease;
+  position: relative;
+}
+
+.ph-mobile-sub__link::before {
+  content: '';
+  position: absolute;
+  left: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--ph-accent, #2F6F57);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.ph-mobile-sub__link:hover { color: var(--ph-accent, #2F6F57); text-decoration: none; }
+.ph-mobile-sub__link:hover::before { opacity: 1; }
+.ph-mobile-sub__link--active { color: var(--ph-accent, #2F6F57); font-weight: 700; }
+
+.ph-mobile-footer {
+  padding: 20px 24px 32px;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ph-mobile-phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ph-mobile-text, #1F3D36);
+  text-decoration: none;
+  padding: 12px 16px;
+  background: rgba(47,111,87,0.06);
+  border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.18s ease;
+}
+
+.ph-mobile-phone:hover { background: rgba(47,111,87,0.1); text-decoration: none; color: inherit; }
+
+.ph-mobile-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ph-mobile-cta:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none; color: inherit; }
+
+.ph-mobile-note {
+  font-size: 12px;
+  color: #8FA8A0;
+  text-align: center;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 1024px) {
+  .ph-nav__inner { padding: 0 32px; gap: 24px; }
+  .ph-search-bar__inner { padding: 14px 32px; }
+  .ph-announce__inner { padding: 9px 32px; }
+}
+
+@media (max-width: 900px) {
+  .ph-hamburger { display: flex; }
+  .ph-desktop-nav { display: none; }
+  .ph-phone-link { display: none; }
+  .ph-cta-btn { display: none; }
+  .ph-nav__inner { padding: 0 24px; gap: 16px; }
+  .ph-search-bar__inner { padding: 12px 24px; }
+  .ph-announce__inner { padding: 8px 24px; }
+}
+
+@media (max-width: 640px) {
+  .ph-nav__inner { padding: 0 20px; }
+  .ph-search-bar__inner { padding: 10px 20px; }
+  .ph-announce__text { font-size: 11.5px; }
+  .ph-search-bar__submit { font-size: 13px; padding: 0 14px; }
+}
+
+/* =============================================
+   SCROLL LOCK
+   ============================================= */
+
+body.ph-scroll-locked {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* =============================================
+   REDUCED MOTION
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-header,
+  .ph-nav,
+  .ph-dropdown,
+  .ph-mobile-panel,
+  .ph-mobile-backdrop,
+  .ph-search-bar,
+  .ph-logo__img,
+  .ph-cta-btn,
+  .ph-mobile-sub {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  var sectionId     = '{{ section.id }}';
+  var header        = document.getElementById('ph-' + sectionId);
+  var spacer        = document.getElementById('ph-spacer-' + sectionId);
+  var hamburger     = document.getElementById('ph-hamburger-' + sectionId);
+  var mobileMenu    = document.getElementById('ph-mobile-menu-' + sectionId);
+  var mobileClose   = document.getElementById('ph-mobile-close-' + sectionId);
+  var backdrop      = document.getElementById('ph-backdrop-' + sectionId);
+  var searchToggle  = document.getElementById('ph-search-toggle-' + sectionId);
+  var searchBar     = document.getElementById('ph-search-bar-' + sectionId);
+  var searchClose   = document.getElementById('ph-search-close-' + sectionId);
+  var searchInput   = document.getElementById('ph-search-input-' + sectionId);
+  var announceBar   = document.getElementById('ph-announce-' + sectionId);
+  var announceClose = document.getElementById('ph-announce-close-' + sectionId);
+
+  if (!header) return;
+
+  var stickyMode = header.dataset.sticky || 'always';
+  var lastScrollY = 0;
+  var isScrolled  = false;
+  var menuOpen    = false;
+  var searchOpen  = false;
+  var ticking     = false;
+
+  /* =============================================
+     SPACER HEIGHT
+     =============================================
+     Liquid দিয়ে initial height আগেই set হয়েছে।
+     এখন JS শুধু accurate fine-tune করে।
+  */
+
+  function updateSpacer() {
+    if (!spacer) return;
+    if (stickyMode === 'none') {
+      spacer.style.height = '0px';
+      return;
+    }
+    var h = header.getBoundingClientRect().height;
+    if (h > 0) {
+      spacer.style.height = h + 'px';
+    }
+  }
+
+  /* =============================================
+     SCROLL LOGIC
+     ============================================= */
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(handleScroll);
+      ticking = true;
+    }
+  }
+
+  function handleScroll() {
+    ticking = false;
+
+    var scrollY   = window.pageYOffset || document.documentElement.scrollTop;
+    var threshold = 40;
+
+    if (scrollY > threshold && !isScrolled) {
+      isScrolled = true;
+      header.classList.add('ph-header--scrolled');
+      requestAnimationFrame(updateSpacer);
+    } else if (scrollY <= threshold && isScrolled) {
+      isScrolled = false;
+      header.classList.remove('ph-header--scrolled');
+      requestAnimationFrame(updateSpacer);
+    }
+
+    if (stickyMode === 'scroll-up') {
+      if (scrollY > lastScrollY && scrollY > 120 && !menuOpen) {
+        header.classList.add('ph-header--hidden');
+      } else {
+        header.classList.remove('ph-header--hidden');
+      }
+    }
+
+    lastScrollY = scrollY <= 0 ? 0 : scrollY;
+  }
+
+  /* =============================================
+     MOBILE MENU
+     ============================================= */
+
+  function openMenu() {
+    menuOpen = true;
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Chiudi menu');
+    mobileMenu.classList.add('ph-mobile-menu--open');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('ph-scroll-locked');
+    header.classList.remove('ph-header--hidden');
+
+    setTimeout(function () {
+      var firstFocusable = mobileMenu.querySelector('button, a, input');
+      if (firstFocusable) firstFocusable.focus();
+    }, 60);
+  }
+
+  function closeMenu() {
+    menuOpen = false;
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Apri menu');
+    mobileMenu.classList.remove('ph-mobile-menu--open');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('ph-scroll-locked');
+    hamburger.focus();
+  }
+
+  if (hamburger) hamburger.addEventListener('click', function () { menuOpen ? closeMenu() : openMenu(); });
+  if (mobileClose) mobileClose.addEventListener('click', closeMenu);
+  if (backdrop) backdrop.addEventListener('click', closeMenu);
+
+  /* Mobile sub-menus */
+  var subBtns = document.querySelectorAll('#ph-mobile-menu-' + sectionId + ' .ph-mobile-item__btn');
+
+  subBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var isOpen   = this.getAttribute('aria-expanded') === 'true';
+      var targetId = this.getAttribute('aria-controls');
+      var sub      = document.getElementById(targetId);
+
+      subBtns.forEach(function (b) {
+        if (b !== btn) {
+          b.setAttribute('aria-expanded', 'false');
+          var s = document.getElementById(b.getAttribute('aria-controls'));
+          if (s) s.classList.remove('ph-mobile-sub--open');
+        }
+      });
+
+      this.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      if (sub) sub.classList.toggle('ph-mobile-sub--open', !isOpen);
+    });
+  });
+
+  /* Escape */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (menuOpen)   closeMenu();
+      if (searchOpen) closeSearch();
+    }
+  });
+
+  /* Focus trap */
+  if (mobileMenu) {
+    mobileMenu.addEventListener('keydown', function (e) {
+      if (!menuOpen || e.key !== 'Tab') return;
+      var focusable = Array.from(
+        mobileMenu.querySelectorAll('button, a, input, [tabindex]:not([tabindex="-1"])')
+      ).filter(function (el) { return !el.closest('[aria-hidden="true"]'); });
+
+      var first = focusable[0];
+      var last  = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    });
+  }
+
+  /* =============================================
+     SEARCH
+     ============================================= */
+
+  function openSearch() {
+    searchOpen = true;
+    if (searchBar)    { searchBar.classList.add('ph-search-bar--open'); searchBar.setAttribute('aria-hidden', 'false'); }
+    if (searchToggle) { searchToggle.setAttribute('aria-expanded', 'true'); searchToggle.classList.add('ph-active'); }
+    setTimeout(function () { if (searchInput) searchInput.focus(); }, 80);
+  }
+
+  function closeSearch() {
+    searchOpen = false;
+    if (searchBar)    { searchBar.classList.remove('ph-search-bar--open'); searchBar.setAttribute('aria-hidden', 'true'); }
+    if (searchToggle) { searchToggle.setAttribute('aria-expanded', 'false'); searchToggle.classList.remove('ph-active'); searchToggle.focus(); }
+  }
+
+  if (searchToggle && searchBar) {
+    searchToggle.addEventListener('click', function () { searchOpen ? closeSearch() : openSearch(); });
+  }
+  if (searchClose) searchClose.addEventListener('click', closeSearch);
+
+  /* =============================================
+     ANNOUNCEMENT DISMISS
+     ============================================= */
+
+  if (announceClose && announceBar) {
+    announceClose.addEventListener('click', function () {
+      announceBar.style.maxHeight  = announceBar.offsetHeight + 'px';
+      announceBar.style.overflow   = 'hidden';
+      announceBar.style.transition = 'max-height 0.28s ease, opacity 0.28s ease';
+
+      requestAnimationFrame(function () {
+        announceBar.style.maxHeight = '0';
+        announceBar.style.opacity   = '0';
+      });
+
+      setTimeout(function () {
+        announceBar.style.display = 'none';
+        updateSpacer();
+      }, 300);
+
+      try { sessionStorage.setItem('ph-announce-closed-{{ section.id }}', '1'); } catch (e) {}
+    });
+
+    try {
+      if (sessionStorage.getItem('ph-announce-closed-{{ section.id }}') === '1') {
+        announceBar.style.display = 'none';
+        /* announcement hidden হলে spacer ও ঠিক করো */
+        requestAnimationFrame(updateSpacer);
+      }
+    } catch (e) {}
+  }
+
+  /* =============================================
+     RESIZE
+     ============================================= */
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      updateSpacer();
+      if (window.innerWidth > 900 && menuOpen) closeMenu();
+      if (searchOpen) closeSearch();
+    }, 100);
+  });
+
+  /* =============================================
+     INIT
+     ============================================= */
+
+  /* DOM ready */
+  updateSpacer();
+
+  /* scroll check */
+  handleScroll();
+
+  /* scroll listener */
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* asset load */
+  window.addEventListener('load', function () {
+    updateSpacer();
+    setTimeout(updateSpacer, 200);
+    setTimeout(updateSpacer, 600);
+  });
+
+  /* ResizeObserver */
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(function () {
+      requestAnimationFrame(updateSpacer);
+    }).observe(header);
+  }
+
+  /* Shopify theme editor */
+  if (window.Shopify && window.Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function (e) {
+      if (e.detail.sectionId === sectionId) {
+        setTimeout(updateSpacer, 100);
+        handleScroll();
+      }
+    });
+    document.addEventListener('shopify:section:reorder', updateSpacer);
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "🧭 Header Premium",
+  "tag": "header",
+  "class": "ph-root",
+  "settings": [
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📌 Comportamento Sticky"
+    },
+    {
+      "type": "select",
+      "id": "sticky_behavior",
+      "label": "Comportamento sticky",
+      "options": [
+        { "value": "always",    "label": "Sempre fisso in cima"            },
+        { "value": "scroll-up", "label": "Appare solo scrollando verso su" },
+        { "value": "none",      "label": "Non sticky (posizione normale)"  }
+      ],
+      "default": "always"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_hero",
+      "label": "Trasparente sopra Hero",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📐 Altezza Header"
+    },
+    {
+      "type": "range",
+      "id": "header_height",
+      "label": "Altezza desktop (px)",
+      "min": 52,
+      "max": 100,
+      "step": 4,
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "header_height_scrolled",
+      "label": "Altezza desktop allo scroll (px)",
+      "min": 48,
+      "max": 88,
+      "step": 4,
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🎨 Colori Header"
+    },
+    {
+      "type": "color",
+      "id": "header_bg",
+      "label": "Sfondo header",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_scrolled",
+      "label": "Sfondo header (allo scroll)",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Colore testo e icone",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "text_color_scrolled",
+      "label": "Colore testo allo scroll",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Colore accento",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Colore bordo",
+      "default": "#E8E8E8"
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🖼️ Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo principale"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_scrolled",
+      "label": "Logo alternativo (allo scroll)"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Testo alternativo logo",
+      "default": "Homepage"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Altezza logo (px)",
+      "min": 20,
+      "max": 72,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "logo_height_scrolled",
+      "label": "Altezza logo allo scroll (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🗂️ Menu di Navigazione"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu principale",
+      "default": "main-menu"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size",
+      "label": "Dimensione testo navigazione (px)",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "dropdown_radius",
+      "label": "Raggio angoli dropdown (px)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "dropdown_show_dots",
+      "label": "Mostra pallini nei dropdown",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📞 Numero di Telefono"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Mostra numero di telefono",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Numero di telefono",
+      "default": "+39 02 000 0000"
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🔘 Pulsante CTA"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Mostra pulsante CTA",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Testo pulsante",
+      "default": "Richiedi Preventivo"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link pulsante"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "Sfondo pulsante",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "cta_fg",
+      "label": "Testo pulsante",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "cta_radius",
+      "label": "Raggio bordo pulsante (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🔍 Ricerca"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Mostra icona ricerca",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Testo placeholder ricerca",
+      "default": "Cerca nel sito..."
+    },
+    {
+      "type": "text",
+      "id": "search_btn_text",
+      "label": "Testo pulsante ricerca",
+      "default": "Cerca"
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🛒 Carrello"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Mostra icona carrello",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📱 Menu Mobile"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_bg",
+      "label": "Sfondo pannello mobile",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "mobile_text_color",
+      "label": "Colore testo mobile",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "text",
+      "id": "mobile_footer_note",
+      "label": "Nota a piè del menu mobile",
+      "default": "Risposta entro 24 ore · Preventivo gratuito"
+    },
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📢 Barra Annuncio"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Mostra barra annuncio",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Testo annuncio",
+      "default": "🎉 Offerta speciale: 20% di sconto sul primo servizio!"
+    },
+    {
+      "type": "url",
+      "id": "announce_cta_url",
+      "label": "Link nel testo annuncio"
+    },
+    {
+      "type": "text",
+      "id": "announce_cta_text",
+      "label": "Testo link annuncio"
+    },
+    {
+      "type": "color",
+      "id": "announce_bg",
+      "label": "Sfondo barra annuncio",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "announce_text_color",
+      "label": "Colore testo annuncio",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "announce_icon",
+      "label": "Mostra icona stella",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "announce_dismissible",
+      "label": "Mostrare pulsante chiudi",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header Premium",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

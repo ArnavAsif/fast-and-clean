@@ -1,0 +1,1004 @@
+{% comment %}
+  ============================================================
+  PREMIUM FOOTER — v2.1
+  Fix: newsletter now uses {% form 'customer' %} so subscribers
+  correctly appear in Shopify > Customers > Email subscribers.
+  ============================================================
+{% endcomment %}
+
+{%- liquid
+  assign footer_bg       = section.settings.footer_bg_color
+  assign logo_width      = section.settings.logo_width | default: 140
+  assign link_font_size  = section.settings.link_font_size | default: 13
+  assign link_spacing    = section.settings.link_spacing | default: 14
+  assign footer_padding  = section.settings.footer_padding | default: 80
+  assign show_social     = section.settings.show_social
+  assign show_newsletter = section.settings.show_newsletter
+  assign show_payment    = section.settings.show_payment
+  assign copyright_text  = section.settings.copyright_text
+  assign col1_menu       = section.settings.col1_menu
+  assign col2_menu       = section.settings.col2_menu
+  assign col3_menu       = section.settings.col3_menu
+  assign col1_heading    = section.settings.col1_heading
+  assign col2_heading    = section.settings.col2_heading
+  assign col3_heading    = section.settings.col3_heading
+  assign accent1         = section.settings.accent_color_1
+  assign accent2         = section.settings.accent_color_2
+-%}
+
+{%- style -%}
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+.pf2-footer {
+  --bg:          {{ footer_bg }};
+  --text:        rgba(255,255,255,0.55);
+  --text-hi:     rgba(255,255,255,0.9);
+  --heading:     #ffffff;
+  --border:      rgba(255,255,255,0.08);
+  --border-hi:   rgba(255,255,255,0.2);
+  --input-bg:    rgba(255,255,255,0.06);
+  --a1:          {{ accent1 }};
+  --a2:          {{ accent2 }};
+  --logo-w:      {{ logo_width }}px;
+  --pad:         {{ footer_padding }}px;
+  --link-size:   {{ link_font_size }}px;
+  --link-gap:    {{ link_spacing }}px;
+  --ease:        cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-fast:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.pf2-footer *, .pf2-footer *::before, .pf2-footer *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.pf2-footer {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pf2-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 256px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pf2-topbar {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--a1) 25%, var(--a2) 75%, transparent 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.pf2-glow {
+  position: absolute;
+  top: -200px; left: 20%;
+  width: 60%; height: 500px;
+  background: radial-gradient(ellipse at 50% 0%, var(--a1)0d 0%, var(--a2)08 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pf2-body {
+  position: relative;
+  z-index: 2;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: var(--pad) 64px;
+  display: grid;
+  grid-template-columns: 1fr 200px 200px 1fr;
+  gap: 0 48px;
+  align-items: start;
+}
+
+.pf2-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-right: 24px;
+  border-right: 1px solid var(--border);
+}
+
+.pf2-logo-link {
+  display: inline-block;
+  text-decoration: none;
+  transition: opacity 0.28s ease;
+  width: fit-content;
+}
+.pf2-logo-link:hover { opacity: 0.65; }
+.pf2-logo-link img {
+  width: var(--logo-w);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.pf2-logo-text {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--heading);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  display: inline-block;
+}
+
+.pf2-tagline {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text);
+  max-width: 220px;
+}
+
+.pf2-social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pf2-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
+}
+.pf2-social-link:hover {
+  border-color: var(--border-hi);
+  color: var(--heading);
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-3px);
+}
+.pf2-social-link svg {
+  width: 14px; height: 14px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  display: block;
+}
+
+.pf2-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pf2-col-heading {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--heading);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.pf2-col-toggle {
+  display: none;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 16px 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--heading);
+  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pf2-toggle-icon {
+  width: 14px; height: 14px;
+  stroke: var(--text); fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease);
+}
+.pf2-col-toggle.is-open .pf2-toggle-icon { transform: rotate(180deg); }
+
+.pf2-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--link-gap);
+}
+
+.pf2-nav-link {
+  font-size: var(--link-size);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  transition: color 0.22s ease;
+}
+.pf2-nav-link::before {
+  content: '';
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+  transition: width 0.3s var(--ease-fast);
+  flex-shrink: 0;
+}
+.pf2-nav-link:hover { color: var(--heading); }
+.pf2-nav-link:hover::before { width: 14px; }
+
+/* ── Newsletter ── */
+.pf2-nl-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+
+.pf2-nl-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.pf2-nl-heading {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--heading);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.pf2-nl-desc {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.pf2-nl-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf2-nl-input-row {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+  background: var(--input-bg);
+}
+.pf2-nl-input-row:focus-within {
+  border-color: var(--border-hi);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.04);
+}
+
+.pf2-nl-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: none;
+  outline: none;
+  padding: 13px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--text-hi);
+}
+.pf2-nl-input::placeholder { color: var(--text); opacity: 0.6; }
+
+.pf2-nl-btn {
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.pf2-nl-btn:hover { opacity: 0.88; }
+.pf2-nl-btn:active { transform: scale(0.97); }
+.pf2-nl-btn svg {
+  width: 12px; height: 12px;
+  stroke: currentColor; fill: none;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 0.22s ease;
+}
+.pf2-nl-btn:hover svg { transform: translateX(3px); }
+
+.pf2-nl-note {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--text);
+  opacity: 0.6;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.pf2-nl-msg {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 9px 13px;
+  border-radius: 6px;
+  font-weight: 400;
+}
+.pf2-nl-msg.success {
+  background: rgba(111,207,151,0.1);
+  color: #6fcf97;
+  border: 1px solid rgba(111,207,151,0.22);
+}
+.pf2-nl-msg.error {
+  background: rgba(235,87,87,0.1);
+  color: #eb8f8f;
+  border: 1px solid rgba(235,87,87,0.2);
+}
+
+/* ── Bottom bar ── */
+.pf2-bottom {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pf2-copyright {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.pf2-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pf2-payment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pf2-payment-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.5);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pf2-payment-pill:hover {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+}
+
+.pf2-lang { position: relative; }
+
+.pf2-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 7px 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+}
+.pf2-lang-btn:hover {
+  border-color: var(--border-hi);
+  color: var(--heading);
+  background: rgba(255,255,255,0.05);
+}
+.pf2-lang-arrow { transition: transform 0.26s var(--ease); }
+.pf2-lang.is-open .pf2-lang-arrow { transform: rotate(180deg); }
+
+.pf2-lang-drop {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  min-width: 160px;
+  background: #1c1c1c;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 -16px 48px rgba(0,0,0,0.4);
+  padding: 6px;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s var(--ease), visibility 0.24s;
+  z-index: 200;
+}
+.pf2-lang.is-open .pf2-lang-drop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.pf2-lang-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+.pf2-lang-opt:hover,
+.pf2-lang-opt.is-active { color: var(--heading); background: rgba(255,255,255,0.06); }
+.pf2-lang-opt.is-active { font-weight: 500; }
+
+.pf2-scroll-top {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 44px; height: 44px;
+  background: rgba(20,20,20,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-hi);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 800;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.32s ease, visibility 0.32s, transform 0.32s var(--ease), border-color 0.22s ease;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+.pf2-scroll-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.pf2-scroll-top:hover { border-color: var(--border-hi); transform: translateY(-4px); }
+.pf2-scroll-top svg {
+  width: 16px; height: 16px;
+  stroke: currentColor; fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  display: block;
+  transition: transform 0.22s ease;
+}
+.pf2-scroll-top:hover svg { transform: translateY(-2px); }
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .pf2-body {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    padding: 56px 40px 48px;
+    gap: 40px 40px;
+  }
+  .pf2-brand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    align-items: flex-start;
+    padding-right: 0;
+    padding-bottom: 32px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .pf2-nl-col {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-top: 36px;
+    max-width: 520px;
+  }
+  .pf2-bottom { padding: 22px 40px; }
+}
+
+@media (max-width: 768px) {
+  .pf2-body {
+    grid-template-columns: 1fr 1fr;
+    padding: 48px 32px 40px;
+    gap: 0;
+  }
+  .pf2-brand {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+  .pf2-nav-col { border-top: 1px solid var(--border); padding-top: 0; }
+  .pf2-nl-col { grid-column: 1 / -1; max-width: 100%; }
+  .pf2-bottom { padding: 20px 32px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .pf2-bottom-right { flex-wrap: wrap; gap: 12px; }
+}
+
+@media (max-width: 480px) {
+  .pf2-body { grid-template-columns: 1fr; padding: 36px 20px 28px; gap: 0; }
+  .pf2-brand { flex-direction: column; gap: 18px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .pf2-nav-col { border-top: 1px solid var(--border); padding-top: 0; }
+  .pf2-col-heading { display: none; }
+  .pf2-col-toggle { display: flex; }
+  .pf2-nav-list {
+    overflow: hidden;
+    max-height: 0; opacity: 0; gap: 0;
+    transition: max-height 0.38s var(--ease), opacity 0.28s ease, padding-bottom 0.28s ease;
+    padding-bottom: 0;
+  }
+  .pf2-nav-list.is-open { max-height: 600px; opacity: 1; gap: var(--link-gap); padding-bottom: 20px; }
+  .pf2-nl-col { grid-column: 1; border-top: 1px solid var(--border); padding-top: 28px; margin-top: 4px; max-width: 100%; }
+  .pf2-nl-input-row {
+    flex-direction: column; border-radius: 10px;
+    background: transparent; border: none; gap: 10px; overflow: visible;
+  }
+  .pf2-nl-input-row:focus-within { border: none; box-shadow: none; }
+  .pf2-nl-input {
+    background: var(--input-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 16px;
+    transition: border-color 0.25s ease;
+  }
+  .pf2-nl-input:focus { border-color: var(--border-hi); outline: none; }
+  .pf2-nl-btn { border-radius: 8px; justify-content: center; padding: 14px 20px; width: 100%; font-size: 11px; }
+  .pf2-bottom { padding: 20px 20px 32px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .pf2-bottom-right { gap: 10px; }
+  .pf2-payment { gap: 5px; }
+  .pf2-scroll-top { bottom: 18px; right: 18px; width: 40px; height: 40px; }
+}
+{%- endstyle -%}
+
+<footer class="pf2-footer" role="contentinfo">
+  <div class="pf2-topbar"></div>
+  <div class="pf2-glow" aria-hidden="true"></div>
+
+  <div class="pf2-body">
+
+    {%- comment %} ── BRAND ── {%- endcomment %}
+    <div class="pf2-brand">
+      <a href="{{ routes.root_url }}" class="pf2-logo-link" aria-label="{{ shop.name }}">
+        {%- if section.settings.logo != blank -%}
+          {{- section.settings.logo | image_url: width: 400 | image_tag: alt: section.settings.logo.alt | default: shop.name, loading: 'lazy', width: logo_width -}}
+        {%- else -%}
+          <span class="pf2-logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      {%- if section.settings.tagline != blank -%}
+        <p class="pf2-tagline">{{ section.settings.tagline }}</p>
+      {%- endif -%}
+
+      {%- if show_social -%}
+        <div class="pf2-social" aria-label="Social media">
+          {%- if section.settings.social_instagram != blank -%}
+            <a href="{{ section.settings.social_instagram }}" class="pf2-social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.social_facebook != blank -%}
+            <a href="{{ section.settings.social_facebook }}" class="pf2-social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.social_twitter != blank -%}
+            <a href="{{ section.settings.social_twitter }}" class="pf2-social-link" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20L20 4" stroke-width="2"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.social_tiktok != blank -%}
+            <a href="{{ section.settings.social_tiktok }}" class="pf2-social-link" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.social_youtube != blank -%}
+            <a href="{{ section.settings.social_youtube }}" class="pf2-social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.social_pinterest != blank -%}
+            <a href="{{ section.settings.social_pinterest }}" class="pf2-social-link" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4c0 3-2 5-4 7-2-2-4-4-4-7zm4-9C6.48 3 2 7.48 2 13c0 4.18 2.62 7.75 6.32 9.15-.07-.63-.14-1.6.03-2.29.15-.62 1-4.24 1-4.24s-.25-.51-.25-1.27c0-1.19.69-2.08 1.55-2.08.73 0 1.08.55 1.08 1.21 0 .74-.47 1.84-.71 2.85-.2.86.43 1.55 1.27 1.55 1.52 0 2.54-1.96 2.54-4.27 0-1.76-1.19-3.08-3.33-3.08-2.43 0-3.95 1.82-3.95 3.85 0 .7.19 1.18.5 1.56.14.17.16.23.11.43-.03.14-.11.48-.15.61-.05.2-.19.26-.36.19-1.01-.41-1.48-1.53-1.48-2.79 0-2.06 1.75-4.56 5.24-4.56 2.8 0 4.64 2.03 4.64 4.21 0 2.88-1.59 5.04-3.94 5.04-.78 0-1.54-.42-1.79-.9l-.51 1.95c-.18.7-.66 1.59-1 2.12.75.23 1.55.35 2.37.35C17.52 21 22 16.52 22 11S17.52 1 12 1z"/></svg>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment %} ── NAV COL 1 ── {%- endcomment %}
+    {%- if col1_heading != blank or col1_menu != blank -%}
+      {%- assign menu1 = linklists[col1_menu] -%}
+      <div class="pf2-nav-col">
+        {%- if col1_heading != blank -%}
+          <span class="pf2-col-heading">{{ col1_heading }}</span>
+          <button type="button" class="pf2-col-toggle" data-pf2-toggle aria-expanded="false" aria-controls="pf2-list-1">
+            {{ col1_heading }}
+            <svg class="pf2-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        {%- endif -%}
+        {%- if menu1 != blank -%}
+          <ul class="pf2-nav-list" id="pf2-list-1" role="list">
+            {%- for link in menu1.links -%}
+              <li><a href="{{ link.url }}" class="pf2-nav-link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ── NAV COL 2 ── {%- endcomment %}
+    {%- if col2_heading != blank or col2_menu != blank -%}
+      {%- assign menu2 = linklists[col2_menu] -%}
+      <div class="pf2-nav-col">
+        {%- if col2_heading != blank -%}
+          <span class="pf2-col-heading">{{ col2_heading }}</span>
+          <button type="button" class="pf2-col-toggle" data-pf2-toggle aria-expanded="false" aria-controls="pf2-list-2">
+            {{ col2_heading }}
+            <svg class="pf2-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        {%- endif -%}
+        {%- if menu2 != blank -%}
+          <ul class="pf2-nav-list" id="pf2-list-2" role="list">
+            {%- for link in menu2.links -%}
+              <li><a href="{{ link.url }}" class="pf2-nav-link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ── NAV COL 3 ── {%- endcomment %}
+    {%- if col3_heading != blank or col3_menu != blank -%}
+      {%- assign menu3 = linklists[col3_menu] -%}
+      <div class="pf2-nav-col">
+        {%- if col3_heading != blank -%}
+          <span class="pf2-col-heading">{{ col3_heading }}</span>
+          <button type="button" class="pf2-col-toggle" data-pf2-toggle aria-expanded="false" aria-controls="pf2-list-3">
+            {{ col3_heading }}
+            <svg class="pf2-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        {%- endif -%}
+        {%- if menu3 != blank -%}
+          <ul class="pf2-nav-list" id="pf2-list-3" role="list">
+            {%- for link in menu3.links -%}
+              <li><a href="{{ link.url }}" class="pf2-nav-link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ── NEWSLETTER — FIXED ── {%- endcomment %}
+    {%- if show_newsletter -%}
+      <div class="pf2-nl-col">
+        <p class="pf2-nl-eyebrow">{{ section.settings.nl_eyebrow | default: 'Newsletter' }}</p>
+        <p class="pf2-nl-heading">{{ section.settings.nl_heading | default: 'Stay in the loop' }}</p>
+        {%- if section.settings.nl_desc != blank -%}
+          <p class="pf2-nl-desc">{{ section.settings.nl_desc }}</p>
+        {%- endif -%}
+
+        {%- comment -%}
+          FIX: Use Shopify's native {% form 'customer' %} tag.
+          The two hidden fields are required:
+          - contact[tags] = newsletter  → tags the customer record
+          - customer[accepts_marketing] = true  → opts them into email marketing
+          This is what Shopify reads to populate Customers > Email subscribers.
+        {%- endcomment -%}
+        {%- form 'customer', id: 'pf2-nl-form', class: 'pf2-nl-wrap' -%}
+
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="hidden" name="customer[accepts_marketing]" value="true">
+
+          {%- if form.errors -%}
+            <p class="pf2-nl-msg error" role="alert">
+              {{ form.errors.translated_fields['email'] | capitalize }}
+              {{ form.errors.messages['email'] }}
+            </p>
+          {%- endif -%}
+
+          {%- if form.posted_successfully? -%}
+            <p class="pf2-nl-msg success" role="alert">
+              {{ section.settings.nl_success | default: "You're subscribed. Thank you." }}
+            </p>
+          {%- else -%}
+            <div class="pf2-nl-input-row">
+              <label for="pf2-nl-email" class="visually-hidden">
+                {{ section.settings.nl_placeholder | default: 'Your email address' }}
+              </label>
+              <input
+                type="email"
+                id="pf2-nl-email"
+                class="pf2-nl-input"
+                name="contact[email]"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.nl_placeholder | default: 'Your email address' }}"
+                autocomplete="email"
+                required
+                aria-required="true"
+              >
+              <button type="submit" class="pf2-nl-btn">
+                {{ section.settings.nl_btn | default: 'Subscribe' }}
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          {%- endif -%}
+
+        {%- endform -%}
+
+        {%- if section.settings.nl_note != blank -%}
+          <p class="pf2-nl-note">{{ section.settings.nl_note }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+
+  {%- comment %} ── BOTTOM BAR ── {%- endcomment %}
+  <div class="pf2-bottom">
+    <p class="pf2-copyright">
+      {%- if copyright_text != blank -%}
+        {{ copyright_text }}
+      {%- else -%}
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+      {%- endif -%}
+    </p>
+
+    <div class="pf2-bottom-right">
+      <div class="pf2-lang" id="pf2-lang">
+        <button type="button" class="pf2-lang-btn" id="pf2-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="pf2-lang-label">
+            {%- if localization.available_languages.size > 1 -%}
+              {{ localization.language.iso_code | upcase }}
+            {%- else -%}
+              EN
+            {%- endif -%}
+          </span>
+          <svg class="pf2-lang-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        {%- if localization.available_languages.size > 1 -%}
+          {%- form 'localization', id: 'pf2-lang-form' -%}
+            <input type="hidden" name="locale_code" id="pf2-lang-input" value="{{ localization.language.iso_code }}">
+            <ul class="pf2-lang-drop" role="listbox" aria-label="Select language">
+              {%- for language in localization.available_languages -%}
+                <li role="option" aria-selected="{% if language.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}">
+                  <button type="button" class="pf2-lang-opt{% if language.iso_code == localization.language.iso_code %} is-active{% endif %}" data-locale="{{ language.iso_code }}">
+                    {{ language.endonym_name }}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endform -%}
+        {%- else -%}
+          <ul class="pf2-lang-drop" role="listbox" aria-label="Select language">
+            <li role="option" aria-selected="true">
+              <button type="button" class="pf2-lang-opt is-active" data-label="EN">English</button>
+            </li>
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- if show_payment -%}
+        <div class="pf2-payment" aria-label="Accepted payment methods">
+          <span class="pf2-payment-pill">Visa</span>
+          <span class="pf2-payment-pill">Mastercard</span>
+          <span class="pf2-payment-pill">PayPal</span>
+          <span class="pf2-payment-pill">Apple Pay</span>
+          <span class="pf2-payment-pill">Google Pay</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+</footer>
+
+<button type="button" class="pf2-scroll-top" id="pf2-scroll-top" aria-label="Back to top" style="--bg:{{ footer_bg }};--border:rgba(255,255,255,0.1);--text-hi:rgba(255,255,255,0.85);">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Scroll to top ── */
+  var scrollBtn = document.getElementById('pf2-scroll-top');
+  if (scrollBtn) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        requestAnimationFrame(function () {
+          scrollBtn.classList.toggle('is-visible', window.scrollY > 400);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    scrollBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ── Language switcher ── */
+  var langWrap  = document.getElementById('pf2-lang');
+  var langBtn   = document.getElementById('pf2-lang-btn');
+  var langLabel = document.getElementById('pf2-lang-label');
+  var langInput = document.getElementById('pf2-lang-input');
+  var langForm  = document.getElementById('pf2-lang-form');
+
+  if (langWrap && langBtn) {
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = langWrap.classList.toggle('is-open');
+      langBtn.setAttribute('aria-expanded', String(open));
+    });
+    langWrap.querySelectorAll('.pf2-lang-opt').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        var locale = opt.dataset.locale;
+        var label  = opt.dataset.label;
+        if (locale && langInput && langForm) {
+          langInput.value = locale;
+          langForm.submit();
+          return;
+        }
+        if (label && langLabel) {
+          langLabel.textContent = label;
+          langWrap.querySelectorAll('.pf2-lang-opt').forEach(function (b) { b.classList.remove('is-active'); });
+          opt.classList.add('is-active');
+        }
+        langWrap.classList.remove('is-open');
+        langBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', function () {
+      if (langWrap.classList.contains('is-open')) {
+        langWrap.classList.remove('is-open');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && langWrap.classList.contains('is-open')) {
+        langWrap.classList.remove('is-open');
+        langBtn.setAttribute('aria-expanded', 'false');
+        langBtn.focus();
+      }
+    });
+  }
+
+  /* ── Mobile accordion ── */
+  document.querySelectorAll('[data-pf2-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('aria-controls');
+      var list = targetId ? document.getElementById(targetId) : null;
+      if (!list) return;
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.classList.toggle('is-open', !isOpen);
+      list.classList.toggle('is-open', !isOpen);
+    });
+  });
+
+  /* ── Newsletter: no JS needed — Shopify native form handles everything ── */
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Premium Footer v2",
+  "class": "pf2-section",
+  "settings": [
+    { "type": "header", "content": "Brand" },
+    { "type": "image_picker", "id": "logo", "label": "Footer logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 260, "step": 10, "unit": "px", "default": 140 },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Crafted for those who demand the extraordinary." },
+
+    { "type": "header", "content": "Social media" },
+    { "type": "checkbox", "id": "show_social", "label": "Show social icons", "default": true },
+    { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+    { "type": "url", "id": "social_twitter", "label": "X / Twitter URL" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok URL" },
+    { "type": "url", "id": "social_youtube", "label": "YouTube URL" },
+    { "type": "url", "id": "social_pinterest", "label": "Pinterest URL" },
+
+    { "type": "header", "content": "Navigation columns" },
+    { "type": "text", "id": "col1_heading", "label": "Column 1 heading", "default": "Shop" },
+    { "type": "link_list", "id": "col1_menu", "label": "Column 1 menu" },
+    { "type": "text", "id": "col2_heading", "label": "Column 2 heading", "default": "Company" },
+    { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu" },
+    { "type": "text", "id": "col3_heading", "label": "Column 3 heading", "default": "Support" },
+    { "type": "link_list", "id": "col3_menu", "label": "Column 3 menu" },
+
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter column", "default": true },
+    { "type": "text", "id": "nl_eyebrow", "label": "Newsletter eyebrow", "default": "Newsletter" },
+    { "type": "text", "id": "nl_heading", "label": "Newsletter heading", "default": "Stay in the loop" },
+    { "type": "text", "id": "nl_desc", "label": "Newsletter description", "default": "New arrivals, exclusive offers, and editorial updates — direct to your inbox." },
+    { "type": "text", "id": "nl_placeholder", "label": "Email placeholder", "default": "Your email address" },
+    { "type": "text", "id": "nl_btn", "label": "Button label", "default": "Subscribe" },
+    { "type": "text", "id": "nl_success", "label": "Success message", "default": "You're subscribed. Thank you." },
+    { "type": "text", "id": "nl_note", "label": "Privacy note (leave blank to hide)", "default": "No spam, ever. Unsubscribe anytime." },
+
+    { "type": "header", "content": "Appearance" },
+    { "type": "color", "id": "footer_bg_color", "label": "Background color", "default": "#080808" },
+    { "type": "color", "id": "accent_color_1", "label": "Accent gradient — start", "default": "#00b1f0" },
+    { "type": "color", "id": "accent_color_2", "label": "Accent gradient — end", "default": "#0f7139" },
+    { "type": "range", "id": "link_font_size", "label": "Link font size", "min": 11, "max": 17, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "link_spacing", "label": "Link vertical spacing", "min": 2, "max": 24, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "footer_padding", "label": "Desktop top/bottom padding", "min": 50, "max": 140, "step": 5, "unit": "px", "default": 80 },
+
+    { "type": "header", "content": "Bottom bar" },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment methods", "default": true },
+    { "type": "text", "id": "copyright_text", "label": "Copyright text", "info": "Leave blank to auto-generate." }
+  ],
+  "presets": [
+    { "name": "Premium Footer v2" }
+  ]
+}
+{% endschema %}

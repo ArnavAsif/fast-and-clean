@@ -1,0 +1,1817 @@
+<section
+  class="pjm-section"
+  id="pjm-{{ section.id }}"
+  style="
+    --pjm-bg: {{ section.settings.background_color }};
+    --pjm-card-bg: {{ section.settings.card_bg }};
+    --pjm-accent: {{ section.settings.accent_color }};
+    --pjm-primary: {{ section.settings.primary_color }};
+    --pjm-heading-color: {{ section.settings.heading_color }};
+    --pjm-text-color: {{ section.settings.text_color }};
+    --pjm-line-color: {{ section.settings.line_color }};
+    --pjm-pt: {{ section.settings.padding_top }}px;
+    --pjm-pb: {{ section.settings.padding_bottom }}px;
+  "
+>
+
+  {%- comment %} Ambient glow {%- endcomment %}
+  <div class="pjm-ambient" aria-hidden="true">
+    <div class="pjm-ambient__blob pjm-ambient__blob--1"></div>
+    <div class="pjm-ambient__blob pjm-ambient__blob--2"></div>
+  </div>
+
+  <div class="pjm-container">
+
+    {%- comment %} ══ HEADER ══ {%- endcomment %}
+    {%- if section.settings.show_header -%}
+      <div class="pjm-header">
+
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="pjm-eyebrow pjm-fade" style="--d:0s;">
+            <span class="pjm-eyebrow__inner">
+              <span class="pjm-eyebrow__icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <circle cx="6" cy="6" r="5.25" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M4 6L5.5 7.5L8.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              {{ section.settings.eyebrow }}
+            </span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pjm-heading pjm-fade" style="--d:0.08s; font-size:{{ section.settings.heading_size }}px;">
+            {%- if section.settings.heading_highlight != blank -%}
+              {%- assign hl   = section.settings.heading_highlight -%}
+              {%- assign full = section.settings.heading -%}
+              {%- if full contains hl -%}
+                {{ full | split: hl | first }}<span class="pjm-heading__hl">{{ hl }}</span>{{ full | split: hl | last }}
+              {%- else -%}
+                {{ full }}
+              {%- endif -%}
+            {%- else -%}
+              {{ section.settings.heading }}
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.subheading != blank -%}
+          <p class="pjm-subheading pjm-fade" style="--d:0.14s;">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ══ JOURNEY TIMELINE ══ {%- endcomment %}
+    <div class="pjm-journey" role="list" aria-label="Passaggi del nostro processo">
+
+      {%- comment %} Connecting line {%- endcomment %}
+      <div class="pjm-connline" aria-hidden="true">
+        <div class="pjm-connline__track">
+          <div class="pjm-connline__progress" id="pjm-progress-{{ section.id }}"></div>
+        </div>
+      </div>
+
+      {%- assign step_count = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'journey_step' -%}
+          {%- assign step_count = step_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign step_idx = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'journey_step' -%}
+
+          <div
+            class="pjm-step pjm-fade"
+            style="--d:{{ step_idx | times: 0.1 | plus: 0.2 }}s;"
+            role="listitem"
+            data-step="{{ step_idx }}"
+            {{ block.shopify_attributes }}
+          >
+
+            {%- comment %} Step node (circle with number) {%- endcomment %}
+            <div class="pjm-step__node-wrap">
+  <div class="pjm-step__node" aria-hidden="true">
+    <span class="pjm-step__num">{{ step_idx | plus: 1 }}</span>
+    <div class="pjm-step__node-ring"></div>
+  </div>
+
+
+  {%- assign last_step_index = step_count | minus: 1 -%}
+
+  {%- if step_idx < last_step_index -%}
+    <div class="pjm-step__dot-trail" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  {%- endif -%}
+</div>
+
+            {%- comment %} Card {%- endcomment %}
+            <div
+              class="pjm-card"
+              style="--card-accent: {{ block.settings.accent_color | default: section.settings.accent_color }};"
+            >
+
+              {%- comment %} ── ILLUSTRATION / UI WIDGET ── {%- endcomment %}
+              <div class="pjm-card__illustration" aria-hidden="true">
+
+                {%- case block.settings.illustration -%}
+
+                  {%- when 'booking' -%}
+                    {%- comment %} Booking — Calendar UI {%- endcomment %}
+                    <div class="pjm-il pjm-il--booking">
+                      <div class="pjm-il__cal">
+                        <div class="pjm-il__cal-header">
+                          <span class="pjm-il__cal-month">{{ block.settings.il_label_1 | default: 'Marzo 2025' }}</span>
+                          <div class="pjm-il__cal-nav">
+                            <span></span><span></span>
+                          </div>
+                        </div>
+                        <div class="pjm-il__cal-grid">
+                          {%- for d in (1..28) -%}
+                            <span class="pjm-il__cal-day
+                              {%- if d == 12 %} pjm-il__cal-day--today{%- endif -%}
+                              {%- if d == 18 %} pjm-il__cal-day--selected{%- endif -%}
+                              {%- if d == 7 or d == 14 or d == 21 %} pjm-il__cal-day--dot{%- endif -%}
+                            ">{{ d }}</span>
+                          {%- endfor -%}
+                        </div>
+                        <div class="pjm-il__cal-time">
+                          <span class="pjm-il__cal-time-slot pjm-il__cal-time-slot--pick">09:00</span>
+                          <span class="pjm-il__cal-time-slot">11:00</span>
+                          <span class="pjm-il__cal-time-slot">14:00</span>
+                        </div>
+                      </div>
+                      <div class="pjm-il__booking-confirm">
+                        <span class="pjm-il__booking-confirm-dot"></span>
+                        <span>{{ block.settings.il_label_2 | default: 'Prenotazione confermata' }}</span>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                    </div>
+
+                  {%- when 'inspection' -%}
+                    {%- comment %} Inspection — Checklist UI {%- endcomment %}
+                    <div class="pjm-il pjm-il--inspection">
+                      <div class="pjm-il__checklist">
+                        <div class="pjm-il__checklist-title">
+                          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                            <rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                            <path d="M3.5 6.5L5.5 8.5L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          {{ block.settings.il_label_1 | default: 'Lista Ispezione' }}
+                        </div>
+                        <div class="pjm-il__checklist-items">
+                          {%- assign cl1 = block.settings.checklist_1 | default: 'Cucina' -%}
+                          {%- assign cl2 = block.settings.checklist_2 | default: 'Bagno' -%}
+                          {%- assign cl3 = block.settings.checklist_3 | default: 'Camere' -%}
+                          {%- assign cl4 = block.settings.checklist_4 | default: 'Aree comuni' -%}
+                          <div class="pjm-il__check-item pjm-il__check-item--done">
+                            <span class="pjm-il__check-box pjm-il__check-box--done"></span>
+                            <span>{{ cl1 }}</span>
+                          </div>
+                          <div class="pjm-il__check-item pjm-il__check-item--done">
+                            <span class="pjm-il__check-box pjm-il__check-box--done"></span>
+                            <span>{{ cl2 }}</span>
+                          </div>
+                          <div class="pjm-il__check-item pjm-il__check-item--active">
+                            <span class="pjm-il__check-box pjm-il__check-box--active"></span>
+                            <span>{{ cl3 }}</span>
+                          </div>
+                          <div class="pjm-il__check-item">
+                            <span class="pjm-il__check-box"></span>
+                            <span>{{ cl4 }}</span>
+                          </div>
+                        </div>
+                        <div class="pjm-il__progress-bar">
+                          <div class="pjm-il__progress-fill" style="width:60%"></div>
+                        </div>
+                        <span class="pjm-il__progress-label">{{ block.settings.il_label_2 | default: '60% completato' }}</span>
+                      </div>
+                    </div>
+
+                  {%- when 'cleaning' -%}
+                    {%- comment %} Cleaning — Sparkle / Activity UI {%- endcomment %}
+                    <div class="pjm-il pjm-il--cleaning">
+                      <div class="pjm-il__clean-card">
+                        <div class="pjm-il__clean-header">
+                          <span class="pjm-il__clean-status">
+                            <span class="pjm-il__clean-pulse"></span>
+                            {{ block.settings.il_label_1 | default: 'In corso' }}
+                          </span>
+                          <span class="pjm-il__clean-time">{{ block.settings.il_label_2 | default: '2h 30m' }}</span>
+                        </div>
+                        <div class="pjm-il__sparkles" aria-hidden="true">
+                          <span class="pjm-il__sparkle pjm-il__sparkle--1">✦</span>
+                          <span class="pjm-il__sparkle pjm-il__sparkle--2">✦</span>
+                          <span class="pjm-il__sparkle pjm-il__sparkle--3">✦</span>
+                          <span class="pjm-il__sparkle pjm-il__sparkle--4">✦</span>
+                          <span class="pjm-il__sparkle pjm-il__sparkle--5">✦</span>
+                        </div>
+                        <div class="pjm-il__clean-icon">
+                          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.5" opacity="0.15"/>
+                            <path d="M11 24L15 16L19 20L23 13L26 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="26" cy="18" r="2" fill="currentColor"/>
+                          </svg>
+                        </div>
+                        <div class="pjm-il__clean-tasks">
+                          <div class="pjm-il__clean-task pjm-il__clean-task--done">
+                            <span></span>Pavimenti
+                          </div>
+                          <div class="pjm-il__clean-task pjm-il__clean-task--active">
+                            <span></span>Superfici
+                          </div>
+                          <div class="pjm-il__clean-task">
+                            <span></span>Bagni
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  {%- when 'quality' -%}
+                    {%- comment %} Quality — Badge Stamp UI {%- endcomment %}
+                    <div class="pjm-il pjm-il--quality">
+                      <div class="pjm-il__badge-wrap">
+                        <div class="pjm-il__badge-stamp">
+                          <div class="pjm-il__badge-outer">
+                            <div class="pjm-il__badge-inner">
+                              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                <path d="M14 3L16.2 8.4L22 8.8L17.6 12.8L19 18.5L14 15.5L9 18.5L10.4 12.8L6 8.8L11.8 8.4L14 3Z" fill="currentColor" opacity="0.9"/>
+                              </svg>
+                            </div>
+                          </div>
+                          <div class="pjm-il__badge-text-ring" aria-hidden="true">
+                            <span>{{ block.settings.il_label_1 | default: 'QUALITÀ VERIFICATA' }}</span>
+                          </div>
+                        </div>
+                        <div class="pjm-il__badge-confirm">
+                          <div class="pjm-il__badge-check">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                              <path d="M3 8L6.5 11.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </div>
+                          <span>{{ block.settings.il_label_2 | default: 'Garanzia 100%' }}</span>
+                        </div>
+                        <div class="pjm-il__badge-stars" aria-hidden="true">
+                          ★★★★★
+                        </div>
+                      </div>
+                    </div>
+
+                  {%- when 'custom' -%}
+                    {%- comment %} Custom — Generic clean UI card {%- endcomment %}
+                    <div class="pjm-il pjm-il--custom">
+                      <div class="pjm-il__custom-card">
+                        <div class="pjm-il__custom-icon">
+                          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="1.5" opacity="0.2"/>
+                            <path d="M10 16L14 20L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                        {%- if block.settings.il_label_1 != blank -%}
+                          <span class="pjm-il__custom-label">{{ block.settings.il_label_1 }}</span>
+                        {%- endif -%}
+                        {%- if block.settings.il_label_2 != blank -%}
+                          <span class="pjm-il__custom-sub">{{ block.settings.il_label_2 }}</span>
+                        {%- endif -%}
+                      </div>
+                    </div>
+
+                {%- endcase -%}
+
+              </div>
+
+              {%- comment %} ── CARD CONTENT ── {%- endcomment %}
+              <div class="pjm-card__content">
+
+                <div class="pjm-card__step-label">
+                  {{ section.settings.step_prefix | default: 'Fase' }} {{ step_idx | plus: 1 }}
+                </div>
+
+                {%- if block.settings.title != blank -%}
+                  <h3 class="pjm-card__title">{{ block.settings.title }}</h3>
+                {%- endif -%}
+
+                {%- if block.settings.description != blank -%}
+                  <p class="pjm-card__desc">{{ block.settings.description }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.duration != blank -%}
+                  <div class="pjm-card__meta">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                      <circle cx="6.5" cy="6.5" r="5.75" stroke="currentColor" stroke-width="1.2"/>
+                      <path d="M6.5 3.5V6.5L8.5 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>{{ block.settings.duration }}</span>
+                  </div>
+                {%- endif -%}
+
+              </div>
+
+              {%- comment %} Card accent bar {%- endcomment %}
+              <div class="pjm-card__bar" aria-hidden="true"></div>
+
+            </div>
+
+          </div>
+
+          {%- assign step_idx = step_idx | plus: 1 -%}
+
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+
+    {%- comment %} ══ BOTTOM GUARANTEE BAR ══ {%- endcomment %}
+    {%- if section.settings.show_guarantee -%}
+      <div class="pjm-guarantee pjm-fade" style="--d:0.7s;">
+
+        <div class="pjm-guarantee__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2.5L4 7V14C4 19.523 8.477 24.5 14 25.5C19.523 24.5 24 19.523 24 14V7L14 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9.5 14L12 16.5L18.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="pjm-guarantee__body">
+          <strong class="pjm-guarantee__title">{{ section.settings.guarantee_title | default: 'Garanzia Soddisfazione 100%' }}</strong>
+          <span class="pjm-guarantee__text">{{ section.settings.guarantee_text | default: 'Se non sei soddisfatto, ritorniamo gratuitamente entro 48 ore.' }}</span>
+        </div>
+
+        {%- if section.settings.cta_text != blank -%}
+          <a
+            href="{{ section.settings.cta_url | default: '#' }}"
+            class="pjm-guarantee__cta"
+            style="background:{{ section.settings.cta_bg }}; color:{{ section.settings.cta_fg }}; border-radius:{{ section.settings.cta_radius }}px;"
+          >
+            <span>{{ section.settings.cta_text }}</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {%- endif -%}
+
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<style>
+/* =============================================
+   PROCESS JOURNEY MAP — v1.0
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.pjm-section {
+  background: var(--pjm-bg, #F7F7F7);
+  padding-top: var(--pjm-pt, 100px);
+  padding-bottom: var(--pjm-pb, 100px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient blobs */
+.pjm-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pjm-ambient__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.pjm-ambient__blob--1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(47,111,87,0.07) 0%, transparent 70%);
+  top: -200px;
+  left: -100px;
+}
+
+.pjm-ambient__blob--2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(31,61,54,0.05) 0%, transparent 70%);
+  bottom: -150px;
+  right: -80px;
+}
+
+.pjm-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+.pjm-fade {
+  opacity: 0;
+  animation: pjmFadeUp 0.6s cubic-bezier(.22,.68,0,1.1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes pjmFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+
+.pjm-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+/* Eyebrow */
+.pjm-eyebrow {
+  margin-bottom: 18px;
+}
+
+.pjm-eyebrow__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(47,111,87,0.08);
+  border: 1px solid rgba(47,111,87,0.18);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pjm-accent, #2F6F57);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-eyebrow__icon {
+  display: flex;
+  align-items: center;
+  color: var(--pjm-accent, #2F6F57);
+}
+
+/* Heading */
+.pjm-heading {
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 800;
+  color: var(--pjm-heading-color, #1F3D36);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  max-width: 680px;
+}
+
+.pjm-heading__hl {
+  color: var(--pjm-accent, #2F6F57);
+}
+
+/* Subheading */
+.pjm-subheading {
+  font-size: 16px;
+  color: var(--pjm-text-color, #6B8078);
+  line-height: 1.75;
+  margin: 0;
+  max-width: 520px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =============================================
+   JOURNEY TIMELINE
+   ============================================= */
+
+.pjm-journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 48px;
+}
+
+/* ── Connecting line track (desktop) ── */
+.pjm-connline {
+  position: absolute;
+  top: 28px;
+  left: calc(12.5% + 20px);
+  right: calc(12.5% + 20px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pjm-connline__track {
+  height: 2px;
+  background: rgba(47,111,87,0.12);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pjm-connline__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pjm-accent, #2F6F57), rgba(47,111,87,0.4));
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* =============================================
+   STEP
+   ============================================= */
+
+.pjm-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+  padding: 0 12px;
+}
+
+/* ── Node (circle) ── */
+.pjm-step__node-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.pjm-step__node {
+  width: 56px;
+  height: 56px;
+  background: var(--pjm-primary, #1F3D36);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 0 6px rgba(47,111,87,0.1),
+    0 4px 12px rgba(31,61,54,0.2);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  z-index: 2;
+}
+
+.pjm-step:hover .pjm-step__node {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 8px rgba(47,111,87,0.12),
+    0 8px 24px rgba(31,61,54,0.28);
+}
+
+.pjm-step__num {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.pjm-step__node-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(47,111,87,0.25);
+  animation: pjmSpin 12s linear infinite;
+}
+
+@keyframes pjmSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Dot trail between steps */
+.pjm-step__dot-trail {
+  display: none;
+}
+
+/* =============================================
+   CARD
+   ============================================= */
+
+.pjm-card {
+  background: var(--pjm-card-bg, #FFFFFF);
+  border-radius: 18px;
+  border: 1px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.04),
+    0 4px 16px rgba(0,0,0,0.06);
+  transition:
+    transform 0.24s cubic-bezier(.4,0,.2,1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.pjm-step:hover .pjm-card {
+  transform: translateY(-6px);
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.04),
+    0 20px 44px rgba(31,61,54,0.13);
+  border-color: rgba(47,111,87,0.18);
+}
+
+/* Accent bar top */
+.pjm-card__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent, var(--pjm-accent, #2F6F57));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+.pjm-step:hover .pjm-card__bar {
+  transform: scaleX(1);
+}
+
+/* ── ILLUSTRATION AREA ── */
+.pjm-card__illustration {
+  height: 170px;
+  background: linear-gradient(135deg, rgba(47,111,87,0.04), rgba(31,61,54,0.03));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* ── CARD CONTENT ── */
+.pjm-card__content {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+
+.pjm-card__step-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--card-accent, var(--pjm-accent, #2F6F57));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-card__title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pjm-heading-color, #1F3D36);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-card__desc {
+  font-size: 13px;
+  color: var(--pjm-text-color, #6B8078);
+  line-height: 1.65;
+  margin: 0 0 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  flex: 1;
+}
+
+.pjm-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pjm-accent, #2F6F57);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =============================================
+   ILLUSTRATIONS
+   ============================================= */
+
+/* ── BOOKING: Calendar ── */
+.pjm-il--booking {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.pjm-il__cal {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.pjm-il__cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pjm-il__cal-month {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pjm-primary, #1F3D36);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__cal-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.pjm-il__cal-nav span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(47,111,87,0.1);
+  display: block;
+}
+
+.pjm-il__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.pjm-il__cal-day {
+  width: 100%;
+  aspect-ratio: 1;
+  font-size: 7px;
+  font-weight: 500;
+  color: #6B8078;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  position: relative;
+}
+
+.pjm-il__cal-day--today {
+  background: rgba(47,111,87,0.1);
+  color: var(--pjm-accent, #2F6F57);
+  font-weight: 700;
+}
+
+.pjm-il__cal-day--selected {
+  background: var(--pjm-primary, #1F3D36);
+  color: #FFFFFF;
+  font-weight: 800;
+  border-radius: 4px;
+}
+
+.pjm-il__cal-day--dot::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 3px;
+  background: var(--pjm-accent, #2F6F57);
+  border-radius: 50%;
+}
+
+.pjm-il__cal-time {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.pjm-il__cal-time-slot {
+  font-size: 8px;
+  font-weight: 600;
+  color: #8FA8A0;
+  background: rgba(0,0,0,0.04);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__cal-time-slot--pick {
+  background: var(--pjm-accent, #2F6F57);
+  color: #FFFFFF;
+}
+
+.pjm-il__booking-confirm {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(47,111,87,0.08);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--pjm-accent, #2F6F57);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__booking-confirm-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--pjm-accent, #2F6F57);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── INSPECTION: Checklist ── */
+.pjm-il--inspection {
+  padding: 14px;
+  width: 100%;
+}
+
+.pjm-il__checklist {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.pjm-il__checklist-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pjm-primary, #1F3D36);
+  margin-bottom: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pjm-il__check-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #8FA8A0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__check-item--done { color: var(--pjm-primary, #1F3D36); }
+.pjm-il__check-item--active { color: var(--pjm-accent, #2F6F57); font-weight: 700; }
+
+.pjm-il__check-box {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1.5px solid #D4E8E1;
+  flex-shrink: 0;
+}
+
+.pjm-il__check-box--done {
+  background: var(--pjm-accent, #2F6F57);
+  border-color: var(--pjm-accent, #2F6F57);
+  background-image: url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.5 4.5L3.5 6.5L7.5 2.5' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.pjm-il__check-box--active {
+  border-color: var(--pjm-accent, #2F6F57);
+  background: rgba(47,111,87,0.1);
+}
+
+.pjm-il__progress-bar {
+  height: 4px;
+  background: rgba(47,111,87,0.12);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.pjm-il__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pjm-primary, #1F3D36), var(--pjm-accent, #2F6F57));
+  border-radius: 100px;
+}
+
+.pjm-il__progress-label {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #8FA8A0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── CLEANING: Sparkle Activity ── */
+.pjm-il--cleaning {
+  padding: 14px;
+  width: 100%;
+}
+
+.pjm-il__clean-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.pjm-il__clean-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pjm-il__clean-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--pjm-accent, #2F6F57);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__clean-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pjm-accent, #2F6F57);
+  animation: pjmPulse 1.5s ease infinite;
+}
+
+@keyframes pjmPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(47,111,87,0.4); }
+  50%      { box-shadow: 0 0 0 4px rgba(47,111,87,0); }
+}
+
+.pjm-il__clean-time {
+  font-size: 9px;
+  font-weight: 600;
+  color: #8FA8A0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Sparkles */
+.pjm-il__sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pjm-il__sparkle {
+  position: absolute;
+  color: var(--pjm-accent, #2F6F57);
+  font-size: 12px;
+  opacity: 0;
+  animation: pjmSparkle 2.4s ease infinite;
+}
+
+.pjm-il__sparkle--1 { top: 15%; left: 12%; animation-delay: 0s;    font-size: 10px; }
+.pjm-il__sparkle--2 { top: 20%; right: 14%; animation-delay: 0.4s; font-size: 8px;  }
+.pjm-il__sparkle--3 { bottom: 28%; left: 18%; animation-delay: 0.8s; font-size: 14px; }
+.pjm-il__sparkle--4 { top: 45%; right: 8%;  animation-delay: 1.2s; font-size: 9px;  }
+.pjm-il__sparkle--5 { bottom: 15%; right: 20%; animation-delay: 1.6s; font-size: 11px; }
+
+@keyframes pjmSparkle {
+  0%,100% { opacity: 0; transform: scale(0.6) rotate(0deg);   }
+  40%,60% { opacity: 0.8; transform: scale(1) rotate(15deg);  }
+}
+
+.pjm-il__clean-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--pjm-primary, #1F3D36);
+  margin: 4px 0 8px;
+}
+
+.pjm-il__clean-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pjm-il__clean-task {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 500;
+  color: #A0B4AF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__clean-task span {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1.3px solid #D4E8E1;
+  flex-shrink: 0;
+}
+
+.pjm-il__clean-task--done {
+  color: var(--pjm-primary, #1F3D36);
+}
+
+.pjm-il__clean-task--done span {
+  background: var(--pjm-accent, #2F6F57);
+  border-color: var(--pjm-accent, #2F6F57);
+}
+
+.pjm-il__clean-task--active {
+  color: var(--pjm-accent, #2F6F57);
+  font-weight: 700;
+}
+
+.pjm-il__clean-task--active span {
+  border-color: var(--pjm-accent, #2F6F57);
+  background: rgba(47,111,87,0.15);
+  animation: pjmPulse 1.2s ease infinite;
+}
+
+/* ── QUALITY: Badge Stamp ── */
+.pjm-il--quality {
+  padding: 14px;
+  width: 100%;
+}
+
+.pjm-il__badge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pjm-il__badge-stamp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pjm-il__badge-outer {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--pjm-primary, #1F3D36), var(--pjm-accent, #2F6F57));
+  clip-path: polygon(50% 0%, 61% 12%, 75% 7%, 78% 22%, 93% 25%, 90% 40%, 100% 50%, 90% 60%, 93% 75%, 78% 78%, 75% 93%, 61% 88%, 50% 100%, 39% 88%, 25% 93%, 22% 78%, 7% 75%, 10% 60%, 0% 50%, 10% 40%, 7% 25%, 22% 22%, 25% 7%, 39% 12%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pjmBadgePop 0.6s cubic-bezier(.34,1.56,.64,1) 0.8s both;
+  color: #FFFFFF;
+}
+
+@keyframes pjmBadgePop {
+  from { transform: scale(0) rotate(-15deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+
+.pjm-il__badge-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pjm-il__badge-text-ring {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+}
+
+.pjm-il__badge-text-ring span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+  background: transparent;
+  border: 1px dashed rgba(47,111,87,0.2);
+  border-radius: 50%;
+  animation: pjmSpin 16s linear infinite reverse;
+}
+
+.pjm-il__badge-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pjm-primary, #1F3D36);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__badge-check {
+  width: 20px;
+  height: 20px;
+  background: var(--pjm-accent, #2F6F57);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.pjm-il__badge-stars {
+  font-size: 11px;
+  color: #F0A800;
+  letter-spacing: 1px;
+}
+
+/* ── CUSTOM ── */
+.pjm-il--custom {
+  padding: 14px;
+  width: 100%;
+}
+
+.pjm-il__custom-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.pjm-il__custom-icon {
+  color: var(--pjm-accent, #2F6F57);
+}
+
+.pjm-il__custom-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pjm-primary, #1F3D36);
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-il__custom-sub {
+  font-size: 10px;
+  color: #8FA8A0;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =============================================
+   GUARANTEE BAR
+   ============================================= */
+
+.pjm-guarantee {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--pjm-primary, #1F3D36);
+  border-radius: 18px;
+  padding: 24px 32px;
+  flex-wrap: wrap;
+}
+
+.pjm-guarantee__icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #A8D5C2;
+  flex-shrink: 0;
+}
+
+.pjm-guarantee__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 200px;
+}
+
+.pjm-guarantee__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+.pjm-guarantee__text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.58);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.pjm-guarantee__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  padding: 13px 24px;
+  white-space: nowrap;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.pjm-guarantee__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  text-decoration: none;
+  color: inherit;
+}
+
+.pjm-guarantee__cta svg {
+  transition: transform 0.22s ease;
+  flex-shrink: 0;
+}
+
+.pjm-guarantee__cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* =============================================
+   RESPONSIVE — 1100px (3 cols)
+   ============================================= */
+
+@media (max-width: 1100px) {
+  .pjm-container { padding: 0 32px; }
+
+  .pjm-journey {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 32px;
+  }
+
+  .pjm-connline { display: none; }
+
+  .pjm-step { padding: 0; }
+}
+
+/* =============================================
+   RESPONSIVE — 768px
+   ============================================= */
+
+@media (max-width: 768px) {
+  .pjm-container { padding: 0 24px; }
+
+  .pjm-guarantee {
+    padding: 20px 24px;
+    gap: 16px;
+  }
+
+  .pjm-guarantee__icon { width: 44px; height: 44px; }
+}
+
+/* =============================================
+   RESPONSIVE — 640px (MOBILE)
+   Vertical stacked journey
+   ============================================= */
+
+@media (max-width: 640px) {
+  .pjm-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .pjm-container { padding: 0 20px; }
+
+  .pjm-header { margin-bottom: 40px; }
+
+  /* ── Mobile: vertical single column ── */
+  .pjm-journey {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  /* Vertical connecting line */
+  .pjm-journey::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    left: 27px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--pjm-accent, #2F6F57), rgba(47,111,87,0.15));
+    border-radius: 2px;
+    z-index: 0;
+  }
+
+  .pjm-connline { display: none; }
+
+  /* ── Mobile step: horizontal layout ── */
+  .pjm-step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0 0 24px 0;
+    position: relative;
+  }
+
+  .pjm-step:last-child { padding-bottom: 0; }
+
+  .pjm-step__node-wrap {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    margin-left: -14px
+  }
+
+  .pjm-step__node {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pjm-step__num { font-size: 15px; }
+
+  .pjm-step__dot-trail {
+    display: none;
+  }
+
+  /* Card: no illustration on mobile, inline */
+  .pjm-card {
+    flex: 1;
+  }
+
+  .pjm-card__illustration {
+    height: 130px;
+  }
+
+  .pjm-card__content {
+    padding: 16px 16px 18px;
+  }
+
+  .pjm-card__title { font-size: 15px; }
+  .pjm-card__desc  { font-size: 12.5px; }
+
+  /* Guarantee */
+  .pjm-guarantee {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    border-radius: 14px;
+    gap: 14px;
+  }
+
+  .pjm-guarantee__cta {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+}
+
+/* =============================================
+   REDUCED MOTION
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pjm-fade { animation: none; opacity: 1; transform: none; }
+  .pjm-step__node-ring,
+  .pjm-il__badge-text-ring span { animation: none; }
+  .pjm-il__sparkle { animation: none; opacity: 0.4; }
+  .pjm-il__clean-pulse { animation: none; }
+  .pjm-il__clean-task--active span { animation: none; }
+  .pjm-il__badge-outer { animation: none; }
+  .pjm-step:hover .pjm-card { transform: none; }
+  .pjm-guarantee__cta:hover { transform: none; }
+  .pjm-connline__progress { transition: none; }
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  /* Animate progress line on scroll */
+  var progress = document.getElementById('pjm-progress-{{ section.id }}');
+  if (!progress) return;
+
+  var animated = false;
+
+  function animateLine() {
+    if (animated) return;
+    var section = document.getElementById('pjm-{{ section.id }}');
+    if (!section) return;
+    var rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.75) {
+      animated = true;
+      progress.style.width = '100%';
+    }
+  }
+
+  window.addEventListener('scroll', animateLine, { passive: true });
+  animateLine();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "🗺️ Processo — Journey Map",
+  "tag": "section",
+  "class": "pjm-root",
+  "max_blocks": 6,
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📐 Layout & Spaziatura"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Spazio sopra (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Spazio sotto (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🎨 Colori"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Sfondo sezione",
+      "default": "#F7F7F7"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Sfondo card",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Colore accento",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Colore primario",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Colore titoli",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Colore testo",
+      "default": "#6B8078"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Colore linea connettore",
+      "default": "#2F6F57"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📋 Intestazione Sezione"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Mostra intestazione",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Testo eyebrow",
+      "default": "Come Funziona"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titolo sezione",
+      "default": "Il tuo percorso verso una casa impeccabile"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Dimensione titolo (px)",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Parola da evidenziare",
+      "default": "impeccabile"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Sottotitolo",
+      "default": "Un processo semplice, trasparente e senza sorprese. Dalla prenotazione al risultato finale."
+    },
+    {
+      "type": "text",
+      "id": "step_prefix",
+      "label": "Prefisso step (es: Fase, Step, Passo)",
+      "default": "Fase"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🛡️ Barra Garanzia"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_guarantee",
+      "label": "Mostra barra garanzia",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "guarantee_title",
+      "label": "Titolo garanzia",
+      "default": "Garanzia Soddisfazione 100%"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Testo garanzia",
+      "default": "Se non sei soddisfatto, ritorniamo gratuitamente entro 48 ore. Nessuna domanda."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Testo pulsante",
+      "default": "Prenota Ora"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link pulsante"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "Sfondo pulsante",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "cta_fg",
+      "label": "Testo pulsante",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "cta_radius",
+      "label": "Raggio bordo pulsante (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 10
+    }
+
+  ],
+
+  "blocks": [
+    {
+      "type": "journey_step",
+      "name": "🗺️ Fase del Percorso",
+      "settings": [
+
+        {
+          "type": "header",
+          "content": "🎨 Illustrazione"
+        },
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "Tipo illustrazione UI",
+          "options": [
+            { "value": "booking",    "label": "📅 Prenotazione — Calendario" },
+            { "value": "inspection", "label": "✅ Ispezione — Checklist"      },
+            { "value": "cleaning",   "label": "✨ Pulizia — Sparkle Activity" },
+            { "value": "quality",    "label": "🏅 Qualità — Badge Stamp"      },
+            { "value": "custom",     "label": "⚙️ Custom — Generico"          }
+          ],
+          "default": "booking"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Colore accento card (override)",
+          "info": "Sovrascrive il colore per questa card specifica."
+        },
+
+        {
+          "type": "header",
+          "content": "🏷️ Testi nell'Illustrazione"
+        },
+        {
+          "type": "text",
+          "id": "il_label_1",
+          "label": "Testo UI — Etichetta 1",
+          "info": "Es: nome del mese per calendario, titolo checklist, stato cleaning, testo badge stamp.",
+          "placeholder": "Es: Marzo 2025"
+        },
+        {
+          "type": "text",
+          "id": "il_label_2",
+          "label": "Testo UI — Etichetta 2",
+          "info": "Es: conferma prenotazione, % completamento, tempo, testo garanzia.",
+          "placeholder": "Es: Prenotazione confermata"
+        },
+
+        {
+          "type": "header",
+          "content": "📝 Checklist (solo per Ispezione)"
+        },
+        {
+          "type": "text",
+          "id": "checklist_1",
+          "label": "Voce checklist 1 (completata)",
+          "default": "Cucina"
+        },
+        {
+          "type": "text",
+          "id": "checklist_2",
+          "label": "Voce checklist 2 (completata)",
+          "default": "Bagno"
+        },
+        {
+          "type": "text",
+          "id": "checklist_3",
+          "label": "Voce checklist 3 (in corso)",
+          "default": "Camere"
+        },
+        {
+          "type": "text",
+          "id": "checklist_4",
+          "label": "Voce checklist 4 (da fare)",
+          "default": "Aree comuni"
+        },
+
+        {
+          "type": "header",
+          "content": "✍️ Contenuto Card"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titolo fase",
+          "default": "Prenota Online"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descrizione",
+          "default": "Scegli data, orario e tipologia di servizio dal nostro sistema di prenotazione. Conferma immediata via email o WhatsApp."
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "Tempo / Durata (opzionale)",
+          "placeholder": "Es: Solo 2 minuti",
+          "info": "Mostrato con icona orologio sotto la descrizione."
+        }
+
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Processo — Journey Map",
+      "category": "Process & How It Works",
+      "blocks": [
+        {
+          "type": "journey_step",
+          "settings": {
+            "illustration": "booking",
+            "il_label_1": "Marzo 2025",
+            "il_label_2": "Prenotazione confermata",
+            "title": "Prenota Online",
+            "description": "Scegli data, orario e servizio dal nostro sistema. Conferma immediata via email o WhatsApp.",
+            "duration": "Solo 2 minuti"
+          }
+        },
+        {
+          "type": "journey_step",
+          "settings": {
+            "illustration": "inspection",
+            "il_label_1": "Lista Ispezione",
+            "il_label_2": "Sopralluogo completato",
+            "checklist_1": "Cucina",
+            "checklist_2": "Bagno",
+            "checklist_3": "Camere",
+            "checklist_4": "Aree comuni",
+            "title": "Sopralluogo e Piano",
+            "description": "Il nostro team verifica l'ambiente e definisce un piano d'intervento personalizzato e dettagliato.",
+            "duration": "30 minuti"
+          }
+        },
+        {
+          "type": "journey_step",
+          "settings": {
+            "illustration": "cleaning",
+            "il_label_1": "In corso",
+            "il_label_2": "2h 30m",
+            "title": "Pulizia Professionale",
+            "description": "I nostri esperti eseguono il servizio con prodotti eco-certificati e tecniche professionali di alto livello.",
+            "duration": "2–5 ore"
+          }
+        },
+        {
+          "type": "journey_step",
+          "settings": {
+            "illustration": "quality",
+            "il_label_1": "QUALITÀ VERIFICATA",
+            "il_label_2": "Garanzia 100%",
+            "title": "Controllo Qualità",
+            "description": "Ispezione finale con checklist dettagliata. Se qualcosa non è perfetto, lo risolviamo immediatamente.",
+            "duration": "Garanzia 48h"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

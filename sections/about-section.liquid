@@ -1,0 +1,1284 @@
+<section
+  class="abt-section"
+  id="abt-{{ section.id }}"
+  style="
+    --abt-bg: {{ section.settings.background_color }};
+    --abt-accent: {{ section.settings.accent_color }};
+    --abt-primary: {{ section.settings.primary_color }};
+    --abt-heading-color: {{ section.settings.heading_color }};
+    --abt-text-color: {{ section.settings.text_color }};
+    --abt-card-bg: {{ section.settings.highlight_bg }};
+    --abt-pt: {{ section.settings.padding_top }}px;
+    --abt-pb: {{ section.settings.padding_bottom }}px;
+    --abt-img-radius: {{ section.settings.image_radius }}px;
+  "
+>
+  <div class="abt-container">
+
+    {%- comment %} ══════════════════════════
+        LEFT — IMAGE COLUMN
+    ══════════════════════════ {%- endcomment %}
+    <div class="abt-visual">
+
+      <div class="abt-image-stack">
+
+        {%- comment %} Decorative background shape {%- endcomment %}
+        {%- if section.settings.show_deco -%}
+          <div class="abt-deco" aria-hidden="true"></div>
+        {%- endif -%}
+
+        {%- comment %} Main image {%- endcomment %}
+        <div class="abt-image-main-wrap">
+          {%- if section.settings.main_image != blank -%}
+            <img
+              src="{{ section.settings.main_image | image_url: width: 1000 }}"
+              srcset="
+                {{ section.settings.main_image | image_url: width: 500  }} 500w,
+                {{ section.settings.main_image | image_url: width: 800  }} 800w,
+                {{ section.settings.main_image | image_url: width: 1000 }} 1000w
+              "
+              sizes="(max-width: 768px) 100vw, 50vw"
+              alt="{{ section.settings.main_image.alt | default: 'Il nostro team di pulizie professionali' }}"
+              class="abt-image-main"
+              loading="lazy"
+              width="1000"
+              height="1200"
+            >
+          {%- else -%}
+            <div class="abt-image-placeholder">
+              <div class="abt-image-placeholder__inner">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="56" height="56" rx="12" fill="#E8F2EE"/>
+                  <path d="M18 40C18 33.373 22.477 28 28 28C33.523 28 38 33.373 38 40" stroke="#2F6F57" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="28" cy="22" r="7" stroke="#2F6F57" stroke-width="1.8"/>
+                </svg>
+                <p>Carica immagine principale</p>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment %} Secondary inset image {%- endcomment %}
+        {%- if section.settings.show_secondary_image and section.settings.secondary_image != blank -%}
+          <div class="abt-image-inset">
+            <img
+              src="{{ section.settings.secondary_image | image_url: width: 400 }}"
+              srcset="
+                {{ section.settings.secondary_image | image_url: width: 200 }} 200w,
+                {{ section.settings.secondary_image | image_url: width: 400 }} 400w
+              "
+              sizes="200px"
+              alt="{{ section.settings.secondary_image.alt | default: 'Dettaglio servizio pulizie' }}"
+              class="abt-image-inset__img"
+              loading="lazy"
+              width="400"
+              height="400"
+            >
+          </div>
+        {%- elsif section.settings.show_secondary_image -%}
+          <div class="abt-image-inset abt-image-inset--placeholder" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 2L16.8 8.24L23.8 8.8L18.6 13.44L20.24 20.32L14 16.8L7.76 20.32L9.4 13.44L4.2 8.8L11.2 8.24L14 2Z" fill="#2F6F57" stroke="#2F6F57" stroke-width="0.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        {%- endif -%}
+
+        {%- comment %} Floating experience badge {%- endcomment %}
+        {%- if section.settings.show_exp_badge -%}
+          <div class="abt-exp-badge" aria-label="{{ section.settings.exp_number }} {{ section.settings.exp_label }}">
+            <span class="abt-exp-badge__number">{{ section.settings.exp_number }}</span>
+            <span class="abt-exp-badge__label">{{ section.settings.exp_label }}</span>
+          </div>
+        {%- endif -%}
+
+      </div>
+    </div>
+
+    {%- comment %} ══════════════════════════
+        RIGHT — CONTENT COLUMN
+    ══════════════════════════ {%- endcomment %}
+    <div class="abt-content">
+
+      {%- comment %} Eyebrow {%- endcomment %}
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="abt-eyebrow abt-fade" style="--delay: 0s;">
+          <span class="abt-eyebrow__dot" aria-hidden="true"></span>
+          <span class="abt-eyebrow__text">{{ section.settings.eyebrow }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- comment %} Heading {%- endcomment %}
+      {%- if section.settings.heading != blank -%}
+        <h2
+          class="abt-heading abt-fade"
+          style="
+            --delay: 0.1s;
+            font-size: {{ section.settings.heading_size }}px;
+          "
+        >
+          {%- if section.settings.heading_highlight != blank -%}
+            {%- assign hl   = section.settings.heading_highlight -%}
+            {%- assign full = section.settings.heading -%}
+            {%- if full contains hl -%}
+              {%- assign before = full | split: hl | first -%}
+              {%- assign after  = full | split: hl | last  -%}
+              {{ before }}<span class="abt-heading__hl">{{ hl }}</span>{{ after }}
+            {%- else -%}
+              {{ full }}
+            {%- endif -%}
+          {%- else -%}
+            {{ section.settings.heading }}
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+
+      {%- comment %} Paragraph {%- endcomment %}
+      {%- if section.settings.paragraph != blank -%}
+        <p
+          class="abt-para abt-fade"
+          style="--delay: 0.18s;"
+        >
+          {{ section.settings.paragraph }}
+        </p>
+      {%- endif -%}
+
+      {%- comment %} Second paragraph {%- endcomment %}
+      {%- if section.settings.paragraph_2 != blank -%}
+        <p
+          class="abt-para abt-fade"
+          style="--delay: 0.24s;"
+        >
+          {{ section.settings.paragraph_2 }}
+        </p>
+      {%- endif -%}
+
+      {%- comment %} Divider {%- endcomment %}
+      {%- if section.settings.show_divider -%}
+        <div class="abt-divider abt-fade" style="--delay: 0.28s;" aria-hidden="true"></div>
+      {%- endif -%}
+
+      {%- comment %} Key Highlights {%- endcomment %}
+      {%- if section.settings.show_highlights -%}
+        <div class="abt-highlights abt-fade" style="--delay: 0.32s;">
+
+          {%- for i in (1..3) -%}
+            {%- assign title_key = 'highlight_' | append: i | append: '_title' -%}
+            {%- assign desc_key  = 'highlight_' | append: i | append: '_desc'  -%}
+            {%- assign icon_key  = 'highlight_' | append: i | append: '_icon'  -%}
+            {%- assign h_title   = section.settings[title_key] -%}
+            {%- assign h_desc    = section.settings[desc_key]  -%}
+            {%- assign h_icon    = section.settings[icon_key]  -%}
+
+            {%- if h_title != blank -%}
+              <div class="abt-highlight">
+
+                <div class="abt-highlight__icon-wrap" aria-hidden="true">
+                  {%- case h_icon -%}
+
+                    {%- when 'experience' -%}
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 6V10.5L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+
+                    {%- when 'trust' -%}
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 2L3 5.5V10.5C3 14.09 6.13 17.36 10 18C13.87 17.36 17 14.09 17 10.5V5.5L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+
+                    {%- when 'quality' -%}
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 1.5L12.35 6.63L18 7.39L13.9 11.37L14.95 17L10 14.27L5.05 17L6.1 11.37L2 7.39L7.65 6.63L10 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                      </svg>
+
+                    {%- when 'team' -%}
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="7.5" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M2 16.5C2 13.739 4.462 11.5 7.5 11.5C10.538 11.5 13 13.739 13 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="14.5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M16 13.5C17.38 13.96 18.5 15.1 18.5 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                      </svg>
+
+                    {%- when 'leaf' -%}
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 4C16 4 16 12 10 14C7.333 14.667 4.667 14 3 13C3 13 4 6 10 4C12.667 3.333 14.667 3.333 16 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M4 16L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+
+                    {%- when 'clock' -%}
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 5.5V10L12.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+
+                    {%- else -%}
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M7 10L9.2 12.2L13.4 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+
+                  {%- endcase -%}
+                </div>
+
+                <div class="abt-highlight__body">
+                  <span class="abt-highlight__title">{{ h_title }}</span>
+                  {%- if h_desc != blank -%}
+                    <span class="abt-highlight__desc">{{ h_desc }}</span>
+                  {%- endif -%}
+                </div>
+
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+
+        </div>
+      {%- endif -%}
+
+      {%- comment %} CTA Row {%- endcomment %}
+      {%- assign has_p = section.settings.cta_primary_text   | strip -%}
+      {%- assign has_s = section.settings.cta_secondary_text | strip -%}
+      {%- if has_p != blank or has_s != blank -%}
+        <div class="abt-ctas abt-fade" style="--delay: 0.42s;">
+
+          {%- if has_p != blank -%}
+            <a
+              href="{{ section.settings.cta_primary_url | default: '#' }}"
+              class="abt-btn abt-btn--primary"
+              style="
+                background: {{ section.settings.btn_primary_bg }};
+                color: {{ section.settings.btn_primary_fg }};
+                border-radius: {{ section.settings.btn_radius }}px;
+              "
+              aria-label="{{ section.settings.cta_primary_text }}"
+            >
+              <span>{{ section.settings.cta_primary_text }}</span>
+              <svg class="abt-btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if has_s != blank -%}
+            <a
+              href="{{ section.settings.cta_secondary_url | default: '#' }}"
+              class="abt-btn abt-btn--ghost"
+              style="
+                color: {{ section.settings.btn_ghost_fg }};
+                border-radius: {{ section.settings.btn_radius }}px;
+              "
+              aria-label="{{ section.settings.cta_secondary_text }}"
+            >
+              <span>{{ section.settings.cta_secondary_text }}</span>
+              <svg class="abt-btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {%- endif -%}
+
+        </div>
+      {%- endif -%}
+
+      {%- comment %} Trust line {%- endcomment %}
+      {%- if section.settings.trust_line != blank -%}
+        <p class="abt-trust-line abt-fade" style="--delay: 0.5s;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 1.5L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1.5Z" fill="#F0A800" stroke="#F0A800" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 1.5L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1.5Z" fill="#F0A800" stroke="#F0A800" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 1.5L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1.5Z" fill="#F0A800" stroke="#F0A800" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 1.5L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1.5Z" fill="#F0A800" stroke="#F0A800" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 1.5L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1.5Z" fill="#F0A800" stroke="#F0A800" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+          <span>{{ section.settings.trust_line }}</span>
+        </p>
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* =============================================
+   ABOUT SECTION — PREMIUM CLEANING v1.0
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.abt-section {
+  background: var(--abt-bg, #FFFFFF);
+  padding-top: var(--abt-pt, 100px);
+  padding-bottom: var(--abt-pb, 100px);
+  overflow: hidden;
+}
+
+/* ── CONTAINER ── */
+.abt-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  align-items: center;
+}
+
+/* =============================================
+   ANIMATIONS — fade in only (strict)
+   ============================================= */
+
+.abt-fade {
+  opacity: 0;
+  animation: abtFade 0.65s ease forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.abt-visual {
+  opacity: 0;
+  animation: abtFade 0.7s ease 0.05s forwards;
+}
+
+@keyframes abtFade {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* =============================================
+   LEFT — IMAGE STACK
+   ============================================= */
+
+.abt-visual {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.abt-image-stack {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Decorative background shape */
+.abt-deco {
+  position: absolute;
+  top: 32px;
+  left: -24px;
+  right: 24px;
+  bottom: -24px;
+  background: linear-gradient(
+    135deg,
+    rgba(47, 111, 87, 0.07) 0%,
+    rgba(31, 61, 54, 0.04) 100%
+  );
+  border-radius: var(--abt-img-radius, 16px);
+  z-index: 0;
+}
+
+/* Main image wrapper */
+.abt-image-main-wrap {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--abt-img-radius, 16px);
+  overflow: hidden;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 20px 40px rgba(31, 61, 54, 0.1),
+    0 40px 80px rgba(31, 61, 54, 0.06);
+}
+
+.abt-image-main {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Image placeholder */
+.abt-image-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(135deg, #F0F6F3, #E4EEE9);
+  border: 2px dashed rgba(47, 111, 87, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abt-image-placeholder__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px;
+  text-align: center;
+}
+
+.abt-image-placeholder__inner p {
+  font-size: 13px;
+  color: #6B8078;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Secondary inset image */
+.abt-image-inset {
+  position: absolute;
+  bottom: -24px;
+  right: -20px;
+  z-index: 2;
+  width: 130px;
+  height: 130px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    0 12px 28px rgba(31, 61, 54, 0.14);
+  border: 4px solid #FFFFFF;
+}
+
+.abt-image-inset__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.abt-image-inset--placeholder {
+  background: linear-gradient(135deg, #2F6F57, #1F3D36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Experience badge */
+.abt-exp-badge {
+  position: absolute;
+  top: 28px;
+  right: -20px;
+  z-index: 3;
+  background: #1F3D36;
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.12),
+    0 12px 24px rgba(31, 61, 54, 0.24);
+  min-width: 90px;
+  text-align: center;
+}
+
+.abt-exp-badge__number {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.abt-exp-badge__label {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.3;
+}
+
+/* =============================================
+   RIGHT — CONTENT COLUMN
+   ============================================= */
+
+.abt-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Eyebrow ── */
+.abt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.abt-eyebrow__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--abt-accent, #2F6F57);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(47, 111, 87, 0.15);
+}
+
+.abt-eyebrow__text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--abt-accent, #2F6F57);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Heading ── */
+.abt-heading {
+  font-size: clamp(28px, 2.8vw, 46px);
+  font-weight: 800;
+  color: var(--abt-heading-color, #1F3D36);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0 0 22px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  max-width: 480px;
+}
+
+.abt-heading__hl {
+  color: var(--abt-accent, #2F6F57);
+  position: relative;
+  display: inline;
+}
+
+/* ── Paragraph ── */
+.abt-para {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--abt-text-color, #5A7570);
+  line-height: 1.8;
+  margin: 0 0 16px 0;
+  max-width: 480px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Divider ── */
+.abt-divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--abt-accent, #2F6F57),
+    rgba(47, 111, 87, 0.2)
+  );
+  border-radius: 2px;
+  margin: 8px 0 28px 0;
+}
+
+/* ── Highlights ── */
+.abt-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 36px;
+}
+
+.abt-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--abt-card-bg, #F7F7F7);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+  cursor: default;
+}
+
+.abt-highlight:hover {
+  background: #FFFFFF;
+  border-color: rgba(47, 111, 87, 0.18);
+  transform: translateX(4px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 8px 20px rgba(31, 61, 54, 0.08);
+}
+
+.abt-highlight__icon-wrap {
+  width: 42px;
+  height: 42px;
+  background: rgba(47, 111, 87, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--abt-accent, #2F6F57);
+  flex-shrink: 0;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease;
+}
+
+.abt-highlight:hover .abt-highlight__icon-wrap {
+  background: var(--abt-accent, #2F6F57);
+  color: #FFFFFF;
+}
+
+.abt-highlight__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.abt-highlight__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--abt-heading-color, #1F3D36);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.3;
+}
+
+.abt-highlight__desc {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--abt-text-color, #6B8078);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* ── CTA Row ── */
+.abt-ctas {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.abt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14.5px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.22s cubic-bezier(.4, 0, .2, 1),
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.abt-btn__arrow {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.abt-btn:hover .abt-btn__arrow {
+  transform: translateX(4px);
+}
+
+/* Primary */
+.abt-btn--primary {
+  padding: 14px 28px;
+  box-shadow:
+    0 2px 4px rgba(31, 61, 54, 0.1),
+    0 8px 18px rgba(31, 61, 54, 0.16);
+}
+
+.abt-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 8px rgba(31, 61, 54, 0.12),
+    0 16px 32px rgba(31, 61, 54, 0.22);
+  opacity: 0.92;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Ghost */
+.abt-btn--ghost {
+  padding: 13px 20px;
+  background: transparent;
+  border: 1.5px solid rgba(31, 61, 54, 0.2);
+  border-radius: inherit;
+}
+
+.abt-btn--ghost:hover {
+  transform: translateY(-2px);
+  border-color: rgba(47, 111, 87, 0.45);
+  background: rgba(47, 111, 87, 0.04);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── Trust line ── */
+.abt-trust-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--abt-text-color, #6B8078);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+}
+
+.abt-trust-line span {
+  margin-left: 4px;
+}
+
+/* =============================================
+   RESPONSIVE — 1100px
+   ============================================= */
+
+@media (max-width: 1100px) {
+  .abt-container {
+    gap: 64px;
+    padding: 0 32px;
+  }
+}
+
+/* =============================================
+   RESPONSIVE — 900px
+   ============================================= */
+
+@media (max-width: 900px) {
+  .abt-container {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding: 0 32px;
+  }
+
+  .abt-visual {
+    justify-content: center;
+  }
+
+  .abt-image-stack {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .abt-heading {
+    max-width: 100%;
+  }
+
+  .abt-para {
+    max-width: 100%;
+  }
+}
+
+/* =============================================
+   RESPONSIVE — 640px (MOBILE)
+   ============================================= */
+
+@media (max-width: 640px) {
+  .abt-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .abt-container {
+    padding: 0 20px;
+    gap: 44px;
+  }
+
+  .abt-image-stack {
+    max-width: 100%;
+  }
+
+  .abt-image-main {
+    aspect-ratio: 3 / 4;
+  }
+
+  .abt-exp-badge {
+    top: 20px;
+    right: -8px;
+    padding: 12px 14px;
+    min-width: 76px;
+  }
+
+  .abt-exp-badge__number {
+    font-size: 22px;
+  }
+
+  .abt-exp-badge__label {
+    font-size: 9px;
+  }
+
+  .abt-image-inset {
+    width: 100px;
+    height: 100px;
+    bottom: -16px;
+    right: -8px;
+    border-width: 3px;
+  }
+
+  .abt-heading {
+    font-size: 28px !important;
+    letter-spacing: -0.025em;
+  }
+
+  .abt-para {
+    font-size: 15px;
+  }
+
+  .abt-highlight {
+    padding: 15px 16px;
+  }
+
+  .abt-highlight__icon-wrap {
+    width: 38px;
+    height: 38px;
+  }
+
+  .abt-ctas {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .abt-btn--primary,
+  .abt-btn--ghost {
+    width: 100%;
+    justify-content: center;
+    padding: 15px 20px;
+  }
+
+  .abt-deco {
+    left: -12px;
+    top: 20px;
+    bottom: -16px;
+  }
+}
+
+/* =============================================
+   REDUCED MOTION
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .abt-fade,
+  .abt-visual {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .abt-highlight:hover {
+    transform: none;
+  }
+
+  .abt-btn--primary:hover,
+  .abt-btn--ghost:hover {
+    transform: none;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "👥 Chi Siamo",
+  "tag": "section",
+  "class": "abt-root",
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📐 Layout & Spaziatura"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Spazio sopra (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Spazio sotto (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🎨 Colori"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Sfondo sezione",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Colore accento",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Colore primario (badge)",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Colore titoli",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Colore testo",
+      "default": "#5A7570"
+    },
+    {
+      "type": "color",
+      "id": "highlight_bg",
+      "label": "Sfondo card highlights",
+      "default": "#F7F7F7"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🖼️ Immagine Principale"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Immagine principale",
+      "info": "Consigliato: 700×900px, verticale. JPG o WebP."
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Raggio angoli immagine (px)",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_deco",
+      "label": "Mostra forma decorativa sfondo",
+      "default": true
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🔲 Immagine Secondaria (Inset)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Mostra immagine secondaria",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "Immagine secondaria (quadrata)",
+      "info": "Quadrata, almeno 260×260px."
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🏅 Badge Esperienza (sull'immagine)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_exp_badge",
+      "label": "Mostra badge esperienza",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "exp_number",
+      "label": "Numero anni / valore",
+      "default": "8+"
+    },
+    {
+      "type": "text",
+      "id": "exp_label",
+      "label": "Etichetta badge",
+      "default": "Anni di Esperienza"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "✍️ Contenuto Testuale"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Testo eyebrow (sopra titolo)",
+      "default": "Chi Siamo"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titolo sezione",
+      "default": "Qualità e fiducia al servizio della tua casa"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Dimensione titolo desktop (px)",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 42
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Parola da evidenziare in verde",
+      "default": "fiducia",
+      "info": "Scrivi esattamente come appare nel titolo."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph",
+      "label": "Paragrafo principale",
+      "default": "Siamo un'azienda di pulizie professionali con oltre 8 anni di esperienza nel settore. Il nostro impegno è offrire un servizio impeccabile, puntuale e su misura per ogni cliente."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2",
+      "label": "Secondo paragrafo (opzionale)",
+      "default": "Utilizziamo prodotti eco-certificati e tecniche avanzate per garantire ambienti sani, puliti e sicuri — per le famiglie, per i bambini e per il pianeta."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Mostra linea divisoria",
+      "default": true
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "✅ Punti Chiave (Highlights)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_highlights",
+      "label": "Mostra punti chiave",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "highlight_1_icon",
+      "label": "Icona punto 1",
+      "options": [
+        { "value": "experience", "label": "🕐 Esperienza" },
+        { "value": "trust",      "label": "🛡️ Fiducia"     },
+        { "value": "quality",    "label": "⭐ Qualità"     },
+        { "value": "team",       "label": "👥 Team"        },
+        { "value": "leaf",       "label": "🌿 Eco"         },
+        { "value": "clock",      "label": "⏰ Puntualità"  }
+      ],
+      "default": "experience"
+    },
+    {
+      "type": "text",
+      "id": "highlight_1_title",
+      "label": "Titolo punto 1",
+      "default": "8 Anni di Esperienza"
+    },
+    {
+      "type": "text",
+      "id": "highlight_1_desc",
+      "label": "Descrizione punto 1",
+      "default": "Competenza consolidata in ogni tipo di intervento, dalla casa all'ufficio."
+    },
+    {
+      "type": "select",
+      "id": "highlight_2_icon",
+      "label": "Icona punto 2",
+      "options": [
+        { "value": "experience", "label": "🕐 Esperienza" },
+        { "value": "trust",      "label": "🛡️ Fiducia"     },
+        { "value": "quality",    "label": "⭐ Qualità"     },
+        { "value": "team",       "label": "👥 Team"        },
+        { "value": "leaf",       "label": "🌿 Eco"         },
+        { "value": "clock",      "label": "⏰ Puntualità"  }
+      ],
+      "default": "trust"
+    },
+    {
+      "type": "text",
+      "id": "highlight_2_title",
+      "label": "Titolo punto 2",
+      "default": "Massima Affidabilità"
+    },
+    {
+      "type": "text",
+      "id": "highlight_2_desc",
+      "label": "Descrizione punto 2",
+      "default": "Un team selezionato, assicurato e sempre puntuale. Fiducia garantita."
+    },
+    {
+      "type": "select",
+      "id": "highlight_3_icon",
+      "label": "Icona punto 3",
+      "options": [
+        { "value": "experience", "label": "🕐 Esperienza" },
+        { "value": "trust",      "label": "🛡️ Fiducia"     },
+        { "value": "quality",    "label": "⭐ Qualità"     },
+        { "value": "team",       "label": "👥 Team"        },
+        { "value": "leaf",       "label": "🌿 Eco"         },
+        { "value": "clock",      "label": "⏰ Puntualità"  }
+      ],
+      "default": "quality"
+    },
+    {
+      "type": "text",
+      "id": "highlight_3_title",
+      "label": "Titolo punto 3",
+      "default": "Qualità Certificata"
+    },
+    {
+      "type": "text",
+      "id": "highlight_3_desc",
+      "label": "Descrizione punto 3",
+      "default": "Prodotti eco-certificati e metodi professionali per risultati impeccabili."
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🔘 Pulsante Principale"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Testo pulsante principale",
+      "default": "Richiedi Preventivo"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Link pulsante principale"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_bg",
+      "label": "Sfondo pulsante principale",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_fg",
+      "label": "Testo pulsante principale",
+      "default": "#FFFFFF"
+    },
+
+    {
+      "type": "header",
+      "content": "🔘 Pulsante Secondario"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Testo pulsante secondario",
+      "default": "Scopri i Servizi"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Link pulsante secondario"
+    },
+    {
+      "type": "color",
+      "id": "btn_ghost_fg",
+      "label": "Colore testo pulsante secondario",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "range",
+      "id": "btn_radius",
+      "label": "Raggio bordo pulsanti (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 8
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "⭐ Riga di Fiducia"
+    },
+    {
+      "type": "text",
+      "id": "trust_line",
+      "label": "Testo riga stelle (sotto i pulsanti)",
+      "default": "4.9/5 — Oltre 300 clienti soddisfatti",
+      "info": "Lascia vuoto per nasconderlo."
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "Chi Siamo — Premium",
+      "category": "About"
+    }
+  ]
+}
+{% endschema %}

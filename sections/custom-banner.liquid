@@ -1,0 +1,1697 @@
+{% comment %}
+  Hero Section — Full Width Premium Banner
+  File: sections/hero-cleaning-fullwidth.liquid
+  Version: 3.1 — Cinematic Full Width Layout + Mobile Stack
+{% endcomment %}
+
+<section
+  class="hfw-section"
+  id="hfw-{{ section.id }}"
+  style="
+    --hfw-min-height: {{ section.settings.section_height }}vh;
+    --hfw-pt: {{ section.settings.padding_top }}px;
+    --hfw-pb: {{ section.settings.padding_bottom }}px;
+    --hfw-primary: {{ section.settings.primary_color }};
+    --hfw-accent: {{ section.settings.accent_color }};
+    --hfw-heading-color: {{ section.settings.heading_color }};
+    --hfw-sub-color: {{ section.settings.subheading_color }};
+    --hfw-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --hfw-overlay-color: {{ section.settings.overlay_color }};
+    --hfw-content-align: {{ section.settings.content_alignment }};
+    --hfw-btn-radius: {{ section.settings.btn_border_radius }}px;
+  "
+>
+
+  {%- comment %} ── BACKGROUND IMAGE / VIDEO ── {%- endcomment %}
+  <div class="hfw-media" aria-hidden="true">
+
+    {%- comment %} ── DESKTOP IMAGE (hidden on mobile if mobile img exists) ── {%- endcomment %}
+    {%- if section.settings.hero_image != blank -%}
+      <img
+        src="{{ section.settings.hero_image | image_url: width: 2000 }}"
+        srcset="
+          {{ section.settings.hero_image | image_url: width: 800  }} 800w,
+          {{ section.settings.hero_image | image_url: width: 1200 }} 1200w,
+          {{ section.settings.hero_image | image_url: width: 1600 }} 1600w,
+          {{ section.settings.hero_image | image_url: width: 2000 }} 2000w
+        "
+        sizes="100vw"
+        alt="{{ section.settings.hero_image.alt | default: 'Hero background' }}"
+        class="hfw-media__img{% if section.settings.mobile_hero_image != blank %} hfw-media__img--desktop-only{% endif %}"
+        loading="eager"
+        fetchpriority="high"
+        width="2000"
+        height="1000"
+      >
+    {%- else -%}
+      <div class="hfw-media__placeholder">
+        <div class="hfw-media__placeholder-pattern"></div>
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ── MOBILE IMAGE (only shown on mobile, replaces desktop img) ── {%- endcomment %}
+    {%- if section.settings.mobile_hero_image != blank -%}
+      <img
+        src="{{ section.settings.mobile_hero_image | image_url: width: 900 }}"
+        srcset="
+          {{ section.settings.mobile_hero_image | image_url: width: 480 }} 480w,
+          {{ section.settings.mobile_hero_image | image_url: width: 768 }} 768w,
+          {{ section.settings.mobile_hero_image | image_url: width: 900 }} 900w
+        "
+        sizes="100vw"
+        alt="{{ section.settings.mobile_hero_image.alt | default: 'Hero background mobile' }}"
+        class="hfw-media__img hfw-media__img--mobile-only"
+        loading="eager"
+        fetchpriority="high"
+        width="900"
+        height="600"
+      >
+    {%- endif -%}
+
+    {%- comment %} OVERLAY {%- endcomment %}
+    <div class="hfw-overlay"></div>
+
+    {%- comment %} OPTIONAL GRAIN TEXTURE {%- endcomment %}
+    {%- if section.settings.show_grain -%}
+      <div class="hfw-grain" aria-hidden="true"></div>
+    {%- endif -%}
+
+    {%- comment %} MOBILE BOTTOM FADE — blends image into content below {%- endcomment %}
+    <div class="hfw-media__mobile-fade" aria-hidden="true"></div>
+  </div>
+
+  {%- comment %} ── MAIN CONTENT ── {%- endcomment %}
+  <div class="hfw-wrap">
+    <div class="hfw-inner hfw-inner--{{ section.settings.content_alignment }}">
+
+      {%- comment %} EYEBROW {%- endcomment %}
+      {%- if section.settings.show_eyebrow and section.settings.eyebrow_text != blank -%}
+        <div class="hfw-eyebrow hfw-anim" style="--d: 0s">
+          <span class="hfw-eyebrow__line" aria-hidden="true"></span>
+          <span class="hfw-eyebrow__text">{{ section.settings.eyebrow_text }}</span>
+          <span class="hfw-eyebrow__line" aria-hidden="true"></span>
+        </div>
+      {%- endif -%}
+
+      {%- comment %} HEADING {%- endcomment %}
+      {%- if section.settings.heading != blank -%}
+        <h1
+          class="hfw-heading hfw-anim"
+          style="
+            --d: 0.12s;
+            font-size: {{ section.settings.heading_size }}px;
+          "
+        >
+          {%- if section.settings.heading_highlight_word != blank -%}
+            {%- assign highlighted = section.settings.heading_highlight_word -%}
+            {%- assign head_text   = section.settings.heading -%}
+            {%- if head_text contains highlighted -%}
+              {%- assign before = head_text | split: highlighted | first -%}
+              {%- assign after  = head_text | split: highlighted | last -%}
+              {{ before }}<em class="hfw-heading__em">{{ highlighted }}</em>{{ after }}
+            {%- else -%}
+              {{ head_text }}
+            {%- endif -%}
+          {%- else -%}
+            {{ section.settings.heading }}
+          {%- endif -%}
+        </h1>
+      {%- endif -%}
+
+      {%- comment %} SUBHEADING {%- endcomment %}
+      {%- if section.settings.subheading != blank -%}
+        <p
+          class="hfw-sub hfw-anim"
+          style="
+            --d: 0.22s;
+            font-size: {{ section.settings.subheading_size }}px;
+          "
+        >
+          {{ section.settings.subheading }}
+        </p>
+      {%- endif -%}
+
+      {%- comment %} TRUST PILLS {%- endcomment %}
+      {%- if section.settings.show_trust -%}
+        {%- assign t1 = section.settings.trust_1 -%}
+        {%- assign t2 = section.settings.trust_2 -%}
+        {%- assign t3 = section.settings.trust_3 -%}
+        {%- if t1 != blank or t2 != blank or t3 != blank -%}
+          <div class="hfw-pills hfw-anim" style="--d: 0.30s">
+            {%- if t1 != blank -%}
+              <span class="hfw-pill">
+                <svg class="hfw-pill__icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6.25" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M4.5 7L6.2 8.7L9.5 5.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ t1 }}
+              </span>
+            {%- endif -%}
+            {%- if t2 != blank -%}
+              <span class="hfw-pill">
+                <svg class="hfw-pill__icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6.25" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M4.5 7L6.2 8.7L9.5 5.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ t2 }}
+              </span>
+            {%- endif -%}
+            {%- if t3 != blank -%}
+              <span class="hfw-pill">
+                <svg class="hfw-pill__icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6.25" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M4.5 7L6.2 8.7L9.5 5.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ t3 }}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- comment %} CTA BUTTONS {%- endcomment %}
+      {%- assign has_p = section.settings.cta_primary_text   | strip -%}
+      {%- assign has_s = section.settings.cta_secondary_text | strip -%}
+      {%- if has_p != blank or has_s != blank -%}
+        <div class="hfw-ctas hfw-anim" style="--d: 0.38s">
+
+          {%- if has_p != blank -%}
+            <a
+              href="{{ section.settings.cta_primary_url | default: '#' }}"
+              class="hfw-btn hfw-btn--primary"
+              style="
+                background: {{ section.settings.btn_primary_bg }};
+                color: {{ section.settings.btn_primary_fg }};
+              "
+              aria-label="{{ section.settings.cta_primary_text }}"
+            >
+              <span class="hfw-btn__label">{{ section.settings.cta_primary_text }}</span>
+              <span class="hfw-btn__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M3.5 9H14.5M14.5 9L10 4.5M14.5 9L10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          {%- endif -%}
+
+          {%- if has_s != blank -%}
+            <a
+              href="{{ section.settings.cta_secondary_url | default: '#' }}"
+              class="hfw-btn hfw-btn--secondary"
+              style="
+                color: {{ section.settings.btn_secondary_fg }};
+                border-color: {{ section.settings.btn_secondary_border }};
+              "
+              aria-label="{{ section.settings.cta_secondary_text }}"
+            >
+              <span class="hfw-btn__label">{{ section.settings.cta_secondary_text }}</span>
+              <span class="hfw-btn__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M3.5 9H14.5M14.5 9L10 4.5M14.5 9L10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          {%- endif -%}
+
+        </div>
+      {%- endif -%}
+
+      {%- comment %} SOCIAL PROOF ROW {%- endcomment %}
+      {%- if section.settings.show_social_proof -%}
+        <div class="hfw-proof hfw-anim" style="--d: 0.46s">
+
+          {%- comment %} Avatars {%- endcomment %}
+          <div class="hfw-proof__faces" aria-hidden="true">
+            {%- for i in (1..4) -%}
+              {%- assign av_key = 'avatar_' | append: i -%}
+              {%- if section.settings[av_key] != blank -%}
+                <img
+                  src="{{ section.settings[av_key] | image_url: width: 80 }}"
+                  alt="Cliente {{ i }}"
+                  class="hfw-proof__face"
+                  width="36" height="36"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <span class="hfw-proof__face hfw-proof__face--ph hfw-proof__face--ph{{ i }}" aria-hidden="true"></span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          {%- comment %} Divider {%- endcomment %}
+          <span class="hfw-proof__sep" aria-hidden="true"></span>
+
+          {%- comment %} Stars + text {%- endcomment %}
+          <div class="hfw-proof__meta">
+            <div class="hfw-proof__stars" aria-label="{{ section.settings.rating }} stelle su 5">
+              {%- assign r = section.settings.rating | times: 1 -%}
+              {%- for s in (1..5) -%}
+                {%- if s <= r -%}
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M7 1L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1Z" fill="#F0A800" stroke="#F0A800" stroke-width="0.5" stroke-linejoin="round"/>
+                  </svg>
+                {%- else -%}
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M7 1L8.545 4.91L12.748 5.26L9.684 7.914L10.635 12.04L7 9.8L3.365 12.04L4.316 7.914L1.252 5.26L5.455 4.91L7 1Z" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.8" stroke-linejoin="round"/>
+                  </svg>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <span class="hfw-proof__text">
+              <strong>{{ section.settings.rating }}/5</strong> · {{ section.settings.rating_label }}
+            </span>
+          </div>
+
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+  {%- comment %} ── BOTTOM STATS BAR ── {%- endcomment %}
+  {%- if section.settings.show_stats_bar -%}
+    <div class="hfw-statsbar hfw-anim" style="--d: 0.54s" role="list">
+
+      {%- if section.settings.stat_1_number != blank -%}
+        <div class="hfw-stat" role="listitem">
+          <span class="hfw-stat__num">{{ section.settings.stat_1_number }}</span>
+          <span class="hfw-stat__lbl">{{ section.settings.stat_1_label }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.stat_2_number != blank -%}
+        <span class="hfw-stat__div" aria-hidden="true"></span>
+        <div class="hfw-stat" role="listitem">
+          <span class="hfw-stat__num">{{ section.settings.stat_2_number }}</span>
+          <span class="hfw-stat__lbl">{{ section.settings.stat_2_label }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.stat_3_number != blank -%}
+        <span class="hfw-stat__div" aria-hidden="true"></span>
+        <div class="hfw-stat" role="listitem">
+          <span class="hfw-stat__num">{{ section.settings.stat_3_number }}</span>
+          <span class="hfw-stat__lbl">{{ section.settings.stat_3_label }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.stat_4_number != blank -%}
+        <span class="hfw-stat__div" aria-hidden="true"></span>
+        <div class="hfw-stat" role="listitem">
+          <span class="hfw-stat__num">{{ section.settings.stat_4_number }}</span>
+          <span class="hfw-stat__lbl">{{ section.settings.stat_4_label }}</span>
+        </div>
+      {%- endif -%}
+
+    </div>
+  {%- endif -%}
+
+  {%- comment %} ── SCROLL INDICATOR ── {%- endcomment %}
+  {%- if section.settings.show_scroll_hint -%}
+    <div class="hfw-scroll" aria-hidden="true">
+      <span class="hfw-scroll__mouse">
+        <span class="hfw-scroll__wheel"></span>
+      </span>
+      <span class="hfw-scroll__label">{{ section.settings.scroll_label | default: 'Scorri' }}</span>
+    </div>
+  {%- endif -%}
+
+</section>
+
+<style>
+/* =============================================
+   HERO FULL-WIDTH — PREMIUM v3.1
+   ============================================= */
+
+*,*::before,*::after{box-sizing:border-box;}
+
+.hfw-section{
+  position:relative;
+  width:100%;
+  min-height:var(--hfw-min-height,90vh);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* =============================================
+   MEDIA LAYER
+   ============================================= */
+
+.hfw-media{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+
+.hfw-media__img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:{{ section.settings.image_position }};
+  display:block;
+  will-change:transform;
+}
+
+/* Placeholder when no image */
+.hfw-media__placeholder{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#1a3530 0%,#0f2420 40%,#162e29 70%,#1F3D36 100%);
+}
+
+.hfw-media__placeholder-pattern{
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(47,111,87,0.18) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(47,111,87,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(31,61,54,0.3) 0%, transparent 70%);
+}
+
+/* Overlay */
+.hfw-overlay{
+  position:absolute;
+  inset:0;
+  background:var(--hfw-overlay-color,#0D1F1B);
+  opacity:var(--hfw-overlay-opacity,0.62);
+  z-index:1;
+}
+
+/* Grain */
+.hfw-grain{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  opacity:0.035;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+/* Mobile bottom fade — hidden on desktop */
+.hfw-media__mobile-fade{
+  display:none;
+}
+
+/* Mobile-only image: hidden on desktop */
+.hfw-media__img--mobile-only{
+  display:none;
+}
+
+/* =============================================
+   CONTENT WRAP
+   ============================================= */
+
+.hfw-wrap{
+  position:relative;
+  z-index:10;
+  flex:1;
+  display:flex;
+  align-items:center;
+  padding:var(--hfw-pt,100px) 48px var(--hfw-pb,100px);
+}
+
+.hfw-inner{
+  width:100%;
+  max-width:1330px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+/* Alignment variants */
+.hfw-inner--left{
+  align-items:flex-start;
+  text-align:left;
+}
+
+.hfw-inner--center{
+  align-items:center;
+  text-align:center;
+}
+
+.hfw-inner--right{
+  align-items:flex-end;
+  text-align:right;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+.hfw-anim{
+  opacity:0;
+  transform:translateY(18px);
+  animation:hfwUp 0.65s cubic-bezier(.22,.68,0,1.2) forwards;
+  animation-delay:var(--d,0s);
+}
+
+@keyframes hfwUp{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* =============================================
+   EYEBROW
+   ============================================= */
+
+.hfw-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.hfw-eyebrow__line{
+  display:block;
+  height:1px;
+  width:36px;
+  background:rgba(255,255,255,0.45);
+  flex-shrink:0;
+}
+
+.hfw-eyebrow__text{
+  font-size:11px;
+  font-weight:700;
+  color:rgba(255,255,255,0.75);
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  white-space:nowrap;
+}
+
+/* =============================================
+   HEADING
+   ============================================= */
+
+.hfw-heading{
+  font-size:clamp(36px,5.5vw,88px);
+  font-weight:800;
+  color:var(--hfw-heading-color,#FFFFFF);
+  line-height:1.06;
+  letter-spacing:-0.04em;
+  margin:0 0 22px 0;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  max-width:{{ section.settings.heading_max_width }}px;
+}
+
+.hfw-heading__em{
+  font-style:normal;
+  color:var(--hfw-accent,#2F6F57);
+  position:relative;
+  display:inline-block;
+}
+
+/* Underline decoration on highlighted word */
+.hfw-heading__em::after{
+  content:'';
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  right:0;
+  height:3px;
+  background:var(--hfw-accent,#2F6F57);
+  border-radius:2px;
+  opacity:0.6;
+}
+
+/* =============================================
+   SUBHEADING
+   ============================================= */
+
+.hfw-sub{
+  font-size:clamp(15px,1.5vw,20px);
+  font-weight:400;
+  color:var(--hfw-sub-color,rgba(255,255,255,0.78));
+  line-height:1.75;
+  margin:0 0 32px 0;
+  max-width:{{ section.settings.subheading_max_width }}px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+
+/* =============================================
+   TRUST PILLS
+   ============================================= */
+
+.hfw-pills{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:36px;
+}
+
+.hfw-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 16px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:100px;
+  font-size:12.5px;
+  font-weight:600;
+  color:rgba(255,255,255,0.88);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  letter-spacing:0.01em;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  white-space:nowrap;
+  transition:background 0.2s ease,border-color 0.2s ease;
+}
+
+.hfw-pill:hover{
+  background:rgba(255,255,255,0.16);
+  border-color:rgba(255,255,255,0.3);
+}
+
+.hfw-pill__icon{
+  color:var(--hfw-accent,#2F6F57);
+  flex-shrink:0;
+  filter:drop-shadow(0 0 4px rgba(47,111,87,0.6));
+}
+
+/* =============================================
+   CTA BUTTONS
+   ============================================= */
+
+.hfw-ctas{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:40px;
+}
+
+.hfw-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:0.01em;
+  border-radius:var(--hfw-btn-radius,10px);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform 0.22s cubic-bezier(.4,0,.2,1),
+             box-shadow 0.22s cubic-bezier(.4,0,.2,1),
+             background 0.22s ease,
+             opacity 0.22s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.hfw-btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0);
+  transition:background 0.22s ease;
+  border-radius:inherit;
+}
+
+.hfw-btn:hover::before{
+  background:rgba(255,255,255,0.07);
+}
+
+.hfw-btn__label{
+  position:relative;
+  z-index:1;
+}
+
+.hfw-btn__arrow{
+  display:flex;
+  align-items:center;
+  position:relative;
+  z-index:1;
+  transition:transform 0.22s ease;
+  flex-shrink:0;
+}
+
+.hfw-btn:hover .hfw-btn__arrow{
+  transform:translateX(5px);
+}
+
+/* Primary */
+.hfw-btn--primary{
+  padding:17px 34px;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.12),
+    0 8px 20px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.hfw-btn--primary:hover{
+  transform:translateY(-3px);
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.14),
+    0 16px 36px rgba(0,0,0,0.26),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+  text-decoration:none;
+  color:inherit;
+}
+
+.hfw-btn--primary:active{
+  transform:translateY(-1px);
+}
+
+/* Secondary */
+.hfw-btn--secondary{
+  padding:16px 30px;
+  background:transparent;
+  border:1.5px solid;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+.hfw-btn--secondary:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,0.08);
+  text-decoration:none;
+  color:inherit;
+}
+
+/* =============================================
+   SOCIAL PROOF
+   ============================================= */
+
+.hfw-proof{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 20px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:100px;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+.hfw-proof__faces{
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+}
+
+.hfw-proof__face{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,0.5);
+  display:block;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.hfw-proof__face+.hfw-proof__face{
+  margin-left:-9px;
+}
+
+.hfw-proof__face--ph{
+  background:#4A7A6B;
+}
+.hfw-proof__face--ph1{background:linear-gradient(135deg,#5DA88A,#3D7A60);z-index:4;}
+.hfw-proof__face--ph2{background:linear-gradient(135deg,#2F6F57,#1F3D36);z-index:3;}
+.hfw-proof__face--ph3{background:linear-gradient(135deg,#7BBFAB,#5A9E88);z-index:2;}
+.hfw-proof__face--ph4{background:linear-gradient(135deg,#A8D5C2,#7BBFAB);z-index:1;}
+
+.hfw-proof__sep{
+  width:1px;
+  height:24px;
+  background:rgba(255,255,255,0.2);
+  flex-shrink:0;
+}
+
+.hfw-proof__meta{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.hfw-proof__stars{
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+
+.hfw-proof__text{
+  font-size:12px;
+  color:rgba(255,255,255,0.7);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  white-space:nowrap;
+  line-height:1;
+}
+
+.hfw-proof__text strong{
+  color:#FFFFFF;
+  font-weight:700;
+}
+
+/* =============================================
+   STATS BAR — Bottom
+   ============================================= */
+
+.hfw-statsbar{
+  position:relative;
+  z-index:10;
+  display:flex;
+  align-items:stretch;
+  background:rgba(255,255,255,0.06);
+  border-top:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+.hfw-stat{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:24px 20px;
+  position:relative;
+  transition:background 0.2s ease;
+}
+
+.hfw-stat:hover{
+  background:rgba(255,255,255,0.05);
+}
+
+.hfw-stat__div{
+  width:1px;
+  background:rgba(255,255,255,0.12);
+  margin:16px 0;
+  flex-shrink:0;
+}
+
+.hfw-stat__num{
+  font-size:clamp(26px,3vw,38px);
+  font-weight:800;
+  color:#FFFFFF;
+  letter-spacing:-0.03em;
+  line-height:1;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+
+.hfw-stat__lbl{
+  font-size:12px;
+  font-weight:500;
+  color:rgba(255,255,255,0.55);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  text-align:center;
+}
+
+/* =============================================
+   SCROLL INDICATOR
+   ============================================= */
+
+.hfw-scroll{
+  position:absolute;
+  bottom:{{ section.settings.show_stats_bar | ternary: '120px', '32px' }};
+  left:50%;
+  transform:translateX(-50%);
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  animation:hfwUp 0.7s ease 0.8s both;
+}
+
+.hfw-scroll__mouse{
+  width:24px;
+  height:38px;
+  border:2px solid rgba(255,255,255,0.35);
+  border-radius:100px;
+  display:flex;
+  justify-content:center;
+  padding-top:6px;
+}
+
+.hfw-scroll__wheel{
+  width:3px;
+  height:8px;
+  background:rgba(255,255,255,0.6);
+  border-radius:100px;
+  animation:hfwScroll 1.8s ease infinite;
+}
+
+.hfw-scroll__label{
+  font-size:10px;
+  font-weight:600;
+  color:rgba(255,255,255,0.4);
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+
+@keyframes hfwScroll{
+  0%{opacity:1;transform:translateY(0);}
+  60%{opacity:0;transform:translateY(10px);}
+  100%{opacity:0;transform:translateY(10px);}
+}
+
+/* =============================================
+   RESPONSIVE — 1024px
+   ============================================= */
+
+@media(max-width:1024px){
+  .hfw-wrap{
+    padding-left:32px;
+    padding-right:32px;
+  }
+
+  .hfw-heading{
+    max-width:100% !important;
+  }
+
+  .hfw-sub{
+    max-width:600px !important;
+  }
+
+  .hfw-stat__num{
+    font-size:28px;
+  }
+}
+
+/* =============================================
+   RESPONSIVE — 768px  ·  MOBILE STACK LAYOUT
+   Image on top → Content below → Stats grid
+   ============================================= */
+
+@media(max-width:768px){
+
+  /* ── Section: column stack, auto height ── */
+  .hfw-section{
+    min-height:auto !important;
+    flex-direction:column;
+  }
+
+  /* ── Media: pull out of absolute, become a real block on top ── */
+  .hfw-media{
+    position:relative;
+    height:280px;
+    flex-shrink:0;
+    overflow:hidden;
+  }
+
+  .hfw-media__img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+  }
+
+  /* Image swap: hide desktop-only img, show mobile-only img */
+  .hfw-media__img--desktop-only{
+    display:none;
+  }
+
+  .hfw-media__img--mobile-only{
+    display:block;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+  }
+
+  /* Placeholder keeps same height */
+  .hfw-media__placeholder{
+    position:absolute;
+    inset:0;
+  }
+
+  /* Lighter overlay on the image block — just a gentle tint */
+  .hfw-overlay{
+    opacity:0.25 !important;
+  }
+
+  /* Mobile bottom fade: smooth gradient from image → content */
+  .hfw-media__mobile-fade{
+    display:block;
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    height:80px;
+    background:linear-gradient(to bottom, transparent, #0f2420);
+    z-index:3;
+    pointer-events:none;
+  }
+
+  /* ── Content: solid dark background, full-width, centered ── */
+  .hfw-wrap{
+    position:relative;
+    z-index:auto;
+    flex:none;
+    align-items:flex-start;
+    background:linear-gradient(180deg, #0f2420 0%, #152d27 60%, #1a3530 100%);
+    padding:36px 22px 44px;
+  }
+
+  /* Always center on mobile regardless of desktop setting */
+  .hfw-inner--left,
+  .hfw-inner--center,
+  .hfw-inner--right{
+    align-items:center;
+    text-align:center;
+  }
+
+  /* ── Eyebrow ── */
+  .hfw-eyebrow{
+    justify-content:center;
+    margin-bottom:16px;
+  }
+
+  .hfw-eyebrow__line{
+    width:28px;
+  }
+
+  /* ── Heading ── */
+  .hfw-heading{
+    font-size:clamp(28px,7.5vw,38px) !important;
+    max-width:100% !important;
+    letter-spacing:-0.03em;
+    line-height:1.12;
+    margin-bottom:16px;
+  }
+
+  /* ── Subheading ── */
+  .hfw-sub{
+    font-size:15px !important;
+    max-width:100% !important;
+    margin-bottom:24px;
+    line-height:1.7;
+    color:rgba(255,255,255,0.72);
+  }
+
+  /* ── Pills ── */
+  .hfw-pills{
+    justify-content:center;
+    gap:8px;
+    margin-bottom:28px;
+  }
+
+  .hfw-pill{
+    font-size:11.5px;
+    padding:7px 13px;
+  }
+
+  /* ── CTA buttons: full-width stacked ── */
+  .hfw-ctas{
+    justify-content:center;
+    flex-direction:column;
+    width:100%;
+    gap:12px;
+    margin-bottom:32px;
+  }
+
+  .hfw-btn--primary,
+  .hfw-btn--secondary{
+    width:100%;
+    justify-content:center;
+    padding:17px 24px;
+    font-size:15px;
+  }
+
+  /* ── Social proof: pill stays compact ── */
+  .hfw-proof{
+    flex-wrap:nowrap;
+    justify-content:center;
+    border-radius:14px;
+    padding:12px 16px;
+    gap:10px;
+    width:auto;
+    max-width:100%;
+  }
+
+  .hfw-proof__text{
+    font-size:11.5px;
+    white-space:normal;
+    line-height:1.3;
+  }
+
+  /* ── Stats bar: 2×2 grid ── */
+  .hfw-statsbar{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto;
+    gap:0;
+    background:linear-gradient(180deg, rgba(10,26,22,0.95) 0%, rgba(15,36,32,0.98) 100%);
+    border-top:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    overflow:hidden;
+  }
+
+  /* Hide all flex dividers in grid mode */
+  .hfw-stat__div{
+    display:none !important;
+  }
+
+  .hfw-stat{
+    flex:none;
+    padding:22px 16px 20px;
+    position:relative;
+    transition:background 0.2s ease;
+  }
+
+
+  .hfw-stat:nth-child(2){
+    border-bottom:1px solid rgba(255,255,255,0.09);
+  }
+
+  .hfw-stat:nth-child(3){
+    border-right:1px solid rgba(255,255,255,0.09);
+  }
+
+  /* Stat number: slightly smaller on mobile */
+  .hfw-stat__num{
+    font-size:26px;
+  }
+
+  .hfw-stat__lbl{
+    font-size:10.5px;
+    letter-spacing:0.06em;
+  }
+
+  /* Accent glow on numbers */
+  .hfw-stat__num{
+    text-shadow:0 0 20px rgba(47,111,87,0.35);
+  }
+
+  /* ── Scroll indicator: hidden on mobile ── */
+  .hfw-scroll{
+    display:none;
+  }
+}
+
+/* =============================================
+   RESPONSIVE — 480px  ·  Small phones
+   ============================================= */
+
+@media(max-width:480px){
+
+  /* Image slightly shorter on very small screens */
+  .hfw-media{
+    height:240px;
+  }
+
+  .hfw-wrap{
+    padding:30px 18px 38px;
+  }
+
+  .hfw-heading{
+    font-size:clamp(26px,8vw,34px) !important;
+  }
+
+  .hfw-sub{
+    font-size:14px !important;
+  }
+
+  .hfw-eyebrow__line{
+    width:20px;
+  }
+
+  .hfw-eyebrow__text{
+    font-size:10px;
+    letter-spacing:0.12em;
+  }
+
+  .hfw-pills{
+    gap:7px;
+  }
+
+  .hfw-pill{
+    font-size:11px;
+    padding:6px 12px;
+  }
+
+  .hfw-btn--primary,
+  .hfw-btn--secondary{
+    font-size:14.5px;
+    padding:15px 20px;
+  }
+
+  .hfw-proof{
+    padding:10px 14px;
+    gap:8px;
+  }
+
+  .hfw-proof__face{
+    width:28px;
+    height:28px;
+  }
+
+  .hfw-proof__text{
+    font-size:11px;
+  }
+
+  /* 2×2 grid stays, just tighter */
+  .hfw-stat{
+    padding:18px 12px 16px;
+  }
+
+  .hfw-stat__num{
+    font-size:23px;
+  }
+
+  .hfw-stat__lbl{
+    font-size:9.5px;
+  }
+}
+
+/* =============================================
+   REDUCED MOTION
+   ============================================= */
+
+@media(prefers-reduced-motion:reduce){
+  .hfw-anim,
+  .hfw-scroll{
+    animation:none;
+    opacity:1;
+    transform:none;
+  }
+
+  .hfw-btn--primary:hover,
+  .hfw-btn--secondary:hover{
+    transform:none;
+  }
+
+  .hfw-scroll__wheel{
+    animation:none;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hero — Full Width Banner",
+  "tag": "section",
+  "class": "hfw-root",
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📐 Layout & Dimensioni"
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "label": "Altezza sezione (vh)",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "default": 90,
+      "info": "Altezza minima su desktop. Su mobile: automatica."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Spazio sopra il contenuto (px)",
+      "min": 40,
+      "max": 200,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Spazio sotto il contenuto (px)",
+      "min": 40,
+      "max": 200,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Allineamento contenuto",
+      "options": [
+        { "value": "left",   "label": "← Sinistra" },
+        { "value": "center", "label": "↔ Centro"   },
+        { "value": "right",  "label": "→ Destra"   }
+      ],
+      "default": "center"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🖼️ Immagine di Sfondo"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Immagine sfondo (Desktop)",
+      "info": "Risoluzione consigliata: 2000×1000px o più grande. JPG o WebP ottimizzato."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_hero_image",
+      "label": "📱 Immagine sfondo (Mobile)",
+      "info": "Opzionale. Sostituisce l'immagine desktop su mobile. Formato verticale/quadrato consigliato: 900×600px."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Posizione immagine",
+      "options": [
+        { "value": "center center", "label": "Centro" },
+        { "value": "center top",    "label": "Alto"   },
+        { "value": "center bottom", "label": "Basso"  },
+        { "value": "left center",   "label": "Sinistra" },
+        { "value": "right center",  "label": "Destra"   }
+      ],
+      "default": "center center"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🌑 Overlay & Effetti"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Colore overlay",
+      "default": "#0D1F1B",
+      "info": "Scuro consigliato per leggibilità testo."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Opacità overlay (%)",
+      "min": 0,
+      "max": 95,
+      "step": 5,
+      "default": 60,
+      "info": "0 = trasparente, 95 = quasi nero."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_grain",
+      "label": "Effetto grana (texture cinematica)",
+      "default": true,
+      "info": "Aggiunge una sottile texture granulosa premium."
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🎨 Colori del Testo"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Colore primario",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Colore accento (parola evidenziata)",
+      "default": "#3D9E72"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Colore titolo",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Colore sottotitolo",
+      "default": "#C8DDD8"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🏷️ Eyebrow (Testo Sopra il Titolo)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "label": "Mostra riga eyebrow",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Testo eyebrow",
+      "default": "Servizio Professionale di Pulizie"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "✍️ Titolo Principale"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titolo (H1)",
+      "default": "Pulizie impeccabili. Senza stress."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Dimensione titolo desktop (px)",
+      "min": 40,
+      "max": 100,
+      "step": 2,
+      "default": 72,
+      "info": "Su mobile si riduce automaticamente a 32px."
+    },
+    {
+      "type": "range",
+      "id": "heading_max_width",
+      "label": "Larghezza max titolo (px)",
+      "min": 400,
+      "max": 1200,
+      "step": 40,
+      "default": 880,
+      "info": "Controlla il punto di a-capo del titolo."
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight_word",
+      "label": "Parola da evidenziare in verde",
+      "info": "Scrivi esattamente la parola come appare nel titolo. Es: impeccabili",
+      "default": "impeccabili"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📝 Sottotitolo"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Testo sottotitolo",
+      "default": "Servizi professionali per case e aziende. Veloci, affidabili e su misura per ogni esigenza."
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Dimensione sottotitolo (px)",
+      "min": 13,
+      "max": 26,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "subheading_max_width",
+      "label": "Larghezza max sottotitolo (px)",
+      "min": 300,
+      "max": 900,
+      "step": 20,
+      "default": 640
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "✅ Pill di Fiducia"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "Mostra pill di fiducia",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Pill 1",
+      "default": "+500 Clienti Soddisfatti"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Pill 2",
+      "default": "Prodotti Eco-Certificati"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Pill 3",
+      "default": "Intervento entro 24h"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🔘 Pulsante Principale (CTA)"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Testo pulsante principale",
+      "default": "Richiedi Preventivo Gratuito"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Link pulsante principale"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_bg",
+      "label": "Sfondo pulsante principale",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_fg",
+      "label": "Colore testo pulsante principale",
+      "default": "#FFFFFF"
+    },
+
+    {
+      "type": "header",
+      "content": "🔘 Pulsante Secondario"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Testo pulsante secondario",
+      "default": "Scopri i Servizi"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Link pulsante secondario"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_fg",
+      "label": "Colore testo pulsante secondario",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_border",
+      "label": "Colore bordo pulsante secondario",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "btn_border_radius",
+      "label": "Raggio bordo pulsanti (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 10
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "⭐ Prova Sociale (Recensioni)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_proof",
+      "label": "Mostra blocco recensioni",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_1",
+      "label": "Foto cliente 1",
+      "info": "Quadrata, almeno 80×80px"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_2",
+      "label": "Foto cliente 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_3",
+      "label": "Foto cliente 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_4",
+      "label": "Foto cliente 4"
+    },
+    {
+      "type": "select",
+      "id": "rating",
+      "label": "Punteggio stelle",
+      "options": [
+        { "value": "5",   "label": "★★★★★  5.0" },
+        { "value": "4.9", "label": "★★★★★  4.9" },
+        { "value": "4.8", "label": "★★★★★  4.8" },
+        { "value": "4.7", "label": "★★★★½  4.7" },
+        { "value": "4.5", "label": "★★★★½  4.5" }
+      ],
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Testo affianco alle stelle",
+      "default": "Oltre 300 recensioni verificate"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📊 Barra Statistiche (In Fondo)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats_bar",
+      "label": "Mostra barra statistiche",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Stat 1 — Numero",
+      "default": "500+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 — Descrizione",
+      "default": "Clienti Soddisfatti"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Stat 2 — Numero",
+      "default": "8+"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 — Descrizione",
+      "default": "Anni di Esperienza"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Stat 3 — Numero",
+      "default": "4.9★"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 — Descrizione",
+      "default": "Valutazione Media"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_number",
+      "label": "Stat 4 — Numero",
+      "default": "24h"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_label",
+      "label": "Stat 4 — Descrizione",
+      "default": "Tempo di Risposta"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🖱️ Indicatore Scroll"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_hint",
+      "label": "Mostra indicatore scroll",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "scroll_label",
+      "label": "Testo indicatore scroll",
+      "default": "Scorri"
+    }
+
+  ],
+  "presets": [
+    {
+      "name": "Hero — Full Width Banner",
+      "category": "Hero Sections"
+    }
+  ]
+}
+{% endschema %}

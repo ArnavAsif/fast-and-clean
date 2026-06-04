@@ -1,0 +1,1824 @@
+{% comment %}
+  Section: FAQ Premium Accordion — Enhanced Edition
+  File: sections/faq-minimal.liquid
+{% endcomment %}
+
+{%- liquid
+  assign sid = section.id
+  assign cw  = section.settings.container_width
+-%}
+
+<section
+  class="faqm-section faqm-section--{{ sid }}"
+  id="faqm-{{ sid }}"
+  style="
+    --faqm-bg:              {{ section.settings.background_color }};
+    --faqm-bg-card:         {{ section.settings.card_background_color }};
+    --faqm-heading-color:   {{ section.settings.heading_color }};
+    --faqm-question-color:  {{ section.settings.question_color }};
+    --faqm-answer-color:    {{ section.settings.answer_color }};
+    --faqm-divider-color:   {{ section.settings.divider_color }};
+    --faqm-accent:          {{ section.settings.accent_color }};
+    --faqm-accent-light:    {{ section.settings.accent_light_color }};
+    --faqm-icon-bg:         {{ section.settings.icon_bg_color }};
+    --faqm-icon-color:      {{ section.settings.icon_color }};
+    --faqm-pt:              {{ section.settings.padding_top }}px;
+    --faqm-pb:              {{ section.settings.padding_bottom }}px;
+    --faqm-pt-mob:          {{ section.settings.padding_top_mobile }}px;
+    --faqm-pb-mob:          {{ section.settings.padding_bottom_mobile }}px;
+    --faqm-q-size:          {{ section.settings.question_font_size }}px;
+    --faqm-a-size:          {{ section.settings.answer_font_size }}px;
+    --faqm-q-size-mob:      {{ section.settings.question_font_size_mobile }}px;
+    --faqm-a-size-mob:      {{ section.settings.answer_font_size_mobile }}px;
+    --faqm-title-size:      {{ section.settings.title_font_size }}px;
+    --faqm-title-size-mob:  {{ section.settings.title_font_size_mobile }}px;
+    --faqm-title-weight:    {{ section.settings.title_font_weight }};
+    --faqm-radius:          {{ section.settings.item_border_radius }}px;
+    --faqm-gap:             {{ section.settings.item_gap }}px;
+    --faqm-item-style:      {{ section.settings.item_style }};
+  "
+>
+
+  <!-- ░░ Background Decoration ░░ -->
+  <div class="faqm-bg-deco" aria-hidden="true">
+    <div class="faqm-bg-blob faqm-bg-blob--1"></div>
+    <div class="faqm-bg-blob faqm-bg-blob--2"></div>
+  </div>
+
+  <div class="faqm-container faqm-container--{{ cw }}">
+
+    <!-- ══════════════════════════════════════
+         HEADER
+    ══════════════════════════════════════ -->
+    {%- if section.settings.show_header -%}
+    <div class="faqm-header" data-faqm-animate="fade-up">
+
+      {%- if section.settings.eyebrow != blank -%}
+      <div class="faqm-eyebrow-wrap">
+        <span class="faqm-eyebrow-dot"></span>
+        <p class="faqm-eyebrow">{{ section.settings.eyebrow }}</p>
+        <span class="faqm-eyebrow-dot"></span>
+      </div>
+      {%- endif -%}
+
+      {%- if section.settings.section_title != blank -%}
+      <h2 class="faqm-title">{{ section.settings.section_title }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.section_subtitle != blank -%}
+      <p class="faqm-subtitle">{{ section.settings.section_subtitle }}</p>
+      {%- endif -%}
+
+      <!-- Stats row -->
+      {%- if section.settings.show_stats -%}
+      <div class="faqm-stats">
+        {%- if section.settings.stat_1_value != blank -%}
+        <div class="faqm-stat">
+          <span class="faqm-stat__value">{{ section.settings.stat_1_value }}</span>
+          <span class="faqm-stat__label">{{ section.settings.stat_1_label }}</span>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.stat_2_value != blank -%}
+        <div class="faqm-stat-sep" aria-hidden="true"></div>
+        <div class="faqm-stat">
+          <span class="faqm-stat__value">{{ section.settings.stat_2_value }}</span>
+          <span class="faqm-stat__label">{{ section.settings.stat_2_label }}</span>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.stat_3_value != blank -%}
+        <div class="faqm-stat-sep" aria-hidden="true"></div>
+        <div class="faqm-stat">
+          <span class="faqm-stat__value">{{ section.settings.stat_3_value }}</span>
+          <span class="faqm-stat__label">{{ section.settings.stat_3_label }}</span>
+        </div>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+
+    </div>
+    {%- endif -%}
+
+    <!-- ══════════════════════════════════════
+         LAYOUT WRAPPER
+    ══════════════════════════════════════ -->
+    <div class="faqm-layout faqm-layout--{{ section.settings.layout_style }}">
+
+      <!-- ── Sidebar (two-col only) ── -->
+      {%- if section.settings.layout_style == 'two-col' -%}
+      <aside class="faqm-sidebar" data-faqm-animate="fade-left">
+
+        {%- if section.settings.sidebar_title != blank -%}
+        <h3 class="faqm-sidebar__title">{{ section.settings.sidebar_title }}</h3>
+        {%- endif -%}
+
+        {%- if section.settings.sidebar_text != blank -%}
+        <p class="faqm-sidebar__text">{{ section.settings.sidebar_text }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.sidebar_cta_label != blank and section.settings.sidebar_cta_url != blank -%}
+        <a href="{{ section.settings.sidebar_cta_url }}" class="faqm-sidebar__cta">
+          {{ section.settings.sidebar_cta_label }}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        {%- endif -%}
+
+        <!-- Support card -->
+        {%- if section.settings.show_support_card -%}
+        <div class="faqm-support-card">
+          <div class="faqm-support-card__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" fill="currentColor" opacity=".15"/>
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="faqm-support-card__label">{{ section.settings.support_card_label }}</p>
+          <a href="{{ section.settings.support_card_url }}" class="faqm-support-card__link">
+            {{ section.settings.support_card_link_text }}
+          </a>
+        </div>
+        {%- endif -%}
+
+      </aside>
+      {%- endif -%}
+
+      <!-- ── FAQ List ── -->
+      <div
+        class="faqm-list-wrap"
+        data-faqm-animate="fade-right"
+      >
+        <div
+          class="faqm-list faqm-list--{{ section.settings.item_style }}"
+          role="list"
+          id="faqm-list-{{ sid }}"
+          aria-label="Domande frequenti"
+        >
+
+          {%- if section.blocks.size == 0 -%}
+          <p class="faqm-empty">Aggiungi le domande dal personalizzatore del tema.</p>
+          {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'faq_item' -%}
+              {%- assign q = block.settings.question -%}
+              {%- assign a = block.settings.answer -%}
+              {%- if q != blank and a != blank -%}
+
+                {%- assign item_n   = forloop.index -%}
+                {%- assign btn_id   = 'faqm-btn-'   | append: sid | append: '-' | append: item_n -%}
+                {%- assign panel_id = 'faqm-panel-' | append: sid | append: '-' | append: item_n -%}
+
+                <div
+                  class="faqm-item{% if block.settings.featured %} faqm-item--featured{% endif %}"
+                  role="listitem"
+                  id="faqm-item-{{ sid }}-{{ item_n }}"
+                  style="--faqm-item-delay: {{ forloop.index0 | times: 60 }}ms"
+                  {{ block.shopify_attributes }}
+                >
+
+                  <!-- Number badge -->
+                  {%- if section.settings.show_numbers -%}
+                  <span class="faqm-item__number" aria-hidden="true">
+                    {{ item_n | prepend: '0' | slice: -2, 2 }}
+                  </span>
+                  {%- endif -%}
+
+                  <!-- Category tag -->
+                  {%- if block.settings.category != blank -%}
+                  <span class="faqm-item__tag">{{ block.settings.category }}</span>
+                  {%- endif -%}
+
+                  <button
+                    class="faqm-item__btn"
+                    id="{{ btn_id }}"
+                    aria-expanded="false"
+                    aria-controls="{{ panel_id }}"
+                    type="button"
+                  >
+                    <span class="faqm-item__btn-inner">
+
+                      <!-- Icon slot -->
+                      {%- if section.settings.show_item_icon -%}
+                      <span class="faqm-item__icon" aria-hidden="true">
+                        {%- if block.settings.icon == 'leaf' -%}
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M17 8C8 10 5.9 16.17 3.82 19.25c-.27.41.07.95.56.95.28 0 .54-.15.69-.4l.07-.12C6 18 8 17 12 17c0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.48-.81-2.77-2-3.46V5c0-.55-.45-1-1-1s-1 .45-1 1v1.26C16.15 6.09 16 5.56 16 5c0-.55-.45-1-1-1-.28 0-.53.11-.71.29C13.43 3.11 12.24 3 11 3c-1.13 0-2.17.22-3.13.59C9.47 5.68 12 7.23 17 8z" fill="currentColor"/></svg>
+                        {%- elsif block.settings.icon == 'clock' -%}
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        {%- elsif block.settings.icon == 'star' -%}
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor" opacity=".3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {%- elsif block.settings.icon == 'shield' -%}
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {%- elsif block.settings.icon == 'euro' -%}
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M14 5C10.13 5 7 8.13 7 12s3.13 7 7 7c2.36 0 4.44-1.17 5.72-2.97" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 10h8M5 14h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        {%- else -%}
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        {%- endif -%}
+                      </span>
+                      {%- endif -%}
+
+                      <span class="faqm-item__question">{{ q }}</span>
+                    </span>
+
+                    <!-- Arrow icon -->
+                    {%- if section.settings.show_arrow -%}
+                    <span class="faqm-item__arrow" aria-hidden="true">
+                      {%- if section.settings.arrow_style == 'plus' -%}
+                        <span class="faqm-item__plus"></span>
+                      {%- elsif section.settings.arrow_style == 'arrow' -%}
+                        <svg class="faqm-item__chevron" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                          <path d="M9 3.75v10.5M3.75 9l5.25 5.25L14.25 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      {%- else -%}
+                        <svg class="faqm-item__chevron" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                          <path d="M4.5 7L9 11.5L13.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      {%- endif -%}
+                    </span>
+                    {%- endif -%}
+
+                  </button>
+
+                  <!-- Panel -->
+                  <div
+                    class="faqm-item__panel"
+                    id="{{ panel_id }}"
+                    role="region"
+                    aria-labelledby="{{ btn_id }}"
+                  >
+                    <div class="faqm-item__answer-wrap">
+                      <div class="faqm-item__answer">
+                        {{ a }}
+                      </div>
+                      {%- if block.settings.cta_text != blank and block.settings.cta_url != blank -%}
+                      <a
+                        href="{{ block.settings.cta_url }}"
+                        class="faqm-item__cta"
+                        {% if block.settings.cta_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                      >
+                        {{ block.settings.cta_text }}
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </a>
+                      {%- endif -%}
+                    </div>
+                  </div>
+
+                </div>
+
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         FOOTER NOTE
+    ══════════════════════════════════════ -->
+    {%- if section.settings.footer_note != blank -%}
+    <div class="faqm-footer" data-faqm-animate="fade-up">
+      <div class="faqm-footer__inner">
+        <div class="faqm-footer__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" fill="currentColor" opacity=".15"/>
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="faqm-footer__note">
+          {{ section.settings.footer_note }}
+          {%- if section.settings.footer_cta_text != blank and section.settings.footer_cta_url != blank -%}
+          <a href="{{ section.settings.footer_cta_url }}" class="faqm-footer__link">
+            {{ section.settings.footer_cta_text }}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          {%- endif -%}
+        </p>
+      </div>
+    </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<style>
+/* ================================================================
+   FAQ PREMIUM ACCORDION — Enhanced v2.0
+   Section: {{ sid }}
+================================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── Section ── */
+.faqm-section--{{ sid }} {
+  position: relative;
+  background-color: var(--faqm-bg, #ffffff);
+  padding-top: var(--faqm-pt, 96px);
+  padding-bottom: var(--faqm-pb, 96px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ── Background Deco ── */
+.faqm-section--{{ sid }} .faqm-bg-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.faqm-section--{{ sid }} .faqm-bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.055;
+}
+
+.faqm-section--{{ sid }} .faqm-bg-blob--1 {
+  width: 500px;
+  height: 500px;
+  background: var(--faqm-accent, #2F6F57);
+  top: -180px;
+  right: -120px;
+}
+
+.faqm-section--{{ sid }} .faqm-bg-blob--2 {
+  width: 360px;
+  height: 360px;
+  background: var(--faqm-accent, #2F6F57);
+  bottom: -120px;
+  left: -80px;
+}
+
+/* ── Container ── */
+.faqm-section--{{ sid }} .faqm-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.faqm-section--{{ sid }} .faqm-container--narrow { max-width: 760px; }
+.faqm-section--{{ sid }} .faqm-container--medium { max-width: 920px; }
+.faqm-section--{{ sid }} .faqm-container--wide   { max-width: 1080px; }
+
+/* ================================================================
+   HEADER
+================================================================ */
+
+.faqm-section--{{ sid }} .faqm-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* Eyebrow */
+.faqm-section--{{ sid }} .faqm-eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.faqm-section--{{ sid }} .faqm-eyebrow-dot {
+  width: 20px;
+  height: 1.5px;
+  background: var(--faqm-accent, #2F6F57);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+.faqm-section--{{ sid }} .faqm-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--faqm-accent, #2F6F57);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Title */
+.faqm-section--{{ sid }} .faqm-title {
+  font-size: var(--faqm-title-size, 40px);
+  font-weight: var(--faqm-title-weight, 800);
+  color: var(--faqm-heading-color, #1F3D36);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+}
+
+/* Subtitle */
+.faqm-section--{{ sid }} .faqm-subtitle {
+  font-size: 16px;
+  color: var(--faqm-answer-color, #6B8078);
+  line-height: 1.7;
+  margin: 0 auto;
+  max-width: 500px;
+}
+
+/* Stats row */
+.faqm-section--{{ sid }} .faqm-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 36px;
+  background: var(--faqm-accent-light, #EEF5F1);
+  border: 1px solid rgba(47, 111, 87, 0.14);
+  border-radius: 100px;
+  padding: 10px 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.faqm-section--{{ sid }} .faqm-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 20px;
+}
+
+.faqm-section--{{ sid }} .faqm-stat__value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--faqm-heading-color, #1F3D36);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.faqm-section--{{ sid }} .faqm-stat__label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faqm-answer-color, #6B8078);
+}
+
+.faqm-section--{{ sid }} .faqm-stat-sep {
+  width: 1px;
+  height: 28px;
+  background: rgba(47, 111, 87, 0.18);
+  border-radius: 2px;
+}
+
+/* ================================================================
+   LAYOUT
+================================================================ */
+
+.faqm-section--{{ sid }} .faqm-layout {
+  display: grid;
+  gap: 64px;
+  align-items: start;
+}
+
+.faqm-section--{{ sid }} .faqm-layout--single {
+  grid-template-columns: 1fr;
+}
+
+.faqm-section--{{ sid }} .faqm-layout--two-col {
+  grid-template-columns: 300px 1fr;
+}
+
+/* ── Sidebar ── */
+.faqm-section--{{ sid }} .faqm-sidebar {
+  position: sticky;
+  top: 32px;
+}
+
+.faqm-section--{{ sid }} .faqm-sidebar__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--faqm-heading-color, #1F3D36);
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.faqm-section--{{ sid }} .faqm-sidebar__text {
+  font-size: 15px;
+  color: var(--faqm-answer-color, #6B8078);
+  line-height: 1.75;
+  margin: 0 0 20px;
+}
+
+.faqm-section--{{ sid }} .faqm-sidebar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--faqm-heading-color, #1F3D36), var(--faqm-accent, #2F6F57));
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 4px 14px rgba(31, 61, 54, 0.2);
+}
+
+.faqm-section--{{ sid }} .faqm-sidebar__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(31, 61, 54, 0.28);
+}
+
+.faqm-section--{{ sid }} .faqm-sidebar__cta svg {
+  transition: transform 0.22s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-sidebar__cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* Support card */
+.faqm-section--{{ sid }} .faqm-support-card {
+  background: var(--faqm-accent-light, #EEF5F1);
+  border: 1px solid rgba(47, 111, 87, 0.14);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faqm-section--{{ sid }} .faqm-support-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--faqm-accent, #2F6F57);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.faqm-section--{{ sid }} .faqm-support-card__label {
+  font-size: 13px;
+  color: var(--faqm-answer-color, #6B8078);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.faqm-section--{{ sid }} .faqm-support-card__link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--faqm-accent, #2F6F57);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.faqm-section--{{ sid }} .faqm-support-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ================================================================
+   LIST — Variants
+================================================================ */
+
+.faqm-section--{{ sid }} .faqm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--faqm-gap, 0px);
+}
+
+/* Style: lines (default) */
+.faqm-section--{{ sid }} .faqm-list--lines {
+  border-top: 1px solid var(--faqm-divider-color, #E8E8E8);
+}
+
+.faqm-section--{{ sid }} .faqm-list--lines .faqm-item {
+  border-bottom: 1px solid var(--faqm-divider-color, #E8E8E8);
+}
+
+/* Style: cards */
+.faqm-section--{{ sid }} .faqm-list--cards .faqm-item {
+  background: var(--faqm-bg-card, #F9FDFB);
+  border: 1px solid var(--faqm-divider-color, #E8E8E8);
+  border-radius: var(--faqm-radius, 14px);
+  padding: 0 24px;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-list--cards .faqm-item:hover {
+  box-shadow: 0 4px 20px rgba(31, 61, 54, 0.07);
+  border-color: rgba(47, 111, 87, 0.25);
+}
+
+.faqm-section--{{ sid }} .faqm-list--cards .faqm-item.is-open {
+  border-color: var(--faqm-accent, #2F6F57);
+  box-shadow: 0 0 0 3px rgba(47, 111, 87, 0.08),
+              0 8px 24px rgba(31, 61, 54, 0.08);
+}
+
+/* Style: flush (no borders, wide open feel) */
+.faqm-section--{{ sid }} .faqm-list--flush .faqm-item {
+  padding: 0;
+}
+
+/* ================================================================
+   ITEM
+================================================================ */
+
+.faqm-section--{{ sid }} .faqm-item {
+  position: relative;
+}
+
+/* Featured highlight */
+.faqm-section--{{ sid }} .faqm-item--featured {
+  background: linear-gradient(135deg,
+    rgba(47, 111, 87, 0.04) 0%,
+    rgba(79, 168, 126, 0.04) 100%
+  ) !important;
+  border-color: rgba(47, 111, 87, 0.25) !important;
+}
+
+.faqm-section--{{ sid }} .faqm-item--featured::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--faqm-accent, #2F6F57), #4FA87E);
+  border-radius: 3px 0 0 3px;
+}
+
+/* Number badge */
+.faqm-section--{{ sid }} .faqm-item__number {
+  position: absolute;
+  top: 22px;
+  left: -36px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--faqm-accent, #2F6F57);
+  opacity: 0.45;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Category tag */
+.faqm-section--{{ sid }} .faqm-item__tag {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faqm-accent, #2F6F57);
+  background: var(--faqm-accent-light, #EEF5F1);
+  border-radius: 100px;
+  padding: 3px 10px;
+  margin-top: 14px;
+  margin-bottom: -4px;
+  display: block;
+  width: fit-content;
+}
+
+/* Button */
+.faqm-section--{{ sid }} .faqm-item__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faqm-section--{{ sid }} .faqm-item__btn:focus-visible {
+  outline: 2px solid var(--faqm-accent, #2F6F57);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Inner (icon + text) */
+.faqm-section--{{ sid }} .faqm-item__btn-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Item icon */
+.faqm-section--{{ sid }} .faqm-item__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--faqm-icon-bg, #EEF5F1);
+  color: var(--faqm-icon-color, #2F6F57);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: background 0.2s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-item__btn[aria-expanded="true"] .faqm-item__icon {
+  background: var(--faqm-accent, #2F6F57);
+  color: white;
+}
+
+/* Question text */
+.faqm-section--{{ sid }} .faqm-item__question {
+  font-size: var(--faqm-q-size, 17px);
+  font-weight: 600;
+  color: var(--faqm-question-color, #1F3D36);
+  line-height: 1.45;
+  flex: 1;
+  transition: color 0.18s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-item__btn[aria-expanded="true"] .faqm-item__question {
+  color: var(--faqm-accent, #2F6F57);
+}
+
+/* Arrow wrap */
+.faqm-section--{{ sid }} .faqm-item__arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--faqm-divider-color, #E8E8E8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faqm-answer-color, #6B8078);
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-item__btn[aria-expanded="true"] .faqm-item__arrow {
+  background: var(--faqm-accent, #2F6F57);
+  border-color: var(--faqm-accent, #2F6F57);
+  color: white;
+}
+
+/* Chevron */
+.faqm-section--{{ sid }} .faqm-item__chevron {
+  display: block;
+  transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+}
+
+.faqm-section--{{ sid }} .faqm-item__btn[aria-expanded="true"] .faqm-item__chevron {
+  transform: rotate(180deg);
+}
+
+/* Plus/minus */
+.faqm-section--{{ sid }} .faqm-item__plus {
+  position: relative;
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+
+.faqm-section--{{ sid }} .faqm-item__plus::before,
+.faqm-section--{{ sid }} .faqm-item__plus::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.24s cubic-bezier(.4,0,.2,1), opacity 0.18s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-item__plus::before {
+  width: 13px; height: 1.5px;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+}
+
+.faqm-section--{{ sid }} .faqm-item__plus::after {
+  width: 1.5px; height: 13px;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+}
+
+.faqm-section--{{ sid }} .faqm-item__btn[aria-expanded="true"] .faqm-item__plus::after {
+  transform: translateX(-50%) rotate(90deg);
+  opacity: 0;
+}
+
+/* ================================================================
+   PANEL
+================================================================ */
+
+.faqm-section--{{ sid }} .faqm-item__panel {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.32s cubic-bezier(.4,0,.2,1);
+  will-change: max-height;
+}
+
+.faqm-section--{{ sid }} .faqm-item__panel--open {
+  max-height: 800px;
+}
+
+.faqm-section--{{ sid }} .faqm-item__answer-wrap {
+  padding-bottom: 24px;
+}
+
+/* Indent if icon is visible */
+.faqm-section--{{ sid }} .faqm-list .faqm-item__icon ~ .faqm-item__question + .faqm-item__panel .faqm-item__answer-wrap {
+  padding-left: 42px;
+}
+
+.faqm-section--{{ sid }} .faqm-item__answer {
+  font-size: var(--faqm-a-size, 15px);
+  color: var(--faqm-answer-color, #6B8078);
+  line-height: 1.85;
+  font-weight: 400;
+  padding-right: 48px;
+}
+
+.faqm-section--{{ sid }} .faqm-item__answer p { margin: 0 0 10px; }
+.faqm-section--{{ sid }} .faqm-item__answer p:last-child { margin-bottom: 0; }
+
+.faqm-section--{{ sid }} .faqm-item__answer ul,
+.faqm-section--{{ sid }} .faqm-item__answer ol {
+  margin: 8px 0 10px 18px;
+  padding: 0;
+}
+
+.faqm-section--{{ sid }} .faqm-item__answer li {
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.faqm-section--{{ sid }} .faqm-item__answer strong {
+  color: var(--faqm-question-color, #1F3D36);
+  font-weight: 600;
+}
+
+/* Answer CTA */
+.faqm-section--{{ sid }} .faqm-item__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--faqm-heading-color, #1F3D36), var(--faqm-accent, #2F6F57));
+  text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 100px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 10px rgba(31, 61, 54, 0.18);
+}
+
+.faqm-section--{{ sid }} .faqm-item__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(31, 61, 54, 0.26);
+}
+
+.faqm-section--{{ sid }} .faqm-item__cta svg {
+  transition: transform 0.2s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-item__cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* ================================================================
+   FOOTER
+================================================================ */
+
+.faqm-section--{{ sid }} .faqm-footer {
+  margin-top: 52px;
+}
+
+.faqm-section--{{ sid }} .faqm-footer__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--faqm-accent-light, #EEF5F1);
+  border: 1px solid rgba(47, 111, 87, 0.15);
+  border-radius: 100px;
+  padding: 14px 24px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.faqm-section--{{ sid }} .faqm-footer__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 8px rgba(31, 61, 54, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faqm-accent, #2F6F57);
+  flex-shrink: 0;
+}
+
+.faqm-section--{{ sid }} .faqm-footer__note {
+  font-size: 14px;
+  color: var(--faqm-answer-color, #6B8078);
+  margin: 0;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.faqm-section--{{ sid }} .faqm-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--faqm-accent, #2F6F57);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.18s ease;
+}
+
+.faqm-section--{{ sid }} .faqm-footer__link:hover { opacity: 0.75; }
+
+/* ================================================================
+   SCROLL ANIMATIONS
+================================================================ */
+
+[data-faqm-animate] {
+  opacity: 0;
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-faqm-animate="fade-up"]    { transform: translateY(24px); }
+[data-faqm-animate="fade-left"]  { transform: translateX(-24px); }
+[data-faqm-animate="fade-right"] { transform: translateX(24px); }
+
+[data-faqm-animate].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Item stagger */
+.faqm-section--{{ sid }} .faqm-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--faqm-item-delay, 0ms),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--faqm-item-delay, 0ms);
+}
+
+.faqm-section--{{ sid }} .faqm-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================================================================
+   RESPONSIVE — TABLET
+================================================================ */
+
+@media (max-width: 1024px) {
+  .faqm-section--{{ sid }} .faqm-layout--two-col {
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+  }
+}
+
+/* ================================================================
+   RESPONSIVE — MOBILE
+================================================================ */
+
+@media (max-width: 768px) {
+  .faqm-section--{{ sid }} {
+    padding-top: var(--faqm-pt-mob, 64px);
+    padding-bottom: var(--faqm-pb-mob, 64px);
+  }
+
+  .faqm-section--{{ sid }} .faqm-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-header {
+    margin-bottom: 44px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-title {
+    font-size: var(--faqm-title-size-mob, 28px) !important;
+    letter-spacing: -0.025em;
+  }
+
+  .faqm-section--{{ sid }} .faqm-subtitle {
+    font-size: 15px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-stats {
+    gap: 0;
+    padding: 8px 16px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-stat {
+    padding: 6px 14px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-stat__value {
+    font-size: 17px;
+  }
+
+  /* Stack two-col */
+  .faqm-section--{{ sid }} .faqm-layout--two-col {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-sidebar {
+    position: static;
+    text-align: center;
+  }
+
+  .faqm-section--{{ sid }} .faqm-sidebar__cta {
+    justify-content: center;
+    width: 100%;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .faqm-section--{{ sid }} .faqm-support-card {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Items */
+  .faqm-section--{{ sid }} .faqm-item__number {
+    display: none;
+  }
+
+  .faqm-section--{{ sid }} .faqm-item__btn {
+    padding: 18px 0;
+    gap: 12px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-item__question {
+    font-size: var(--faqm-q-size-mob, 15px) !important;
+  }
+
+  .faqm-section--{{ sid }} .faqm-item__answer {
+    font-size: var(--faqm-a-size-mob, 14px) !important;
+    padding-right: 0;
+  }
+
+  .faqm-section--{{ sid }} .faqm-list--cards .faqm-item {
+    padding: 0 16px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-item__arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Footer */
+  .faqm-section--{{ sid }} .faqm-footer {
+    margin-top: 40px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-footer__inner {
+    flex-direction: column;
+    text-align: center;
+    border-radius: 20px;
+    padding: 16px 20px;
+    gap: 8px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-footer__note {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .faqm-section--{{ sid }} .faqm-item__icon {
+    display: none;
+  }
+
+  .faqm-section--{{ sid }} .faqm-item__answer-wrap {
+    padding-bottom: 18px;
+  }
+
+  .faqm-section--{{ sid }} .faqm-stats {
+    flex-direction: row;
+    border-radius: 16px;
+    padding: 4px 0;
+  }
+
+  .faqm-section--{{ sid }} .faqm-stat-sep {
+    width: 60%;
+    height: 1px;
+  }
+}
+
+/* ================================================================
+   REDUCED MOTION
+================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .faqm-section--{{ sid }} .faqm-item__panel,
+  .faqm-section--{{ sid }} .faqm-item__chevron,
+  .faqm-section--{{ sid }} .faqm-item__plus::before,
+  .faqm-section--{{ sid }} .faqm-item__plus::after,
+  .faqm-section--{{ sid }} .faqm-item__question,
+  .faqm-section--{{ sid }} .faqm-item__arrow,
+  .faqm-section--{{ sid }} .faqm-item,
+  [data-faqm-animate] { transition: none !important; }
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROOT = document.getElementById('faqm-{{ sid }}');
+  if (!ROOT) return;
+
+  /* ─ Scroll Animations ────────────────────── */
+  var animEls  = ROOT.querySelectorAll('[data-faqm-animate]');
+  var itemEls  = ROOT.querySelectorAll('.faqm-item');
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+
+  animEls.forEach(function (el) { io.observe(el); });
+  itemEls.forEach(function (el) { io.observe(el); });
+
+  /* ─ Accordion ────────────────────────────── */
+  var list  = ROOT.querySelector('.faqm-list');
+  if (!list) return;
+
+  var items = Array.from(list.querySelectorAll('.faqm-item'));
+
+  items.forEach(function (item) {
+    var btn   = item.querySelector('.faqm-item__btn');
+    var panel = item.querySelector('.faqm-item__panel');
+    if (!btn || !panel) return;
+
+    btn.addEventListener('click', function () {
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      /* Close all others */
+      items.forEach(function (other) {
+        if (other === item) return;
+        var ob = other.querySelector('.faqm-item__btn');
+        var op = other.querySelector('.faqm-item__panel');
+        if (!ob || !op) return;
+        ob.setAttribute('aria-expanded', 'false');
+        op.classList.remove('faqm-item__panel--open');
+        other.classList.remove('is-open');
+      });
+
+      /* Toggle current */
+      if (isOpen) {
+        btn.setAttribute('aria-expanded', 'false');
+        panel.classList.remove('faqm-item__panel--open');
+        item.classList.remove('is-open');
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.classList.add('faqm-item__panel--open');
+        item.classList.add('is-open');
+
+        /* Smooth scroll into view on mobile */
+        if (window.innerWidth <= 768) {
+          setTimeout(function () {
+            var top = item.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }, 60);
+        }
+      }
+    });
+
+    /* Keyboard: open on Enter/Space already handled by button,
+       but arrow-key navigation between items */
+    btn.addEventListener('keydown', function (e) {
+      var idx  = items.indexOf(item);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = items[idx + 1];
+        if (next) next.querySelector('.faqm-item__btn').focus();
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = items[idx - 1];
+        if (prev) prev.querySelector('.faqm-item__btn').focus();
+      }
+      if (e.key === 'Home') {
+        e.preventDefault();
+        items[0].querySelector('.faqm-item__btn').focus();
+      }
+      if (e.key === 'End') {
+        e.preventDefault();
+        items[items.length - 1].querySelector('.faqm-item__btn').focus();
+      }
+    });
+  });
+
+}());
+</script>
+
+{% schema %}
+{
+  "name": "❓ FAQ Premium",
+  "tag": "section",
+  "class": "faqm-root",
+  "max_blocks": 24,
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "📐 Layout & Structure"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container Width",
+      "options": [
+        { "value": "narrow", "label": "Narrow — 760px" },
+        { "value": "medium", "label": "Medium — 920px" },
+        { "value": "wide",   "label": "Wide — 1080px"  }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout Style",
+      "options": [
+        { "value": "single",  "label": "Single Column (centered)" },
+        { "value": "two-col", "label": "Two Column (sidebar + list)" }
+      ],
+      "default": "single"
+    },
+    {
+      "type": "select",
+      "id": "item_style",
+      "label": "Item Style",
+      "options": [
+        { "value": "lines", "label": "Lines (minimal dividers)" },
+        { "value": "cards", "label": "Cards (bordered boxes)" },
+        { "value": "flush", "label": "Flush (open, no borders)" }
+      ],
+      "default": "lines"
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "Gap Between Items (px) — Cards style only",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "item_border_radius",
+      "label": "Card Border Radius (px)",
+      "min": 4,
+      "max": 28,
+      "step": 2,
+      "default": 14
+    },
+
+    {
+      "type": "header",
+      "content": "📏 Spacing — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px) — Desktop",
+      "min": 24,
+      "max": 160,
+      "step": 8,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px) — Desktop",
+      "min": 24,
+      "max": 160,
+      "step": 8,
+      "default": 96
+    },
+
+    {
+      "type": "header",
+      "content": "📏 Spacing — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (px) — Mobile",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (px) — Mobile",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "default": 64
+    },
+
+    {
+      "type": "header",
+      "content": "🎨 Colors — Section"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Item Card Background",
+      "default": "#F9FDFB"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (open state, links, icons)",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "accent_light_color",
+      "label": "Accent Light (backgrounds, badges)",
+      "default": "#EEF5F1"
+    },
+
+    {
+      "type": "header",
+      "content": "🎨 Colors — Text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Section Title Color",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question Text Color",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer / Secondary Text Color",
+      "default": "#6B8078"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider / Border Color",
+      "default": "#E8E8E8"
+    },
+
+    {
+      "type": "header",
+      "content": "🎨 Colors — Icon"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "Item Icon Background (closed)",
+      "default": "#EEF5F1"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Item Icon Color (closed)",
+      "default": "#2F6F57"
+    },
+
+    {
+      "type": "header",
+      "content": "📝 Typography — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "Section Title Size (px) — Desktop",
+      "min": 22,
+      "max": 64,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Section Title Weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "SemiBold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "ExtraBold" },
+        { "value": "900", "label": "Black" }
+      ],
+      "default": "800"
+    },
+    {
+      "type": "range",
+      "id": "question_font_size",
+      "label": "Question Size (px) — Desktop",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "answer_font_size",
+      "label": "Answer Size (px) — Desktop",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 15
+    },
+
+    {
+      "type": "header",
+      "content": "📝 Typography — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Section Title Size (px) — Mobile",
+      "min": 20,
+      "max": 44,
+      "step": 1,
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "question_font_size_mobile",
+      "label": "Question Size (px) — Mobile",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "answer_font_size_mobile",
+      "label": "Answer Size (px) — Mobile",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14
+    },
+
+    {
+      "type": "header",
+      "content": "🔽 Accordion Icon"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrow",
+      "label": "Show Arrow / Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "arrow_style",
+      "label": "Icon Style",
+      "options": [
+        { "value": "chevron", "label": "Chevron ∨" },
+        { "value": "plus",    "label": "Plus +" },
+        { "value": "arrow",   "label": "Arrow ↓" }
+      ],
+      "default": "chevron"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_item_icon",
+      "label": "Show Per-Item Icon (desktop)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_numbers",
+      "label": "Show Item Numbers (desktop)",
+      "default": false
+    },
+
+    {
+      "type": "header",
+      "content": "🏷️ Header Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Hai dubbi?",
+      "info": "Leave blank to hide."
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Domande Frequenti"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "Non trovi risposta? Contattaci direttamente.",
+      "info": "Leave blank to hide."
+    },
+
+    {
+      "type": "header",
+      "content": "📊 Stats Row (Header)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Stats Row",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Stat 1 — Value",
+      "default": "500+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 — Label",
+      "default": "Clienti soddisfatti"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Stat 2 — Value",
+      "default": "4.9★"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 — Label",
+      "default": "Valutazione media"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Stat 3 — Value",
+      "default": "24h"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 — Label",
+      "default": "Risposta garantita"
+    },
+
+    {
+      "type": "header",
+      "content": "📌 Sidebar (Two-Column layout only)"
+    },
+    {
+      "type": "text",
+      "id": "sidebar_title",
+      "label": "Sidebar Title",
+      "default": "Hai ancora dubbi?"
+    },
+    {
+      "type": "textarea",
+      "id": "sidebar_text",
+      "label": "Sidebar Body Text",
+      "default": "Il nostro team è disponibile per rispondere a qualsiasi domanda sul servizio."
+    },
+    {
+      "type": "text",
+      "id": "sidebar_cta_label",
+      "label": "Sidebar CTA Label",
+      "default": "Contattaci ora"
+    },
+    {
+      "type": "url",
+      "id": "sidebar_cta_url",
+      "label": "Sidebar CTA URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_support_card",
+      "label": "Show Support Card in Sidebar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_card_label",
+      "label": "Support Card Text",
+      "default": "Preferisci parlare con noi direttamente? Siamo qui per aiutarti."
+    },
+    {
+      "type": "text",
+      "id": "support_card_link_text",
+      "label": "Support Card Link Text",
+      "default": "Apri una chat →"
+    },
+    {
+      "type": "url",
+      "id": "support_card_url",
+      "label": "Support Card Link URL"
+    },
+
+    {
+      "type": "header",
+      "content": "🔗 Footer Note"
+    },
+    {
+      "type": "text",
+      "id": "footer_note",
+      "label": "Footer Note Text",
+      "default": "Hai ancora domande?",
+      "info": "Leave blank to hide entire footer."
+    },
+    {
+      "type": "text",
+      "id": "footer_cta_text",
+      "label": "Footer CTA Label",
+      "default": "Contattaci ora"
+    },
+    {
+      "type": "url",
+      "id": "footer_cta_url",
+      "label": "Footer CTA URL"
+    }
+
+  ],
+
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "❓ FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Quanto tempo dura il servizio?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>La durata dipende dalla dimensione e dalle condizioni dell'ambiente. In media, un appartamento di 80 mq richiede circa 2–3 ore.</p>"
+        },
+        {
+          "type": "header",
+          "content": "🏷️ Item Options"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category Tag (optional)",
+          "placeholder": "Es: Servizi, Prezzi, Prenotazione",
+          "info": "Small tag shown above the question."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "info",   "label": "ℹ Info (default)" },
+            { "value": "leaf",   "label": "🌿 Leaf" },
+            { "value": "clock",  "label": "🕐 Clock" },
+            { "value": "star",   "label": "⭐ Star" },
+            { "value": "shield", "label": "🛡️ Shield" },
+            { "value": "euro",   "label": "€ Euro" }
+          ],
+          "default": "info"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured item (highlighted)",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "🔗 Optional CTA in Answer"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Button Label",
+          "placeholder": "Es: Scopri di più",
+          "info": "Leave blank to hide."
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "CTA URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "cta_new_tab",
+          "label": "Open CTA in new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "FAQ Premium",
+      "category": "FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Quanto tempo dura il servizio?",
+            "answer": "<p>La durata dipende dalla dimensione e dalle condizioni dell'ambiente. In media, un appartamento di 80 mq richiede circa 2–3 ore. Vi forniremo una stima precisa prima dell'intervento.</p>",
+            "icon": "clock",
+            "category": "Servizi"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Offrite servizi personalizzati?",
+            "answer": "<p>Sì. Ogni cliente ha esigenze diverse e noi adattiamo il servizio di conseguenza. Puoi scegliere le aree da pulire, la frequenza degli interventi e i prodotti da utilizzare.</p>",
+            "icon": "star",
+            "featured": true,
+            "category": "Servizi"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Usate prodotti ecologici?",
+            "answer": "<p>Assolutamente sì. Tutti i nostri prodotti sono eco-certificati, biodegradabili e sicuri per bambini e animali domestici. La salute della tua famiglia è la nostra priorità.</p>",
+            "icon": "leaf",
+            "category": "Sostenibilità"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Quanto costa il servizio?",
+            "answer": "<p>Il costo varia in base alla tipologia di servizio, alla metratura e alla frequenza. Offriamo un preventivo gratuito e senza impegno.</p>",
+            "icon": "euro",
+            "category": "Prezzi"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Come posso prenotare?",
+            "answer": "<p>Puoi prenotare direttamente dal nostro sito, chiamarci o scriverci su WhatsApp. Confermiamo l'appuntamento entro 24 ore.</p>",
+            "icon": "info",
+            "category": "Prenotazione"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

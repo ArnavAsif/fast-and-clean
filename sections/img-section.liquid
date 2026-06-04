@@ -1,0 +1,1176 @@
+{% comment %}
+  Section: Cleaning Results Showcase
+  Premium Visual Proof Grid — Matches WCU Section Visual System
+  File: sections/cleaning-results-showcase.liquid
+{% endcomment %}
+
+<section
+  class="crs-section"
+  id="crs-{{ section.id }}"
+  style="
+    --crs-bg: {{ section.settings.background_color }};
+    --crs-primary: {{ section.settings.primary_color }};
+    --crs-accent: {{ section.settings.accent_color }};
+    --crs-heading-color: {{ section.settings.heading_color }};
+    --crs-text-color: {{ section.settings.text_color }};
+    --crs-card-bg: {{ section.settings.card_bg }};
+    --crs-overlay-color: {{ section.settings.overlay_color }};
+    --crs-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --crs-radius: {{ section.settings.border_radius }}px;
+    --crs-gap: {{ section.settings.grid_gap }}px;
+    --crs-pt: {{ section.settings.padding_top }}px;
+    --crs-pb: {{ section.settings.padding_bottom }}px;
+    --crs-columns: {{ section.settings.columns_desktop }};
+  "
+>
+
+  {%- comment %} Dot-grid texture — matches WCU {%- endcomment %}
+  <div class="crs-bg-texture" aria-hidden="true"></div>
+
+  <div class="crs-container">
+
+    {%- comment %} ══════════════════
+        SECTION HEADER
+        Matches WCU header system exactly
+    ══════════════════ {%- endcomment %}
+    <div class="crs-header">
+
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="crs-eyebrow crs-fade" style="--d:0s;">
+          <span class="crs-eyebrow__pill">{{ section.settings.eyebrow }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.section_title != blank -%}
+        <h2 class="crs-heading crs-fade" style="--d:0.08s; font-size:{{ section.settings.heading_size }}px;">
+          {%- if section.settings.heading_highlight != blank -%}
+            {%- assign hl   = section.settings.heading_highlight -%}
+            {%- assign full = section.settings.section_title -%}
+            {%- if full contains hl -%}
+              {{ full | split: hl | first }}<span class="crs-heading__hl">{{ hl }}</span>{{ full | split: hl | last }}
+            {%- else -%}
+              {{ full }}
+            {%- endif -%}
+          {%- else -%}
+            {{ section.settings.section_title }}
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.section_subtitle != blank -%}
+        <p class="crs-subheading crs-fade" style="--d:0.14s;">
+          {{ section.settings.section_subtitle }}
+        </p>
+      {%- endif -%}
+
+      <div class="crs-header-divider crs-fade" style="--d:0.18s;" aria-hidden="true"></div>
+
+    </div>
+
+    {%- comment %} ══════════════════
+        IMAGE GRID
+    ══════════════════ {%- endcomment %}
+    <div
+      class="crs-grid"
+      data-ratio="{{ section.settings.image_ratio }}"
+      role="list"
+    >
+
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'image_card' -%}
+
+            <div
+              class="crs-card crs-fade"
+              style="--d:{{ forloop.index0 | times: 0.06 | plus: 0.22 }}s;"
+              role="listitem"
+              {{ block.shopify_attributes }}
+            >
+              <div class="crs-card__inner">
+
+                {%- comment %} Image wrapper with ratio {%- endcomment %}
+                <div class="crs-card__image-wrap">
+
+                  {%- if block.settings.image != blank -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 900
+                      | image_tag:
+                        class: 'crs-card__image',
+                        loading: 'lazy',
+                        widths: '400, 600, 800, 900',
+                        sizes: '(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw',
+                        alt: block.settings.label | default: 'Risultato pulizia professionale'
+                    }}
+                  {%- else -%}
+                    <div class="crs-card__placeholder">
+                      {{ 'image' | placeholder_svg_tag: 'crs-placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+
+                  {%- comment %} Hover overlay — minimal, Italian {%- endcomment %}
+                  {%- if block.settings.label != blank or block.settings.description != blank -%}
+                    <div class="crs-card__overlay" aria-hidden="true">
+                      <div class="crs-card__overlay-content">
+
+                        {%- if block.settings.label != blank -%}
+                          <span class="crs-card__label">{{ block.settings.label }}</span>
+                        {%- endif -%}
+
+                        {%- if block.settings.description != blank -%}
+                          <span class="crs-card__desc">
+                            <span class="crs-card__desc-dot" aria-hidden="true"></span>
+                            {{ block.settings.description }}
+                          </span>
+                        {%- endif -%}
+
+                      </div>
+                    </div>
+                  {%- endif -%}
+
+                  {%- comment %} Accent bar — matches WCU card bar {%- endcomment %}
+                  <div
+                    class="crs-card__bar"
+                    aria-hidden="true"
+                    style="background: {{ section.settings.accent_color }};"
+                  ></div>
+
+                </div>
+
+              </div>
+            </div>
+
+          {%- endif -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- comment %} Editor empty state {%- endcomment %}
+        {%- for i in (1..6) -%}
+          <div class="crs-card crs-card--placeholder crs-fade" style="--d:{{ forloop.index0 | times: 0.06 | plus: 0.22 }}s;" role="listitem">
+            <div class="crs-card__inner">
+              <div class="crs-card__image-wrap">
+                <div class="crs-card__placeholder">
+                  {{ 'collection-' | append: i | placeholder_svg_tag: 'crs-placeholder-svg' }}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+        <p class="crs-empty-hint">Aggiungi immagini tramite il pannello blocchi →</p>
+      {%- endif -%}
+
+    </div>
+
+    {%- comment %} ══════════════════
+        BOTTOM STRIP — matches WCU strip
+    ══════════════════ {%- endcomment %}
+    {%- if section.settings.show_bottom_strip -%}
+      <div class="crs-strip crs-fade" style="--d:0.6s;" aria-label="Statistiche risultati">
+
+        {%- if section.settings.strip_stat_1_number != blank -%}
+          <div class="crs-strip__item">
+            <span class="crs-strip__number">{{ section.settings.strip_stat_1_number }}</span>
+            <span class="crs-strip__label">{{ section.settings.strip_stat_1_label }}</span>
+          </div>
+          <span class="crs-strip__divider" aria-hidden="true"></span>
+        {%- endif -%}
+
+        {%- if section.settings.strip_stat_2_number != blank -%}
+          <div class="crs-strip__item">
+            <span class="crs-strip__number">{{ section.settings.strip_stat_2_number }}</span>
+            <span class="crs-strip__label">{{ section.settings.strip_stat_2_label }}</span>
+          </div>
+          <span class="crs-strip__divider" aria-hidden="true"></span>
+        {%- endif -%}
+
+        {%- if section.settings.strip_stat_3_number != blank -%}
+          <div class="crs-strip__item">
+            <span class="crs-strip__number">{{ section.settings.strip_stat_3_number }}</span>
+            <span class="crs-strip__label">{{ section.settings.strip_stat_3_label }}</span>
+          </div>
+          <span class="crs-strip__divider" aria-hidden="true"></span>
+        {%- endif -%}
+
+        {%- if section.settings.strip_stat_4_number != blank -%}
+          <div class="crs-strip__item">
+            <span class="crs-strip__number">{{ section.settings.strip_stat_4_number }}</span>
+            <span class="crs-strip__label">{{ section.settings.strip_stat_4_label }}</span>
+          </div>
+        {%- endif -%}
+
+      </div>
+    {%- endif -%}
+
+    {%- comment %} ══════════════════
+        SECTION CTA — matches WCU CTA
+    ══════════════════ {%- endcomment %}
+    {%- if section.settings.cta_text != blank -%}
+      <div class="crs-cta-wrap crs-fade" style="--d:0.68s;">
+        <a
+          href="{{ section.settings.cta_url | default: '#' }}"
+          class="crs-cta"
+          style="
+            background: {{ section.settings.cta_bg }};
+            color: {{ section.settings.cta_fg }};
+            border-radius: {{ section.settings.cta_radius }}px;
+          "
+        >
+          <span>{{ section.settings.cta_text }}</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        {%- if section.settings.cta_note != blank -%}
+          <p class="crs-cta-note">{{ section.settings.cta_note }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<style>
+/* =============================================
+   CLEANING RESULTS SHOWCASE
+   Visual system matches WCU section exactly
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── Section Shell ── */
+.crs-section {
+  background: var(--crs-bg, #F7F7F7);
+  padding-top: var(--crs-pt, 100px);
+  padding-bottom: var(--crs-pb, 100px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Dot-grid texture (identical to WCU) ── */
+.crs-bg-texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(47, 111, 87, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Container ── */
+.crs-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* =============================================
+   ANIMATIONS — identical to WCU
+   ============================================= */
+
+.crs-fade {
+  opacity: 0;
+  animation: crsFadeUp 0.6s cubic-bezier(0.22, 0.68, 0, 1.1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes crsFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* =============================================
+   HEADER — pixel-perfect match to WCU header
+   ============================================= */
+
+.crs-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Eyebrow pill */
+.crs-eyebrow {
+  margin-bottom: 18px;
+}
+
+.crs-eyebrow__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--crs-primary, #1F3D36);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Heading */
+.crs-heading {
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 800;
+  color: var(--crs-heading-color, #1F3D36);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.crs-heading__hl {
+  color: var(--crs-accent, #2F6F57);
+}
+
+/* Subheading */
+.crs-subheading {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--crs-text-color, #6B8078);
+  line-height: 1.75;
+  margin: 0 0 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  max-width: 540px;
+}
+
+/* Divider line — matches WCU header divider */
+.crs-header-divider {
+  width: 48px;
+  height: 3px;
+  background: var(--crs-accent, #2F6F57);
+  opacity: 0.25;
+  border-radius: 99px;
+  margin-top: 8px;
+}
+
+/* =============================================
+   IMAGE GRID
+   ============================================= */
+
+.crs-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--crs-columns, 3), 1fr);
+  gap: var(--crs-gap, 20px);
+  margin-bottom: 40px;
+}
+
+/* =============================================
+   IMAGE CARD — visual language matches WCU card
+   ============================================= */
+
+.crs-card {
+  position: relative;
+  border-radius: var(--crs-radius, 16px);
+  overflow: hidden;
+  background: var(--crs-card-bg, #FFFFFF);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.24s ease;
+  cursor: default;
+}
+
+.crs-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 16px 36px rgba(31, 61, 54, 0.12);
+  border-color: rgba(47, 111, 87, 0.2);
+}
+
+.crs-card__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Image Wrap — Aspect Ratio ── */
+.crs-card__image-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Ratio modes */
+[data-ratio="square"]    .crs-card__image-wrap { aspect-ratio: 1 / 1;   }
+[data-ratio="portrait"]  .crs-card__image-wrap { aspect-ratio: 4 / 5;   }
+[data-ratio="landscape"] .crs-card__image-wrap { aspect-ratio: 16 / 9;  }
+
+/* ── Image ── */
+.crs-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.crs-card:hover .crs-card__image {
+  transform: scale(1.05);
+}
+
+/* ── Placeholder ── */
+.crs-card__placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F0F0F0;
+}
+
+.crs-placeholder-svg {
+  width: 55%;
+  height: 55%;
+  opacity: 0.2;
+}
+
+/* ── Hover Overlay ── */
+.crs-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px 20px;
+  background: linear-gradient(
+    to top,
+    rgba(31, 61, 54, 0.78) 0%,
+    rgba(31, 61, 54, 0.18) 55%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.crs-card:hover .crs-card__overlay {
+  opacity: 1;
+}
+
+.crs-card__overlay-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Label — mirrors WCU card title weight */
+.crs-card__label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Description — mirrors WCU proof line */
+.crs-card__desc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.crs-card__desc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #000000ff;
+  flex-shrink: 0;
+}
+
+/* ── Accent Bar — identical to WCU card bar ── */
+.crs-card__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.crs-card:hover .crs-card__bar {
+  transform: scaleX(1);
+}
+
+/* ── Empty state ── */
+.crs-empty-hint {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 13px;
+  color: #aaa;
+  font-style: italic;
+  padding: 12px 0 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =============================================
+   BOTTOM STATS STRIP — pixel-perfect WCU match
+   ============================================= */
+
+.crs-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--crs-primary, #1F3D36);
+  border-radius: 16px;
+  padding: 28px 40px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.crs-strip__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 20px;
+}
+
+.crs-strip__divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.crs-strip__number {
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.crs-strip__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* =============================================
+   SECTION CTA — identical to WCU CTA
+   ============================================= */
+
+.crs-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.crs-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  padding: 15px 36px;
+  box-shadow:
+    0 2px 4px rgba(31, 61, 54, 0.1),
+    0 8px 20px rgba(31, 61, 54, 0.16);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    opacity 0.2s ease;
+}
+
+.crs-cta:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 8px rgba(31, 61, 54, 0.12),
+    0 16px 36px rgba(31, 61, 54, 0.22);
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.92;
+}
+
+.crs-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.crs-cta:hover svg {
+  transform: translateX(4px);
+}
+
+.crs-cta-note {
+  font-size: 12.5px;
+  color: var(--crs-text-color, #6B8078);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  text-align: center;
+}
+
+/* =============================================
+   RESPONSIVE — 1200px
+   ============================================= */
+
+@media (max-width: 1200px) {
+  .crs-container {
+    padding: 0 32px;
+  }
+
+  .crs-grid {
+    grid-template-columns: repeat(
+      min(var(--crs-columns, 3), 2),
+      1fr
+    );
+  }
+}
+
+/* =============================================
+   RESPONSIVE — 900px TABLET
+   ============================================= */
+
+@media (max-width: 900px) {
+  .crs-container {
+    padding: 0 24px;
+  }
+
+  .crs-strip {
+    padding: 24px 28px;
+  }
+
+  .crs-strip__divider {
+    display: none;
+  }
+
+  .crs-strip__item {
+    flex: 1 0 45%;
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .crs-strip__item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+}
+
+/* =============================================
+   RESPONSIVE — 640px MOBILE
+   ============================================= */
+
+@media (max-width: 640px) {
+  .crs-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .crs-container {
+    padding: 0;
+  }
+
+  .crs-header {
+    padding: 0 20px;
+    margin-bottom: 36px;
+  }
+
+  /* Mobile: horizontal scroll (matches WCU mobile cards) */
+  .crs-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 20px 24px;
+    margin:0 0 12px 20px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .crs-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .crs-grid::after {
+    content: '';
+    flex-shrink: 0;
+    width: 20px;
+    display: block;
+  }
+
+  .crs-card {
+    flex-shrink: 0;
+    width: 260px;
+    scroll-snap-align: start;
+    border-radius: 14px;
+  }
+
+  /* Disable hover on touch */
+  .crs-card:hover {
+    transform: none;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .crs-card:hover .crs-card__image {
+    transform: none;
+  }
+
+  .crs-card__overlay {
+    display: none;
+  }
+
+  .crs-card:active {
+    transform: scale(0.97);
+    transition: transform 0.12s ease;
+  }
+
+  /* Strip: 2-col grid */
+  .crs-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 14px;
+    margin: 0 20px 36px;
+    padding: 20px 16px;
+  }
+
+  .crs-strip__item {
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    min-width: unset;
+    flex: unset;
+  }
+
+  .crs-strip__item:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .crs-strip__item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .crs-strip__divider { display: none; }
+  .crs-strip__number { font-size: 26px; }
+
+  .crs-cta-wrap {
+    padding: 0 20px;
+  }
+
+  .crs-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+  }
+
+  .crs-empty-hint {
+    padding: 12px 20px 0;
+  }
+}
+
+/* =============================================
+   ACCESSIBILITY
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .crs-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .crs-card,
+  .crs-card__image,
+  .crs-card__overlay,
+  .crs-card__bar,
+  .crs-cta {
+    transition: none;
+  }
+
+  .crs-card:hover,
+  .crs-card:hover .crs-card__image,
+  .crs-cta:hover {
+    transform: none;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "📸 Risultati Pulizie",
+  "tag": "section",
+  "class": "crs-section-wrapper",
+  "max_blocks": 12,
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📐 Layout & Spaziatura"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Spazio sopra (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Spazio sotto (px)",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Colonne (Desktop)",
+      "options": [
+        { "value": "2", "label": "2 Colonne" },
+        { "value": "3", "label": "3 Colonne" },
+        { "value": "4", "label": "4 Colonne" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Proporzione immagine",
+      "options": [
+        { "value": "square",    "label": "Quadrato (1:1)"      },
+        { "value": "portrait",  "label": "Verticale (4:5)"     },
+        { "value": "landscape", "label": "Orizzontale (16:9)"  }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Spazio tra immagini (px)",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Raggio angoli card (px)",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 16
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🎨 Colori Sezione"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Sfondo sezione",
+      "default": "#F7F7F7"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Sfondo card",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Colore accento",
+      "default": "#2F6F57"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Colore primario (scuro)",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Colore titoli",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Colore testo",
+      "default": "#6B8078"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Colore overlay hover",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Opacità overlay (%)",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 75
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📋 Intestazione Sezione"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Testo eyebrow (pill)",
+      "default": "I Nostri Risultati"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Titolo sezione",
+      "default": "I nostri risultati parlano da soli"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Dimensione titolo (px)",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Parola da evidenziare",
+      "default": "parlano"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Sottotitolo",
+      "default": "Guarda la qualità del nostro lavoro in ogni dettaglio — immagini reali, risultati concreti."
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "📊 Striscia Statistiche (Fondo)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_strip",
+      "label": "Mostra striscia statistiche",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_1_number",
+      "label": "Stat 1 — Numero",
+      "default": "500+"
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_1_label",
+      "label": "Stat 1 — Etichetta",
+      "default": "Lavori Completati"
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_2_number",
+      "label": "Stat 2 — Numero",
+      "default": "98%"
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_2_label",
+      "label": "Stat 2 — Etichetta",
+      "default": "Clienti Soddisfatti"
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_3_number",
+      "label": "Stat 3 — Numero",
+      "default": "12+"
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_3_label",
+      "label": "Stat 3 — Etichetta",
+      "default": "Anni di Esperienza"
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_4_number",
+      "label": "Stat 4 — Numero",
+      "default": "24h"
+    },
+    {
+      "type": "text",
+      "id": "strip_stat_4_label",
+      "label": "Stat 4 — Etichetta",
+      "default": "Tempo di Risposta"
+    },
+
+    {
+      "type": "header",
+      "content": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    },
+    {
+      "type": "header",
+      "content": "🔘 CTA Sezione"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Testo pulsante",
+      "default": "Richiedi Preventivo Gratuito"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link pulsante"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "Sfondo pulsante",
+      "default": "#1F3D36"
+    },
+    {
+      "type": "color",
+      "id": "cta_fg",
+      "label": "Colore testo pulsante",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "cta_radius",
+      "label": "Raggio bordo pulsante (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "cta_note",
+      "label": "Nota sotto il pulsante",
+      "default": "Nessun impegno. Risposta entro 24 ore.",
+      "info": "Lascia vuoto per nasconderlo."
+    }
+
+  ],
+  "blocks": [
+    {
+      "type": "image_card",
+      "name": "📷 Immagine Risultato",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Immagine"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etichetta (es: Cucina, Bagno)",
+          "placeholder": "Cucina",
+          "default": "Cucina"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Descrizione breve hover",
+          "placeholder": "Pulizia Profonda",
+          "default": "Pulizia Profonda"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Risultati Pulizie",
+      "category": "Trust & Social Proof",
+      "blocks": [
+        {
+          "type": "image_card",
+          "settings": { "label": "Cucina",   "description": "Pulizia Profonda"         }
+        },
+        {
+          "type": "image_card",
+          "settings": { "label": "Bagno",    "description": "Risultato Professionale"  }
+        },
+        {
+          "type": "image_card",
+          "settings": { "label": "Divano",   "description": "Lavaggio a Vapore"        }
+        },
+        {
+          "type": "image_card",
+          "settings": { "label": "Ufficio",  "description": "Sanificazione Completa"   }
+        },
+        {
+          "type": "image_card",
+          "settings": { "label": "Finestre", "description": "Pulizia Cristalli"        }
+        },
+        {
+          "type": "image_card",
+          "settings": { "label": "Pavimenti","description": "Lucidatura Professionale" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

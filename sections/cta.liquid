@@ -1,0 +1,1680 @@
+<section
+  class="cib-section"
+  id="cib-{{ section.id }}"
+  style="
+    --cib-pt: {{ section.settings.padding_top }}px;
+    --cib-pb: {{ section.settings.padding_bottom }}px;
+    --cib-bg: {{ section.settings.outer_bg }};
+    --cib-accent: {{ section.settings.accent_color }};
+    --cib-radius: {{ section.settings.banner_radius }}px;
+    --cib-blob1: {{ section.settings.blob_color_1 }};
+    --cib-blob2: {{ section.settings.blob_color_2 }};
+    --cib-dot-color: {{ section.settings.dot_texture_color }};
+    --cib-dot-gap: {{ section.settings.dot_texture_gap }}px;
+    --cib-divider-color: {{ section.settings.divider_color }};
+    --cib-form-bg: {{ section.settings.form_bg }};
+    --cib-form-border: {{ section.settings.form_border_color }};
+    --cib-field-bg: {{ section.settings.field_bg }};
+    --cib-field-border: {{ section.settings.field_border_color }};
+    --cib-field-text: {{ section.settings.field_text_color }};
+    --cib-field-placeholder: {{ section.settings.field_placeholder_color }};
+    --cib-field-focus: {{ section.settings.field_focus_color }};
+    --cib-label-color: {{ section.settings.label_color }};
+    --cib-eyebrow-color: {{ section.settings.eyebrow_color }};
+    --cib-eyebrow-dot: {{ section.settings.eyebrow_dot_color }};
+    --cib-trust-bg: {{ section.settings.trust_pill_bg }};
+    --cib-trust-border: {{ section.settings.trust_pill_border }};
+    --cib-trust-text: {{ section.settings.trust_pill_text }};
+    --cib-trust-icon: {{ section.settings.trust_pill_icon }};
+    --cib-stars-color: {{ section.settings.stars_color }};
+    --cib-form-title-color: {{ section.settings.form_title_color }};
+    --cib-form-sub-color: {{ section.settings.form_subtitle_color }};
+    --cib-form-icon-bg: {{ section.settings.form_icon_bg }};
+    --cib-form-icon-color: {{ section.settings.form_icon_color }};
+    --cib-form-header-border: {{ section.settings.form_header_border }};
+    --cib-field-icon-color: {{ section.settings.field_icon_color }};
+    --cib-privacy-text-color: {{ section.settings.privacy_text_color }};
+    --cib-privacy-link-color: {{ section.settings.privacy_link_color }};
+    --cib-privacy-box-border: {{ section.settings.privacy_box_border }};
+    --cib-privacy-box-bg: {{ section.settings.privacy_box_bg }};
+    --cib-submit-note-color: {{ section.settings.submit_note_color }};
+    --cib-success-title: {{ section.settings.success_title_color }};
+    --cib-success-text: {{ section.settings.success_text_color }};
+    --cib-success-icon: {{ section.settings.success_icon_color }};
+    --cib-heading-em: {{ section.settings.heading_highlight_color }};
+    --cib-select-arrow: {{ section.settings.select_arrow_color }};
+    --cib-pill-radius: {{ section.settings.trust_pill_radius }}px;
+    --cib-field-radius: {{ section.settings.field_radius }}px;
+    --cib-form-wrap-radius: {{ section.settings.form_wrap_radius }}px;
+    --cib-badge-bg: {{ section.settings.badge_bg }};
+    --cib-badge-text: {{ section.settings.badge_text_color }};
+    --cib-badge-border: {{ section.settings.badge_border_color }};
+    --cib-shimmer-color: {{ section.settings.shimmer_color }};
+    --cib-proof-label: {{ section.settings.proof_label_color }};
+  "
+>
+  {%- if section.settings.show_top_badge and section.settings.top_badge_text != blank -%}
+    <div class="cib-top-badge-wrap">
+      <div class="cib-top-badge">
+        {%- if section.settings.top_badge_icon != blank -%}
+          <span class="cib-top-badge__emoji">{{ section.settings.top_badge_icon }}</span>
+        {%- endif -%}
+        <span>{{ section.settings.top_badge_text }}</span>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="cib-container">
+    <div
+      class="cib-banner"
+      style="
+        background: {{ section.settings.banner_bg }};
+        border-radius: var(--cib-radius);
+        {% if section.settings.banner_border_width > 0 %}border: {{ section.settings.banner_border_width }}px solid {{ section.settings.banner_border_color }};{% endif %}
+        {% if section.settings.show_banner_shadow %}box-shadow: 0 {{ section.settings.shadow_y }}px {{ section.settings.shadow_blur }}px {{ section.settings.shadow_color }};{% endif %}
+      "
+    >
+      {%- if section.settings.show_blobs -%}
+        <div class="cib-blobs" aria-hidden="true">
+          <div class="cib-blob cib-blob--1"></div>
+          <div class="cib-blob cib-blob--2"></div>
+          <div class="cib-blob cib-blob--3"></div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_dot_texture -%}
+        <div class="cib-texture" aria-hidden="true"></div>
+      {%- endif -%}
+
+      {%- if section.settings.show_shimmer -%}
+        <div class="cib-shimmer" aria-hidden="true"></div>
+      {%- endif -%}
+
+      {%- if section.settings.show_corner_deco -%}
+        <div class="cib-corner-deco cib-corner-deco--tl" aria-hidden="true"></div>
+        <div class="cib-corner-deco cib-corner-deco--br" aria-hidden="true"></div>
+      {%- endif -%}
+
+      {%- comment %} LEFT ══════════════════════════════ {%- endcomment %}
+      <div class="cib-left">
+        {%- if section.settings.show_eyebrow and section.settings.eyebrow != blank -%}
+          <div
+            class="cib-eyebrow cib-fade"
+            style="--d:0s; background:{{ section.settings.eyebrow_bg }}; border:1px solid {{ section.settings.eyebrow_border }}; border-radius:{{ section.settings.eyebrow_radius }}px;"
+          >
+            <span class="cib-eyebrow__dot" aria-hidden="true"></span>
+            {%- if section.settings.eyebrow_show_pulse -%}
+              <span class="cib-eyebrow__pulse" aria-hidden="true"></span>
+            {%- endif -%}
+            <span>{{ section.settings.eyebrow }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2
+            class="cib-heading cib-fade"
+            style="--d:0.08s; font-size:{{ section.settings.heading_size }}px; color:{{ section.settings.heading_color }}; font-weight:{{ section.settings.heading_weight }};"
+          >
+            {%- if section.settings.heading_highlight != blank
+              and section.settings.heading contains section.settings.heading_highlight
+            -%}
+              {%- assign hl = section.settings.heading_highlight -%}
+              {{ section.settings.heading | split: hl | first -}}
+              <em class="cib-heading__em">{{ hl }}</em>{{ section.settings.heading | split: hl | last }}
+            {%- else -%}
+              {{ section.settings.heading }}
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.subheading != blank -%}
+          <p
+            class="cib-sub cib-fade"
+            style="--d:0.14s; color:{{ section.settings.subheading_color }}; font-size:{{ section.settings.subheading_size }}px;"
+          >
+            {{ section.settings.subheading }}
+          </p>
+        {%- endif -%}
+
+        {%- if section.settings.show_stats -%}
+          <div class="cib-stats cib-fade" style="--d:0.17s;">
+            {%- if section.settings.stat_1_value != blank -%}
+              <div class="cib-stat">
+                <span class="cib-stat__value" style="color:{{ section.settings.stat_value_color }};">
+                  {{- section.settings.stat_1_value -}}
+                </span>
+                <span class="cib-stat__label" style="color:{{ section.settings.stat_label_color }};">
+                  {{- section.settings.stat_1_label -}}
+                </span>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.stat_2_value != blank -%}
+              <div class="cib-stat__sep" aria-hidden="true"></div>
+              <div class="cib-stat">
+                <span class="cib-stat__value" style="color:{{ section.settings.stat_value_color }};">
+                  {{- section.settings.stat_2_value -}}
+                </span>
+                <span class="cib-stat__label" style="color:{{ section.settings.stat_label_color }};">
+                  {{- section.settings.stat_2_label -}}
+                </span>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.stat_3_value != blank -%}
+              <div class="cib-stat__sep" aria-hidden="true"></div>
+              <div class="cib-stat">
+                <span class="cib-stat__value" style="color:{{ section.settings.stat_value_color }};">
+                  {{- section.settings.stat_3_value -}}
+                </span>
+                <span class="cib-stat__label" style="color:{{ section.settings.stat_label_color }};">
+                  {{- section.settings.stat_3_label -}}
+                </span>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_trust -%}
+          <div class="cib-trust cib-fade" style="--d:0.2s;">
+            {%- assign trust_pills = section.settings.trust_1
+              | append: '|'
+              | append: section.settings.trust_2
+              | append: '|'
+              | append: section.settings.trust_3
+              | append: '|'
+              | append: section.settings.trust_4
+              | split: '|'
+            -%}
+            {%- for pill in trust_pills -%}
+              {%- if pill != blank -%}
+                <span class="cib-trust__pill">
+                  {%- if section.settings.trust_show_icon -%}
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <circle cx="6" cy="6" r="5.25" stroke="currentColor" stroke-width="1.3"/><path d="M3.5 6L5.2 7.7L8.5 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {%- endif -%}
+                  {{ pill }}
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_social_proof -%}
+          <div class="cib-proof cib-fade" style="--d:0.26s;">
+            <div class="cib-proof__faces" aria-hidden="true">
+              {%- assign avatar_bgs = section.settings.avatar_1_bg
+                | append: ','
+                | append: section.settings.avatar_2_bg
+                | append: ','
+                | append: section.settings.avatar_3_bg
+                | append: ','
+                | append: section.settings.avatar_4_bg
+                | split: ','
+              -%}
+              {%- assign avatar_imgs = '' -%}
+              {%- if section.settings.review_img_1 != blank -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '1' -%}
+              {%- else -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '0' -%}
+              {%- endif -%}
+              {%- if section.settings.review_img_2 != blank -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '1' -%}
+              {%- else -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '0' -%}
+              {%- endif -%}
+              {%- if section.settings.review_img_3 != blank -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '1' -%}
+              {%- else -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '0' -%}
+              {%- endif -%}
+              {%- if section.settings.review_img_4 != blank -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '1' -%}
+              {%- else -%}
+                {%- assign avatar_imgs = avatar_imgs | append: '0' -%}
+              {%- endif -%}
+
+              {%- if section.settings.review_img_1 != blank -%}
+                <span
+                  class="cib-proof__face"
+                  style="background-image:url('{{ section.settings.review_img_1 | image_url: width: 80 }}');background-size:cover;background-position:center;"
+                ></span>
+              {%- else -%}
+                <span class="cib-proof__face" style="background:{{ section.settings.avatar_1_bg }};"></span>
+              {%- endif -%}
+              {%- if section.settings.review_img_2 != blank -%}
+                <span
+                  class="cib-proof__face"
+                  style="background-image:url('{{ section.settings.review_img_2 | image_url: width: 80 }}');background-size:cover;background-position:center;"
+                ></span>
+              {%- else -%}
+                <span class="cib-proof__face" style="background:{{ section.settings.avatar_2_bg }};"></span>
+              {%- endif -%}
+              {%- if section.settings.review_img_3 != blank -%}
+                <span
+                  class="cib-proof__face"
+                  style="background-image:url('{{ section.settings.review_img_3 | image_url: width: 80 }}');background-size:cover;background-position:center;"
+                ></span>
+              {%- else -%}
+                <span class="cib-proof__face" style="background:{{ section.settings.avatar_3_bg }};"></span>
+              {%- endif -%}
+              {%- if section.settings.review_img_4 != blank -%}
+                <span
+                  class="cib-proof__face"
+                  style="background-image:url('{{ section.settings.review_img_4 | image_url: width: 80 }}');background-size:cover;background-position:center;"
+                ></span>
+              {%- else -%}
+                <span class="cib-proof__face" style="background:{{ section.settings.avatar_4_bg }};"></span>
+              {%- endif -%}
+            </div>
+            <div class="cib-proof__text">
+              <span
+                class="cib-proof__stars"
+                style="color:{{ section.settings.stars_color }};"
+                aria-label="{{ section.settings.stars_count }} stelle"
+              >
+                {%- for i in (1..section.settings.stars_count) -%}
+                  ★
+                {%- endfor -%}
+              </span>
+              {%- if section.settings.rating_text != blank -%}
+                <span class="cib-proof__rating" style="color:{{ section.settings.stars_color }};">
+                  {{- section.settings.rating_text -}}
+                </span>
+              {%- endif -%}
+              <span class="cib-proof__label" style="color:{{ section.settings.proof_label_color }};">
+                {{- section.settings.proof_text -}}
+              </span>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_quote -%}
+          <div
+            class="cib-quote cib-fade"
+            style="--d:0.32s; background:{{ section.settings.quote_bg }}; border-left:3px solid {{ section.settings.quote_accent }}; border-radius:{{ section.settings.quote_radius }}px;"
+          >
+            <p class="cib-quote__text" style="color:{{ section.settings.quote_text_color }};">
+              "{{ section.settings.quote_text }}"
+            </p>
+            <div class="cib-quote__author">
+              {%- if section.settings.quote_author_img != blank -%}
+                <span
+                  class="cib-quote__avatar"
+                  style="background-image:url('{{ section.settings.quote_author_img | image_url: width: 60 }}');background-size:cover;background-position:center;"
+                ></span>
+              {%- else -%}
+                <span class="cib-quote__avatar" style="background:{{ section.settings.quote_avatar_bg }};"></span>
+              {%- endif -%}
+              <div>
+                <span class="cib-quote__name" style="color:{{ section.settings.quote_name_color }};">
+                  {{- section.settings.quote_author_name -}}
+                </span>
+                {%- if section.settings.quote_author_role != blank -%}
+                  <span class="cib-quote__role" style="color:{{ section.settings.quote_role_color }};">
+                    {{- section.settings.quote_author_role -}}
+                  </span>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment %} DIVIDER ══════════════════════════════ {%- endcomment %}
+      {%- if section.settings.show_divider -%}
+        <div
+          class="cib-divider"
+          aria-hidden="true"
+          style="height:{{ section.settings.divider_height }}px; opacity:{{ section.settings.divider_opacity | divided_by: 100.0 }}; background:linear-gradient(180deg,transparent 0%,{{ section.settings.divider_color }} 20%,{{ section.settings.divider_color }} 80%,transparent 100%);"
+        ></div>
+      {%- endif -%}
+
+      {%- comment %} RIGHT ══════════════════════════════ {%- endcomment %}
+      <div class="cib-right cib-fade" style="--d:0.16s;">
+        <div
+          class="cib-form-wrap"
+          style="background:var(--cib-form-bg); border:1px solid var(--cib-form-border); border-radius:var(--cib-form-wrap-radius); padding:{{ section.settings.form_padding }}px;"
+        >
+          {%- if section.settings.show_urgency_badge and section.settings.urgency_text != blank -%}
+            <div
+              class="cib-urgency"
+              style="background:{{ section.settings.urgency_bg }}; color:{{ section.settings.urgency_text_color }}; border-radius:{{ section.settings.urgency_radius }}px; border:1px solid {{ section.settings.urgency_border }};"
+            >
+              {%- if section.settings.urgency_icon != blank -%}
+                <span>{{ section.settings.urgency_icon }}</span>
+              {%- endif -%}
+              <span>{{ section.settings.urgency_text }}</span>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_form_header -%}
+            <div
+              class="cib-form-header"
+              style="margin-bottom:{{ section.settings.form_header_mb }}px; padding-bottom:{{ section.settings.form_header_mb }}px; border-bottom:1px solid var(--cib-form-header-border);"
+            >
+              {%- if section.settings.show_form_header_icon -%}
+                <span
+                  class="cib-form-header__icon"
+                  aria-hidden="true"
+                  style="background:var(--cib-form-icon-bg); border-radius:{{ section.settings.form_icon_radius }}px; color:var(--cib-form-icon-color);"
+                >
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M9 1.5L10.84 5.86L15.56 6.27L12.12 9.29L13.18 13.93L9 11.4L4.82 13.93L5.88 9.29L2.44 6.27L7.16 5.86L9 1.5Z" fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              {%- endif -%}
+              <div>
+                <p
+                  class="cib-form-header__title"
+                  style="color:var(--cib-form-title-color); font-size:{{ section.settings.form_title_size }}px; font-weight:{{ section.settings.form_title_weight }};"
+                >
+                  {{ section.settings.form_title | default: 'Preventivo Gratuito' }}
+                </p>
+                {%- if section.settings.form_subtitle != blank -%}
+                  <p
+                    class="cib-form-header__sub"
+                    style="color:var(--cib-form-sub-color); font-size:{{ section.settings.form_subtitle_size }}px;"
+                  >
+                    {{ section.settings.form_subtitle }}
+                  </p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <form
+            class="cib-form"
+            id="cib-form-{{ section.id }}"
+            action="{{ section.settings.form_action | default: '/contact#contact_form' }}"
+            method="POST"
+            novalidate
+          >
+            {%- if section.settings.use_shopify_form -%}
+              <input type="hidden" name="form_type" value="contact">
+              <input type="hidden" name="utf8" value="✓">
+            {%- endif -%}
+            {%- if section.settings.use_honeypot -%}
+              <input
+                type="text"
+                name="contact[website]"
+                class="cib-honeypot"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              >
+            {%- endif -%}
+
+            {%- comment %} Name + Phone row {%- endcomment %}
+            <div class="{% if section.settings.show_name_phone_row %}cib-form__row{% endif %}">
+              <div class="cib-field">
+                <label
+                  class="cib-field__label"
+                  for="cib-name-{{ section.id }}"
+                  style="color:var(--cib-label-color); font-size:{{ section.settings.label_font_size }}px;"
+                >
+                  {{ section.settings.label_name | default: 'Nome' }}
+                  {%- if section.settings.show_required_asterisk -%}
+                    <span class="cib-required" style="color:{{ section.settings.required_color }};">*</span>
+                  {%- endif -%}
+                </label>
+                <div class="cib-field__wrap">
+                  {%- if section.settings.show_field_icons -%}
+                    <span class="cib-field__icon" style="color:var(--cib-field-icon-color);" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <circle cx="7.5" cy="5.5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2 13C2 10.239 4.462 8 7.5 8C10.538 8 13 10.239 13 13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                  {%- endif -%}
+                  <input
+                    type="text"
+                    id="cib-name-{{ section.id }}"
+                    name="contact[name]"
+                    class="cib-field__input{% unless section.settings.show_field_icons %} cib-field__input--no-icon{% endunless %}"
+                    placeholder="{{ section.settings.placeholder_name | default: 'Mario Rossi' }}"
+                    autocomplete="name"
+                    required
+                    aria-required="true"
+                  >
+                </div>
+              </div>
+
+              {%- if section.settings.show_name_phone_row -%}
+                <div class="cib-field">
+                  <label
+                    class="cib-field__label"
+                    for="cib-phone-{{ section.id }}"
+                    style="color:var(--cib-label-color); font-size:{{ section.settings.label_font_size }}px;"
+                  >
+                    {{- section.settings.label_phone | default: 'Telefono' -}}
+                  </label>
+                  <div class="cib-field__wrap">
+                    {%- if section.settings.show_field_icons -%}
+                      <span class="cib-field__icon" style="color:var(--cib-field-icon-color);" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                          <path d="M3 2H6L7.5 5.5L5.5 6.5C6.2 8.1 6.9 8.8 8.5 9.5L9.5 7.5L13 9V12C13 12.552 12.552 13 12 13C6.477 13 2 8.523 2 3C2 2.448 2.448 2 3 2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    {%- endif -%}
+                    <input
+                      type="tel"
+                      id="cib-phone-{{ section.id }}"
+                      name="contact[phone]"
+                      class="cib-field__input{% unless section.settings.show_field_icons %} cib-field__input--no-icon{% endunless %}"
+                      placeholder="{{ section.settings.placeholder_phone | default: '+39 333 000 0000' }}"
+                      autocomplete="tel"
+                    >
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+
+            {%- comment %} Email {%- endcomment %}
+            <div class="cib-field">
+              <label
+                class="cib-field__label"
+                for="cib-email-{{ section.id }}"
+                style="color:var(--cib-label-color); font-size:{{ section.settings.label_font_size }}px;"
+              >
+                {{ section.settings.label_email | default: 'Email' }}
+                {%- if section.settings.show_required_asterisk -%}
+                  <span class="cib-required" style="color:{{ section.settings.required_color }};">*</span>
+                {%- endif -%}
+              </label>
+              <div class="cib-field__wrap">
+                {%- if section.settings.show_field_icons -%}
+                  <span class="cib-field__icon" style="color:var(--cib-field-icon-color);" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                      <rect x="1.5" y="3" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 5L7.5 8.5L13.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                {%- endif -%}
+                <input
+                  type="email"
+                  id="cib-email-{{ section.id }}"
+                  name="contact[email]"
+                  class="cib-field__input{% unless section.settings.show_field_icons %} cib-field__input--no-icon{% endunless %}"
+                  placeholder="{{ section.settings.placeholder_email | default: 'mario@email.com' }}"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                >
+              </div>
+            </div>
+
+            {%- comment %} Service select {%- endcomment %}
+            {%- if section.settings.show_service_select -%}
+              <div class="cib-field">
+                <label
+                  class="cib-field__label"
+                  for="cib-service-{{ section.id }}"
+                  style="color:var(--cib-label-color); font-size:{{ section.settings.label_font_size }}px;"
+                >
+                  {{- section.settings.label_service | default: 'Tipo di Servizio' -}}
+                </label>
+                <div class="cib-field__wrap cib-field__wrap--select">
+                  {%- if section.settings.show_field_icons -%}
+                    <span class="cib-field__icon" style="color:var(--cib-field-icon-color);" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path d="M3 4H12M3 7.5H12M3 11H8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                  {%- endif -%}
+                  <select
+                    id="cib-service-{{ section.id }}"
+                    name="contact[service]"
+                    class="cib-field__input cib-field__select{% unless section.settings.show_field_icons %} cib-field__input--no-icon{% endunless %}"
+                    style="background:{{ section.settings.select_option_bg }}; color:var(--cib-field-text);"
+                  >
+                    <option value="" disabled selected style="color:{{ section.settings.select_arrow_color }};">
+                      {{ section.settings.service_placeholder | default: 'Seleziona servizio...' }}
+                    </option>
+                    {%- if section.settings.service_1 != blank -%}
+                      <option
+                        value="{{ section.settings.service_1 }}"
+                        style="background:{{ section.settings.select_option_bg }};"
+                      >
+                        {{ section.settings.service_1 }}
+                      </option>
+                    {%- endif -%}
+                    {%- if section.settings.service_2 != blank -%}
+                      <option
+                        value="{{ section.settings.service_2 }}"
+                        style="background:{{ section.settings.select_option_bg }};"
+                      >
+                        {{ section.settings.service_2 }}
+                      </option>
+                    {%- endif -%}
+                    {%- if section.settings.service_3 != blank -%}
+                      <option
+                        value="{{ section.settings.service_3 }}"
+                        style="background:{{ section.settings.select_option_bg }};"
+                      >
+                        {{ section.settings.service_3 }}
+                      </option>
+                    {%- endif -%}
+                    {%- if section.settings.service_4 != blank -%}
+                      <option
+                        value="{{ section.settings.service_4 }}"
+                        style="background:{{ section.settings.select_option_bg }};"
+                      >
+                        {{ section.settings.service_4 }}
+                      </option>
+                    {%- endif -%}
+                    {%- if section.settings.service_5 != blank -%}
+                      <option
+                        value="{{ section.settings.service_5 }}"
+                        style="background:{{ section.settings.select_option_bg }};"
+                      >
+                        {{ section.settings.service_5 }}
+                      </option>
+                    {%- endif -%}
+                    {%- if section.settings.service_6 != blank -%}
+                      <option
+                        value="{{ section.settings.service_6 }}"
+                        style="background:{{ section.settings.select_option_bg }};"
+                      >
+                        {{ section.settings.service_6 }}
+                      </option>
+                    {%- endif -%}
+                  </select>
+                  <span class="cib-field__select-arrow" style="color:var(--cib-select-arrow);" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- comment %} Date field {%- endcomment %}
+            {%- if section.settings.show_date_field -%}
+              <div class="cib-field">
+                <label
+                  class="cib-field__label"
+                  for="cib-date-{{ section.id }}"
+                  style="color:var(--cib-label-color); font-size:{{ section.settings.label_font_size }}px;"
+                >
+                  {{- section.settings.label_date | default: 'Data Preferita' -}}
+                </label>
+                <div class="cib-field__wrap">
+                  {%- if section.settings.show_field_icons -%}
+                    <span class="cib-field__icon" style="color:var(--cib-field-icon-color);" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <rect x="1.5" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6.5H13.5M5 1.5V3.5M10 1.5V3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                  {%- endif -%}
+                  <input
+                    type="date"
+                    id="cib-date-{{ section.id }}"
+                    name="contact[preferred_date]"
+                    class="cib-field__input cib-field__date{% unless section.settings.show_field_icons %} cib-field__input--no-icon{% endunless %}"
+                  >
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- comment %} Message {%- endcomment %}
+            {%- if section.settings.show_message -%}
+              <div class="cib-field">
+                <label
+                  class="cib-field__label"
+                  for="cib-msg-{{ section.id }}"
+                  style="color:var(--cib-label-color); font-size:{{ section.settings.label_font_size }}px;"
+                >
+                  {{- section.settings.label_message | default: 'Note (opzionale)' -}}
+                </label>
+                <div class="cib-field__wrap cib-field__wrap--textarea">
+                  <textarea
+                    id="cib-msg-{{ section.id }}"
+                    name="contact[body]"
+                    class="cib-field__input cib-field__textarea"
+                    placeholder="{{ section.settings.placeholder_message | default: 'Descrivi brevemente le tue esigenze...' }}"
+                    rows="{{ section.settings.textarea_rows | default: 2 }}"
+                  ></textarea>
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- comment %} Privacy {%- endcomment %}
+            {%- if section.settings.show_privacy -%}
+              <label class="cib-privacy" for="cib-privacy-{{ section.id }}">
+                <input
+                  type="checkbox"
+                  name="contact[privacy]"
+                  class="cib-privacy__check"
+                  required
+                  aria-required="true"
+                  id="cib-privacy-{{ section.id }}"
+                >
+                <span
+                  class="cib-privacy__box"
+                  aria-hidden="true"
+                  style="border-color:var(--cib-privacy-box-border); background:var(--cib-privacy-box-bg); border-radius:{{ section.settings.privacy_box_radius }}px; width:{{ section.settings.privacy_box_size }}px; height:{{ section.settings.privacy_box_size }}px;"
+                >
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M1.5 5L4 7.5L8.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span
+                  class="cib-privacy__text"
+                  style="color:var(--cib-privacy-text-color); font-size:{{ section.settings.privacy_font_size }}px;"
+                >
+                  {{ section.settings.privacy_text | default: 'Accetto la' }}
+                  {%- if section.settings.privacy_url != blank -%}
+                    <a
+                      href="{{ section.settings.privacy_url }}"
+                      target="_blank"
+                      rel="noopener"
+                      style="color:var(--cib-privacy-link-color);"
+                    >
+                      {{- section.settings.privacy_link_text | default: 'Privacy Policy' -}}
+                    </a>
+                  {%- else -%}
+                    {{ section.settings.privacy_link_text | default: 'Privacy Policy' }}
+                  {%- endif -%}
+                </span>
+              </label>
+            {%- endif -%}
+
+            {%- comment %} Submit {%- endcomment %}
+            <button
+              type="submit"
+              class="cib-submit"
+              id="cib-submit-{{ section.id }}"
+              style="background:{{ section.settings.btn_bg }}; color:{{ section.settings.btn_fg }}; border-radius:{{ section.settings.btn_radius }}px; font-size:{{ section.settings.btn_font_size }}px; font-weight:{{ section.settings.btn_font_weight }}; padding:{{ section.settings.btn_padding_y }}px {{ section.settings.btn_padding_x }}px; {% if section.settings.show_btn_shadow %}box-shadow:0 {{ section.settings.btn_shadow_y }}px {{ section.settings.btn_shadow_blur }}px {{ section.settings.btn_shadow_color }};{% endif %} border:none;"
+              aria-label="{{ section.settings.btn_text }}"
+            >
+              <span class="cib-submit__text">
+                {{- section.settings.btn_text | default: 'Richiedi Preventivo Gratuito' -}}
+              </span>
+              {%- if section.settings.show_btn_icon -%}
+                <span class="cib-submit__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              {%- endif -%}
+              <span class="cib-submit__loader" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="cib-submit__spinner">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" stroke-dasharray="37.7" stroke-dashoffset="28" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+
+            {%- if section.settings.btn_note != blank -%}
+              <p
+                class="cib-submit-note"
+                style="color:var(--cib-submit-note-color); font-size:{{ section.settings.btn_note_font_size }}px;"
+              >
+                {%- if section.settings.show_btn_note_icon -%}
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                    <path d="M5.5 1L6.7 3.8L9.75 4.06L7.48 6.05L8.19 9.04L5.5 7.48L2.81 9.04L3.52 6.05L1.25 4.06L4.3 3.8L5.5 1Z" fill="{{ section.settings.submit_note_icon_color }}" stroke="{{ section.settings.submit_note_icon_color }}" stroke-width="0.4" stroke-linejoin="round"/>
+                  </svg>
+                {%- endif -%}
+                {{ section.settings.btn_note }}
+              </p>
+            {%- endif -%}
+          </form>
+
+          {%- comment %} Success {%- endcomment %}
+          <div
+            class="cib-success"
+            id="cib-success-{{ section.id }}"
+            aria-live="polite"
+            role="status"
+            hidden
+            style="background:{{ section.settings.success_bg }}; border-radius:{{ section.settings.success_radius }}px; padding:{{ section.settings.success_padding }}px;"
+          >
+            <div class="cib-success__icon" style="color:var(--cib-success-icon);" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                <circle cx="24" cy="24" r="16" fill="currentColor" opacity="0.1"/>
+                <path d="M15 24L21 30L33 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3
+              class="cib-success__title"
+              style="color:var(--cib-success-title); font-size:{{ section.settings.success_title_size }}px;"
+            >
+              {{ section.settings.success_title | default: 'Richiesta Inviata!' }}
+            </h3>
+            <p
+              class="cib-success__text"
+              style="color:var(--cib-success-text); font-size:{{ section.settings.success_text_size }}px;"
+            >
+              {{ section.settings.success_text | default: 'Ti contatteremo entro 24 ore.' }}
+            </p>
+            {%- if section.settings.success_cta_text != blank and section.settings.success_cta_url != blank -%}
+              <a
+                href="{{ section.settings.success_cta_url }}"
+                class="cib-success__cta"
+                style="background:{{ section.settings.success_cta_bg }}; color:{{ section.settings.success_cta_text_color }}; border-radius:{{ section.settings.btn_radius }}px; font-size:{{ section.settings.btn_font_size }}px;"
+              >
+                {{- section.settings.success_cta_text -}}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if section.settings.show_micro_guarantees -%}
+          <div class="cib-micro-guarantees">
+            {%- if section.settings.mg_1 != blank -%}
+              <span
+                class="cib-mg"
+                style="color:{{ section.settings.mg_text_color }}; font-size:{{ section.settings.mg_font_size }}px;"
+              >
+                {%- if section.settings.mg_1_icon != blank -%}
+                  <span>{{ section.settings.mg_1_icon }}</span>
+                {%- endif -%}
+                {{ section.settings.mg_1 }}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.mg_2 != blank -%}
+              <span
+                class="cib-mg"
+                style="color:{{ section.settings.mg_text_color }}; font-size:{{ section.settings.mg_font_size }}px;"
+              >
+                {%- if section.settings.mg_2_icon != blank -%}
+                  <span>{{ section.settings.mg_2_icon }}</span>
+                {%- endif -%}
+                {{ section.settings.mg_2 }}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.mg_3 != blank -%}
+              <span
+                class="cib-mg"
+                style="color:{{ section.settings.mg_text_color }}; font-size:{{ section.settings.mg_font_size }}px;"
+              >
+                {%- if section.settings.mg_3_icon != blank -%}
+                  <span>{{ section.settings.mg_3_icon }}</span>
+                {%- endif -%}
+                {{ section.settings.mg_3 }}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* =============================================
+     CTA IMPACT BANNER — v2.1
+     ============================================= */
+  *,*::before,*::after{box-sizing:border-box}
+
+  .cib-honeypot{position:absolute!important;left:-9999px!important;opacity:0!important;pointer-events:none!important}
+
+  .cib-section{background:var(--cib-bg,#FFF);padding-top:var(--cib-pt,64px);padding-bottom:var(--cib-pb,64px)}
+  .cib-container{max-width:1440px;margin:0 auto;padding:0 48px}
+
+  /* Top badge */
+  .cib-top-badge-wrap{display:flex;justify-content:center;margin-bottom:20px}
+  .cib-top-badge{display:inline-flex;align-items:center;gap:8px;background:var(--cib-badge-bg);border:1px solid var(--cib-badge-border);color:var(--cib-badge-text);border-radius:100px;padding:8px 18px;font-size:13px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;animation:cibFadeUp .5s ease both}
+  .cib-top-badge__emoji{font-size:15px}
+
+  /* Banner */
+  .cib-banner{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;overflow:hidden;padding:56px 56px 56px 60px;min-height:480px}
+
+  /* Blobs */
+  .cib-blobs{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
+  .cib-blob{position:absolute;border-radius:50%;filter:blur(80px)}
+  .cib-blob--1{width:550px;height:550px;background:radial-gradient(circle,var(--cib-blob1,rgba(255,255,255,.08)) 0%,transparent 70%);top:-200px;left:-100px;animation:cibBlobFloat 8s ease-in-out infinite}
+  .cib-blob--2{width:450px;height:450px;background:radial-gradient(circle,var(--cib-blob2,rgba(255,255,255,.05)) 0%,transparent 70%);bottom:-150px;right:25%;animation:cibBlobFloat 8s ease-in-out infinite;animation-delay:-3s;animation-direction:reverse}
+  .cib-blob--3{width:350px;height:350px;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);top:50%;right:-80px;animation:cibBlobFloat3 8s ease-in-out infinite;animation-delay:-5s}
+  @keyframes cibBlobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(15px,-20px) scale(1.03)}66%{transform:translate(-10px,10px) scale(.97)}}
+  @keyframes cibBlobFloat3{0%,100%{transform:translateY(-50%) translate(0,0) scale(1)}33%{transform:translateY(-50%) translate(15px,-20px) scale(1.03)}66%{transform:translateY(-50%) translate(-10px,10px) scale(.97)}}
+
+  /* Texture */
+  .cib-texture{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,var(--cib-dot-color,rgba(255,255,255,.07)) 1px,transparent 1px);background-size:var(--cib-dot-gap,22px) var(--cib-dot-gap,22px);border-radius:inherit}
+
+  /* Shimmer */
+  .cib-shimmer{position:absolute;top:0;left:-100%;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,var(--cib-shimmer-color,rgba(255,255,255,.4)) 50%,transparent 100%);z-index:2;animation:cibShimmer 4s ease-in-out infinite}
+  @keyframes cibShimmer{0%{left:-100%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+
+  /* Corner deco */
+  .cib-corner-deco{position:absolute;width:120px;height:120px;pointer-events:none;z-index:0}
+  .cib-corner-deco--tl{top:0;left:0;border-top:1.5px solid rgba(255,255,255,.12);border-left:1.5px solid rgba(255,255,255,.12);border-top-left-radius:var(--cib-radius)}
+  .cib-corner-deco--br{bottom:0;right:0;border-bottom:1.5px solid rgba(255,255,255,.12);border-right:1.5px solid rgba(255,255,255,.12);border-bottom-right-radius:var(--cib-radius)}
+
+  /* Animations */
+  .cib-fade{opacity:0;animation:cibFadeUp .65s cubic-bezier(.22,.68,0,1.1) forwards;animation-delay:var(--d,0s)}
+  @keyframes cibFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Left */
+  .cib-left{position:relative;z-index:1;display:flex;flex-direction:column;gap:0;padding-right:52px}
+
+  /* Eyebrow */
+  .cib-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;width:fit-content;padding:7px 14px;position:relative}
+  .cib-eyebrow__dot{width:7px;height:7px;background:var(--cib-eyebrow-dot,#2F6F57);border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(47,111,87,.25);position:relative;z-index:1}
+  .cib-eyebrow__pulse{position:absolute;left:14px;width:7px;height:7px;background:var(--cib-eyebrow-dot,#2F6F57);border-radius:50%;animation:cibPulse 2s ease-out infinite}
+  @keyframes cibPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.5);opacity:0}}
+  .cib-eyebrow span:not(.cib-eyebrow__dot):not(.cib-eyebrow__pulse){font-size:11px;font-weight:700;color:var(--cib-eyebrow-color,rgba(255,255,255,.7));letter-spacing:.12em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+
+  /* Heading */
+  .cib-heading{font-size:clamp(26px,2.8vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin:0 0 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+  .cib-heading__em{font-style:normal;color:var(--cib-heading-em,#2F6F57);position:relative;display:inline}
+  .cib-heading__em::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:2.5px;background:var(--cib-heading-em,#2F6F57);border-radius:2px;opacity:.5}
+
+  /* Sub */
+  .cib-sub{font-size:16px;line-height:1.75;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;max-width:440px}
+
+  /* Stats */
+  .cib-stats{display:flex;align-items:center;gap:20px;margin-bottom:24px;padding:16px 20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;width:fit-content}
+  .cib-stat{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .cib-stat__value{font-size:26px;font-weight:900;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;line-height:1;letter-spacing:-.02em}
+  .cib-stat__label{font-size:11px;font-weight:500;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-align:center}
+  .cib-stat__sep{width:1px;height:32px;background:rgba(255,255,255,.12);flex-shrink:0}
+
+  /* Trust pills */
+  .cib-trust{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .cib-trust__pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--cib-trust-text,rgba(255,255,255,.85));background:var(--cib-trust-bg,rgba(255,255,255,.08));border:1px solid var(--cib-trust-border,rgba(255,255,255,.14));border-radius:var(--cib-pill-radius,100px);padding:6px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;backdrop-filter:blur(4px);transition:background .2s,transform .2s}
+  .cib-trust__pill:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+  .cib-trust__pill svg{color:var(--cib-trust-icon,#2F6F57);flex-shrink:0;filter:drop-shadow(0 0 3px rgba(47,111,87,.5))}
+
+  /* Social proof */
+  .cib-proof{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .cib-proof__faces{display:flex;align-items:center}
+  .cib-proof__face{width:36px;height:36px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);display:block;flex-shrink:0}
+  .cib-proof__face+.cib-proof__face{margin-left:-11px}
+  .cib-proof__text{display:flex;flex-direction:column;gap:3px}
+  .cib-proof__stars{letter-spacing:1px;line-height:1}
+  .cib-proof__rating{font-size:11px;font-weight:700;line-height:1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+  .cib-proof__label{font-size:12px;font-weight:500;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;line-height:1}
+
+  /* Quote */
+  .cib-quote{padding:16px 18px;margin-top:4px}
+  .cib-quote__text{font-size:13.5px;font-style:italic;line-height:1.6;margin:0 0 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+  .cib-quote__author{display:flex;align-items:center;gap:10px}
+  .cib-quote__avatar{width:32px;height:32px;border-radius:50%;display:block;flex-shrink:0;border:2px solid rgba(255,255,255,.2)}
+  .cib-quote__name{display:block;font-size:12.5px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;line-height:1.2}
+  .cib-quote__role{display:block;font-size:11px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;margin-top:2px;opacity:.7}
+
+  /* Divider */
+  .cib-divider{width:1px;flex-shrink:0;position:relative;z-index:1}
+
+  /* Right */
+  .cib-right{position:relative;z-index:1;padding-left:52px;width:100%}
+  .cib-form-wrap{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:relative;overflow:hidden}
+  .cib-form-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);pointer-events:none}
+
+  /* Urgency */
+  .cib-urgency{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;margin-bottom:18px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:13px;text-align:center}
+
+  /* Form header */
+  .cib-form-header{display:flex;align-items:center;gap:12px}
+  .cib-form-header__icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cib-form-header__title,.cib-form-header__sub{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;margin:0;line-height:1.2}
+  .cib-form-header__sub{font-weight:500;margin-top:2px}
+
+  /* Form */
+  .cib-form{display:flex;flex-direction:column;gap:12px}
+  .cib-form__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cib-field{display:flex;flex-direction:column;gap:5px}
+  .cib-field__label{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:3px}
+  .cib-required{font-size:13px;line-height:1;font-weight:700}
+  .cib-field__wrap{position:relative;display:flex;align-items:center}
+  .cib-field__wrap--textarea{align-items:flex-start}
+  .cib-field__icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;z-index:1;flex-shrink:0}
+  .cib-field__wrap--textarea .cib-field__icon{top:12px;transform:none}
+  .cib-field__wrap--select .cib-field__icon{top:50%;transform:translateY(-50%)}
+  .cib-field__input{width:100%;background:var(--cib-field-bg,rgba(255,255,255,.07)) !important;border:1.5px solid var(--cib-field-border,rgba(255,255,255,.12));border-radius:var(--cib-field-radius,10px);padding:11px 14px 11px 36px;font-size:13.5px;font-weight:500;color:var(--cib-field-text,#FFF);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;transition:border-color .2s,background .2s,box-shadow .2s;outline:none;-webkit-appearance:none;appearance:none}
+  .cib-field__input--no-icon{padding-left:14px}
+  .cib-field__input::placeholder{color:var(--cib-field-placeholder,rgba(255,255,255,.3))}
+  .cib-field__input:focus{border-color:var(--cib-field-focus,rgba(47,111,87,.7));box-shadow:0 0 0 3px rgba(47,111,87,.18)}
+  .cib-field__select{cursor:pointer;padding-right:36px}
+  .cib-field__select-arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex;align-items:center}
+  .cib-field__date::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.5);cursor:pointer}
+  .cib-field__textarea{resize:vertical;padding:11px 14px;line-height:1.6}
+
+  /* Privacy */
+  .cib-privacy{display:flex;align-items:flex-start;gap:10px;cursor:pointer;user-select:none}
+  .cib-privacy__check{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+  .cib-privacy__box{display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;color:transparent;transition:all .18s ease;border:1.5px solid}
+  .cib-privacy__check:checked+.cib-privacy__box{background:var(--cib-accent,#2F6F57)!important;border-color:var(--cib-accent,#2F6F57)!important;color:#FFF}
+  .cib-privacy__text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;line-height:1.5}
+  .cib-privacy__text a{text-decoration:underline;text-underline-offset:2px;transition:opacity .15s}
+  .cib-privacy__text a:hover{opacity:.8}
+
+  /* Submit */
+  .cib-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,opacity .2s ease}
+  .cib-submit::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .22s;border-radius:inherit}
+  .cib-submit::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:skewX(-20deg);animation:cibBtnShimmer 3s ease-in-out infinite}
+  @keyframes cibBtnShimmer{0%{left:-100%}40%,100%{left:150%}}
+  .cib-submit:hover::before{background:rgba(255,255,255,.08)}
+  .cib-submit:hover{transform:translateY(-2px)}
+  .cib-submit:active{transform:translateY(0) scale(.99)}
+  .cib-submit__text,.cib-submit__icon{position:relative;z-index:1}
+  .cib-submit__icon{display:flex;align-items:center;transition:transform .22s;flex-shrink:0}
+  .cib-submit:hover .cib-submit__icon{transform:translateX(4px)}
+  .cib-submit__loader{display:none;align-items:center;position:relative;z-index:1}
+  .cib-submit__spinner{animation:cibSpin .8s linear infinite}
+  @keyframes cibSpin{to{transform:rotate(360deg)}}
+  .cib-submit--loading .cib-submit__text,.cib-submit--loading .cib-submit__icon{display:none}
+  .cib-submit--loading .cib-submit__loader{display:flex}
+  .cib-submit--loading{opacity:.8;cursor:wait}
+  .cib-submit-note{display:flex;align-items:center;gap:5px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;margin:0;text-align:center;justify-content:center}
+
+  /* Micro guarantees */
+  .cib-micro-guarantees{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+  .cib-mg{display:inline-flex;align-items:center;gap:5px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-weight:500}
+
+  /* Success */
+  .cib-success{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;animation:cibFadeUp .4s ease both}
+  .cib-success__icon{animation:cibSuccessPop .6s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes cibSuccessPop{from{transform:scale(.4) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .cib-success__title,.cib-success__text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;margin:0}
+  .cib-success__title{font-weight:800;line-height:1.2}
+  .cib-success__text{line-height:1.6}
+  .cib-success__cta{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-decoration:none;transition:opacity .2s,transform .2s;margin-top:4px}
+  .cib-success__cta:hover{opacity:.88;transform:translateY(-1px)}
+
+  /* Responsive 1100 */
+  @media(max-width:1100px){.cib-container{padding:0 32px}.cib-banner{padding:48px 40px;min-height:auto}.cib-left{padding-right:36px}.cib-right{padding-left:36px}}
+
+  /* Responsive 900 */
+  @media(max-width:900px){
+    .cib-banner{grid-template-columns:1fr;gap:36px;padding:40px 36px}
+    .cib-divider{width:80%!important;height:1px!important;background:linear-gradient(90deg,transparent 0%,var(--cib-divider-color,rgba(255,255,255,.15)) 20%,var(--cib-divider-color,rgba(255,255,255,.15)) 80%,transparent 100%)!important;margin:0 auto}
+    .cib-left{padding-right:0}.cib-right{padding-left:0}.cib-sub{max-width:100%}.cib-stats{width:100%;justify-content:center}
+  }
+
+  /* Responsive 640 */
+  @media(max-width:640px){
+    .cib-section{padding-top:32px;padding-bottom:32px}
+    .cib-container{padding:0 16px}
+    .cib-banner{padding:32px 22px;border-radius:20px!important}
+    .cib-form__row{grid-template-columns:1fr;gap:12px}
+    .cib-heading{font-size:26px!important}
+    .cib-sub{font-size:14.5px}
+    .cib-form-wrap{padding:20px!important;border-radius:14px!important}
+    .cib-submit{font-size:14px!important}
+    .cib-trust{gap:6px}
+    .cib-trust__pill{font-size:11px;padding:5px 10px}
+    .cib-divider{width:100%}
+    .cib-stats{padding:12px 16px}.cib-stat__value{font-size:22px}
+    .cib-micro-guarantees{gap:10px}
+  }
+
+  /* Reduced motion */
+  @media(prefers-reduced-motion:reduce){
+    .cib-fade,.cib-success__icon,.cib-blob,.cib-blob--3,.cib-shimmer,.cib-eyebrow__pulse{animation:none}
+    .cib-fade{opacity:1;transform:none}
+    .cib-submit:hover{transform:none}
+    .cib-submit__spinner,.cib-submit::after{animation:none}
+  }
+</style>
+
+<script>
+  (function(){
+    'use strict';
+    var sid       = '{{ section.id }}';
+    var form      = document.getElementById('cib-form-'    + sid);
+    var submitBtn = document.getElementById('cib-submit-'  + sid);
+    var successBox= document.getElementById('cib-success-' + sid);
+    if(!form) return;
+
+    /* Intersection observer — play animations on scroll */
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting) e.target.style.animationPlayState='running'; });
+      },{threshold:.1});
+      document.querySelectorAll('#cib-'+sid+' .cib-fade').forEach(function(el){
+        el.style.animationPlayState='paused'; io.observe(el);
+      });
+    }
+
+    /* Field validation colours */
+    var errorBorder = 'rgba(239,68,68,.6)';
+    var errorShadow = '0 0 0 3px rgba(239,68,68,.1)';
+    form.querySelectorAll('.cib-field__input').forEach(function(inp){
+      inp.addEventListener('blur',function(){
+        if(this.required && !this.value.trim()){ this.style.borderColor=errorBorder; this.style.boxShadow=errorShadow; }
+        else{ this.style.borderColor=''; this.style.boxShadow=''; }
+      });
+      inp.addEventListener('input',function(){ this.style.borderColor=''; this.style.boxShadow=''; });
+    });
+
+    /* Character counter */
+    var maxChars = {{ section.settings.textarea_max_chars | default: 0 }};
+    var textarea = form.querySelector('.cib-field__textarea');
+    if(textarea && maxChars > 0){
+      textarea.setAttribute('maxlength', maxChars);
+      var ctr = document.createElement('span');
+      ctr.style.cssText='font-size:11px;color:rgba(255,255,255,.4);display:block;text-align:right;margin-top:3px;font-family:-apple-system,sans-serif;';
+      ctr.textContent='0/'+maxChars;
+      textarea.parentElement.parentElement.appendChild(ctr);
+      textarea.addEventListener('input',function(){ ctr.textContent=this.value.length+'/'+maxChars; });
+    }
+
+    /* Submit */
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+
+      /* Honeypot */
+      var hp = form.querySelector('[name="contact[website]"]');
+      if(hp && hp.value) return;
+
+      /* Validate */
+      var valid=true, first=null;
+      form.querySelectorAll('[required]').forEach(function(f){
+        if(f.type==='checkbox'){
+          if(!f.checked){
+            valid=false;
+            var box=f.nextElementSibling;
+            if(box){ box.style.borderColor=errorBorder; setTimeout(function(){ box.style.borderColor=''; },2500); }
+          }
+        } else if(!f.value.trim()){
+          valid=false; f.style.borderColor=errorBorder; f.style.boxShadow=errorShadow;
+          if(!first) first=f;
+        }
+      });
+      if(!valid){ if(first) first.focus(); return; }
+
+      /* Loading */
+      submitBtn.classList.add('cib-submit--loading');
+      submitBtn.disabled=true;
+
+      var useShopify = {{ section.settings.use_shopify_form | json }};
+      var action = form.getAttribute('action') || '/contact#contact_form';
+
+      if(useShopify){
+        fetch(action,{method:'POST',body:new FormData(form),headers:{'X-Requested-With':'XMLHttpRequest'}})
+          .then(showSuccess).catch(showSuccess);
+      } else {
+        var custom = '{{ section.settings.form_action }}';
+        if(custom && custom!=='#' && custom!==''){
+          fetch(custom,{method:'POST',body:new FormData(form)}).then(showSuccess).catch(showSuccess);
+        } else {
+          setTimeout(showSuccess,1200);
+        }
+      }
+    });
+
+    function showSuccess(){
+      form.style.transition='opacity .3s ease,transform .3s ease';
+      form.style.opacity='0'; form.style.transform='translateY(-8px)';
+      setTimeout(function(){ form.setAttribute('hidden',''); successBox.removeAttribute('hidden'); successBox.focus(); },300);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "🚀 CTA — Impact Banner",
+  "tag": "section",
+  "class": "cib-root",
+  "settings": [
+    { "type": "header", "content": "📐 Layout" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Spazio sopra (px)",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Spazio sotto (px)",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "banner_radius",
+      "label": "Raggio banner (px)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+
+    { "type": "header", "content": "🎨 Colori Principali" },
+    { "type": "color", "id": "outer_bg", "label": "Sfondo pagina", "default": "#FFFFFF" },
+    { "type": "color", "id": "banner_bg", "label": "Sfondo banner", "default": "#1F3D36" },
+    { "type": "color", "id": "accent_color", "label": "Colore accento", "default": "#2F6F57" },
+
+    { "type": "header", "content": "Bordo & Ombra Banner" },
+    {
+      "type": "range",
+      "id": "banner_border_width",
+      "label": "Spessore bordo (px)",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 0
+    },
+    { "type": "color", "id": "banner_border_color", "label": "Colore bordo", "default": "#2F6F57" },
+    { "type": "checkbox", "id": "show_banner_shadow", "label": "Mostra ombra", "default": false },
+    { "type": "range", "id": "shadow_y", "label": "Ombra Y (px)", "min": 0, "max": 80, "step": 4, "default": 24 },
+    {
+      "type": "range",
+      "id": "shadow_blur",
+      "label": "Ombra blur (px)",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "default": 48
+    },
+    { "type": "color", "id": "shadow_color", "label": "Colore ombra", "default": "#00000033" },
+
+    { "type": "header", "content": "✨ Effetti Visivi" },
+    { "type": "checkbox", "id": "show_blobs", "label": "Blob animati", "default": true },
+    { "type": "color", "id": "blob_color_1", "label": "Colore blob 1", "default": "#FFFFFF14" },
+    { "type": "color", "id": "blob_color_2", "label": "Colore blob 2", "default": "#FFFFFF0D" },
+    { "type": "checkbox", "id": "show_dot_texture", "label": "Griglia puntini", "default": true },
+    { "type": "color", "id": "dot_texture_color", "label": "Colore puntini", "default": "#FFFFFF12" },
+    {
+      "type": "range",
+      "id": "dot_texture_gap",
+      "label": "Gap puntini (px)",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "default": 22
+    },
+    { "type": "checkbox", "id": "show_shimmer", "label": "Linea shimmer", "default": true },
+    { "type": "color", "id": "shimmer_color", "label": "Colore shimmer", "default": "#FFFFFF66" },
+    { "type": "checkbox", "id": "show_corner_deco", "label": "Decori angoli", "default": true },
+
+    { "type": "header", "content": "🏷️ Badge Top" },
+    { "type": "checkbox", "id": "show_top_badge", "label": "Mostra badge", "default": false },
+    { "type": "text", "id": "top_badge_text", "label": "Testo badge", "default": "🏆 Servizio #1 in Italia" },
+    { "type": "text", "id": "top_badge_icon", "label": "Emoji badge", "placeholder": "🏆" },
+    { "type": "color", "id": "badge_bg", "label": "Sfondo badge", "default": "#EFF8F4" },
+    { "type": "color", "id": "badge_text_color", "label": "Testo badge", "default": "#2F6F57" },
+    { "type": "color", "id": "badge_border_color", "label": "Bordo badge", "default": "#B8DDD0" },
+
+    { "type": "header", "content": "💬 Eyebrow" },
+    { "type": "checkbox", "id": "show_eyebrow", "label": "Mostra eyebrow", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Testo", "default": "Inizia Oggi" },
+    { "type": "color", "id": "eyebrow_color", "label": "Colore testo", "default": "#FFFFFFB3" },
+    { "type": "color", "id": "eyebrow_dot_color", "label": "Colore dot", "default": "#2F6F57" },
+    { "type": "color", "id": "eyebrow_bg", "label": "Sfondo", "default": "#FFFFFF14" },
+    { "type": "color", "id": "eyebrow_border", "label": "Bordo", "default": "#FFFFFF1F" },
+    {
+      "type": "range",
+      "id": "eyebrow_radius",
+      "label": "Raggio (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 100
+    },
+    { "type": "checkbox", "id": "eyebrow_show_pulse", "label": "Animazione pulse", "default": true },
+
+    { "type": "header", "content": "📝 Titolo" },
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "La tua casa merita il meglio. Prenota adesso." },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Dimensione (px)",
+      "min": 20,
+      "max": 64,
+      "step": 2,
+      "default": 42
+    },
+    { "type": "color", "id": "heading_color", "label": "Colore", "default": "#FFFFFF" },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Peso font",
+      "options": [
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extrabold" },
+        { "value": "900", "label": "Black" }
+      ],
+      "default": "800"
+    },
+    { "type": "text", "id": "heading_highlight", "label": "Parola evidenziata", "default": "meglio" },
+    { "type": "color", "id": "heading_highlight_color", "label": "Colore evidenziazione", "default": "#2F6F57" },
+
+    { "type": "header", "content": "📄 Sottotitolo" },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Testo",
+      "default": "Nessuna attesa. Nessuna sorpresa. Solo risultati impeccabili garantiti al 100%."
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Dimensione (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    { "type": "color", "id": "subheading_color", "label": "Colore", "default": "#A8C8BC" },
+
+    { "type": "header", "content": "📊 Statistiche" },
+    { "type": "checkbox", "id": "show_stats", "label": "Mostra statistiche", "default": false },
+    { "type": "text", "id": "stat_1_value", "label": "Stat 1 — Valore", "default": "500+" },
+    { "type": "text", "id": "stat_1_label", "label": "Stat 1 — Etichetta", "default": "Clienti" },
+    { "type": "text", "id": "stat_2_value", "label": "Stat 2 — Valore", "default": "4.9★" },
+    { "type": "text", "id": "stat_2_label", "label": "Stat 2 — Etichetta", "default": "Rating" },
+    { "type": "text", "id": "stat_3_value", "label": "Stat 3 — Valore", "default": "24h" },
+    { "type": "text", "id": "stat_3_label", "label": "Stat 3 — Etichetta", "default": "Risposta" },
+    { "type": "color", "id": "stat_value_color", "label": "Colore valori", "default": "#FFFFFF" },
+    { "type": "color", "id": "stat_label_color", "label": "Colore etichette", "default": "#FFFFFF80" },
+
+    { "type": "header", "content": "✅ Pill di Fiducia" },
+    { "type": "checkbox", "id": "show_trust", "label": "Mostra pill", "default": true },
+    { "type": "checkbox", "id": "trust_show_icon", "label": "Mostra icona check", "default": true },
+    { "type": "text", "id": "trust_1", "label": "Pill 1", "default": "Preventivo Gratuito" },
+    { "type": "text", "id": "trust_2", "label": "Pill 2", "default": "Risposta in 24h" },
+    { "type": "text", "id": "trust_3", "label": "Pill 3", "default": "Garanzia 100%" },
+    { "type": "text", "id": "trust_4", "label": "Pill 4 (opzionale)", "placeholder": "Altro vantaggio" },
+    { "type": "color", "id": "trust_pill_bg", "label": "Sfondo pill", "default": "#FFFFFF14" },
+    { "type": "color", "id": "trust_pill_border", "label": "Bordo pill", "default": "#FFFFFF24" },
+    { "type": "color", "id": "trust_pill_text", "label": "Testo pill", "default": "#FFFFFFD9" },
+    { "type": "color", "id": "trust_pill_icon", "label": "Colore icona", "default": "#2F6F57" },
+    {
+      "type": "range",
+      "id": "trust_pill_radius",
+      "label": "Raggio pill (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 100
+    },
+
+    { "type": "header", "content": "⭐ Prova Sociale" },
+    { "type": "checkbox", "id": "show_social_proof", "label": "Mostra avatars + stelle", "default": true },
+    { "type": "image_picker", "id": "review_img_1", "label": "Foto avatar 1" },
+    { "type": "color", "id": "avatar_1_bg", "label": "Sfondo avatar 1", "default": "#5DA88A" },
+    { "type": "image_picker", "id": "review_img_2", "label": "Foto avatar 2" },
+    { "type": "color", "id": "avatar_2_bg", "label": "Sfondo avatar 2", "default": "#A8D5C2" },
+    { "type": "image_picker", "id": "review_img_3", "label": "Foto avatar 3" },
+    { "type": "color", "id": "avatar_3_bg", "label": "Sfondo avatar 3", "default": "#2F6F57" },
+    { "type": "image_picker", "id": "review_img_4", "label": "Foto avatar 4" },
+    { "type": "color", "id": "avatar_4_bg", "label": "Sfondo avatar 4", "default": "#7BBFAB" },
+    { "type": "range", "id": "stars_count", "label": "Numero stelle", "min": 1, "max": 5, "step": 1, "default": 5 },
+    { "type": "color", "id": "stars_color", "label": "Colore stelle", "default": "#F0A800" },
+    { "type": "text", "id": "rating_text", "label": "Testo rating", "default": "4.9/5" },
+    { "type": "text", "id": "proof_text", "label": "Testo prova sociale", "default": "Oltre 500 clienti soddisfatti" },
+    { "type": "color", "id": "proof_label_color", "label": "Colore testo prova", "default": "#A8C8BC" },
+
+    { "type": "header", "content": "💬 Citazione" },
+    { "type": "checkbox", "id": "show_quote", "label": "Mostra citazione", "default": false },
+    {
+      "type": "textarea",
+      "id": "quote_text",
+      "label": "Testo citazione",
+      "default": "Servizio eccellente! Risultati impeccabili."
+    },
+    { "type": "color", "id": "quote_text_color", "label": "Colore testo", "default": "#FFFFFFCC" },
+    { "type": "color", "id": "quote_bg", "label": "Sfondo", "default": "#FFFFFF0A" },
+    { "type": "color", "id": "quote_accent", "label": "Colore bordo", "default": "#2F6F57" },
+    { "type": "range", "id": "quote_radius", "label": "Raggio (px)", "min": 0, "max": 20, "step": 2, "default": 10 },
+    { "type": "text", "id": "quote_author_name", "label": "Nome autore", "default": "Laura M." },
+    { "type": "color", "id": "quote_name_color", "label": "Colore nome", "default": "#FFFFFF" },
+    { "type": "text", "id": "quote_author_role", "label": "Ruolo autore", "default": "Cliente verificata" },
+    { "type": "color", "id": "quote_role_color", "label": "Colore ruolo", "default": "#FFFFFF80" },
+    { "type": "image_picker", "id": "quote_author_img", "label": "Foto autore" },
+    { "type": "color", "id": "quote_avatar_bg", "label": "Sfondo avatar", "default": "#2F6F57" },
+
+    { "type": "header", "content": "─── Divisore ───" },
+    { "type": "checkbox", "id": "show_divider", "label": "Mostra divisore", "default": true },
+    { "type": "color", "id": "divider_color", "label": "Colore", "default": "#FFFFFF26" },
+    {
+      "type": "range",
+      "id": "divider_height",
+      "label": "Altezza (px)",
+      "min": 100,
+      "max": 500,
+      "step": 20,
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "divider_opacity",
+      "label": "Opacità (%)",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    },
+
+    { "type": "header", "content": "🚨 Badge Urgenza" },
+    { "type": "checkbox", "id": "show_urgency_badge", "label": "Mostra urgenza", "default": false },
+    { "type": "text", "id": "urgency_text", "label": "Testo urgenza", "default": "⏳ Solo 5 slot disponibili!" },
+    { "type": "text", "id": "urgency_icon", "label": "Emoji icona", "default": "⏳" },
+    { "type": "color", "id": "urgency_bg", "label": "Sfondo", "default": "#FEF3C7" },
+    { "type": "color", "id": "urgency_text_color", "label": "Testo", "default": "#92400E" },
+    { "type": "color", "id": "urgency_border", "label": "Bordo", "default": "#FCD34D" },
+    { "type": "range", "id": "urgency_radius", "label": "Raggio (px)", "min": 0, "max": 20, "step": 2, "default": 8 },
+
+    { "type": "header", "content": "📋 Header Modulo" },
+    { "type": "checkbox", "id": "show_form_header", "label": "Mostra header", "default": true },
+    { "type": "checkbox", "id": "show_form_header_icon", "label": "Mostra icona", "default": true },
+    { "type": "text", "id": "form_title", "label": "Titolo modulo", "default": "Preventivo Gratuito" },
+    {
+      "type": "range",
+      "id": "form_title_size",
+      "label": "Dim. titolo (px)",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "form_title_weight",
+      "label": "Peso titolo",
+      "options": [
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extrabold" },
+        { "value": "900", "label": "Black" }
+      ],
+      "default": "800"
+    },
+    { "type": "color", "id": "form_title_color", "label": "Colore titolo", "default": "#FFFFFF" },
+    {
+      "type": "text",
+      "id": "form_subtitle",
+      "label": "Sottotitolo",
+      "default": "Risposta entro 24 ore · Nessun impegno"
+    },
+    {
+      "type": "range",
+      "id": "form_subtitle_size",
+      "label": "Dim. sottotitolo (px)",
+      "min": 9,
+      "max": 14,
+      "step": 1,
+      "default": 11
+    },
+    { "type": "color", "id": "form_subtitle_color", "label": "Colore sottotitolo", "default": "#FFFFFF80" },
+    { "type": "color", "id": "form_icon_bg", "label": "Sfondo icona", "default": "#2F6F57" },
+    { "type": "color", "id": "form_icon_color", "label": "Colore icona", "default": "#FFFFFF" },
+    {
+      "type": "range",
+      "id": "form_icon_radius",
+      "label": "Raggio icona (px)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 10
+    },
+    { "type": "color", "id": "form_header_border", "label": "Bordo separatore", "default": "#FFFFFF1A" },
+    {
+      "type": "range",
+      "id": "form_header_mb",
+      "label": "Margine header (px)",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "default": 22
+    },
+
+    { "type": "header", "content": "🗃️ Contenitore Modulo" },
+    { "type": "color", "id": "form_bg", "label": "Sfondo", "default": "#FFFFFF0F" },
+    { "type": "color", "id": "form_border_color", "label": "Bordo", "default": "#FFFFFF1F" },
+    {
+      "type": "range",
+      "id": "form_wrap_radius",
+      "label": "Raggio (px)",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "default": 20
+    },
+    { "type": "range", "id": "form_padding", "label": "Padding (px)", "min": 12, "max": 48, "step": 2, "default": 28 },
+
+    { "type": "header", "content": "🔤 Campi Input" },
+    { "type": "checkbox", "id": "show_field_icons", "label": "Icone nei campi", "default": true },
+    { "type": "color", "id": "field_bg", "label": "Sfondo campo", "default": "#FFFFFF12" },
+    { "type": "color", "id": "field_border_color", "label": "Bordo campo", "default": "#FFFFFF1F" },
+    { "type": "color", "id": "field_text_color", "label": "Testo campo", "default": "#FFFFFF" },
+    { "type": "color", "id": "field_placeholder_color", "label": "Placeholder", "default": "#FFFFFF4D" },
+    { "type": "color", "id": "field_focus_color", "label": "Colore focus", "default": "#2F6F57B3" },
+    { "type": "color", "id": "field_icon_color", "label": "Colore icone", "default": "#FFFFFF59" },
+    { "type": "range", "id": "field_radius", "label": "Raggio (px)", "min": 0, "max": 20, "step": 1, "default": 10 },
+    {
+      "type": "range",
+      "id": "label_font_size",
+      "label": "Dim. etichette (px)",
+      "min": 9,
+      "max": 14,
+      "step": 1,
+      "default": 11
+    },
+    { "type": "color", "id": "label_color", "label": "Colore etichette", "default": "#FFFFFF99" },
+    { "type": "checkbox", "id": "show_required_asterisk", "label": "Asterisco obbligatorio", "default": true },
+    { "type": "color", "id": "required_color", "label": "Colore asterisco", "default": "#EF4444" },
+
+    { "type": "header", "content": "📝 Testi Campi" },
+    { "type": "checkbox", "id": "show_name_phone_row", "label": "Nome + Tel su una riga", "default": true },
+    { "type": "text", "id": "label_name", "label": "Etichetta Nome", "default": "Nome" },
+    { "type": "text", "id": "placeholder_name", "label": "Placeholder Nome", "default": "Mario Rossi" },
+    { "type": "text", "id": "label_phone", "label": "Etichetta Telefono", "default": "Telefono" },
+    { "type": "text", "id": "placeholder_phone", "label": "Placeholder Telefono", "default": "+39 333 000 0000" },
+    { "type": "text", "id": "label_email", "label": "Etichetta Email", "default": "Email" },
+    { "type": "text", "id": "placeholder_email", "label": "Placeholder Email", "default": "mario@email.com" },
+
+    { "type": "header", "content": "🗂️ Select Servizio" },
+    { "type": "checkbox", "id": "show_service_select", "label": "Mostra select servizio", "default": true },
+    { "type": "text", "id": "label_service", "label": "Etichetta", "default": "Tipo di Servizio" },
+    { "type": "text", "id": "service_placeholder", "label": "Placeholder", "default": "Seleziona servizio..." },
+    { "type": "color", "id": "select_option_bg", "label": "Sfondo opzioni", "default": "#1F3D36" },
+    { "type": "color", "id": "select_arrow_color", "label": "Colore freccia", "default": "#FFFFFF66" },
+    { "type": "text", "id": "service_1", "label": "Servizio 1", "default": "Pulizia Casa" },
+    { "type": "text", "id": "service_2", "label": "Servizio 2", "default": "Pulizia Uffici" },
+    { "type": "text", "id": "service_3", "label": "Servizio 3", "default": "Pulizia Profonda" },
+    { "type": "text", "id": "service_4", "label": "Servizio 4", "default": "Lavaggio Divani & Tappeti" },
+    { "type": "text", "id": "service_5", "label": "Servizio 5", "default": "Sanificazione Ambienti" },
+    { "type": "text", "id": "service_6", "label": "Servizio 6", "placeholder": "Altro servizio" },
+
+    { "type": "header", "content": "📅 Campo Data & Messaggio" },
+    { "type": "checkbox", "id": "show_date_field", "label": "Campo data", "default": false },
+    { "type": "text", "id": "label_date", "label": "Etichetta data", "default": "Data Preferita" },
+    { "type": "checkbox", "id": "show_message", "label": "Campo messaggio", "default": false },
+    { "type": "text", "id": "label_message", "label": "Etichetta messaggio", "default": "Note (opzionale)" },
+    {
+      "type": "text",
+      "id": "placeholder_message",
+      "label": "Placeholder messaggio",
+      "default": "Descrivi le tue esigenze..."
+    },
+    { "type": "range", "id": "textarea_rows", "label": "Righe textarea", "min": 1, "max": 8, "step": 1, "default": 2 },
+    {
+      "type": "range",
+      "id": "textarea_max_chars",
+      "label": "Max caratteri (0=∞)",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 0
+    },
+
+    { "type": "header", "content": "🔒 Privacy" },
+    { "type": "checkbox", "id": "show_privacy", "label": "Mostra checkbox", "default": true },
+    { "type": "text", "id": "privacy_text", "label": "Testo prima link", "default": "Accetto la" },
+    { "type": "text", "id": "privacy_link_text", "label": "Testo link", "default": "Privacy Policy" },
+    { "type": "url", "id": "privacy_url", "label": "URL Privacy Policy" },
+    { "type": "color", "id": "privacy_text_color", "label": "Colore testo", "default": "#FFFFFF80" },
+    { "type": "color", "id": "privacy_link_color", "label": "Colore link", "default": "#FFFFFFBF" },
+    { "type": "color", "id": "privacy_box_bg", "label": "Sfondo checkbox", "default": "#FFFFFF0F" },
+    { "type": "color", "id": "privacy_box_border", "label": "Bordo checkbox", "default": "#FFFFFF40" },
+    {
+      "type": "range",
+      "id": "privacy_box_size",
+      "label": "Dimensione (px)",
+      "min": 14,
+      "max": 26,
+      "step": 2,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "privacy_box_radius",
+      "label": "Raggio (px)",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "privacy_font_size",
+      "label": "Dim. testo (px)",
+      "min": 9,
+      "max": 15,
+      "step": 1,
+      "default": 11
+    },
+
+    { "type": "header", "content": "🔘 Pulsante Submit" },
+    { "type": "text", "id": "btn_text", "label": "Testo", "default": "Richiedi Preventivo Gratuito" },
+    { "type": "color", "id": "btn_bg", "label": "Sfondo", "default": "#2F6F57" },
+    { "type": "color", "id": "btn_fg", "label": "Colore testo", "default": "#FFFFFF" },
+    { "type": "range", "id": "btn_radius", "label": "Raggio (px)", "min": 0, "max": 50, "step": 2, "default": 10 },
+    {
+      "type": "range",
+      "id": "btn_font_size",
+      "label": "Dim. font (px)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "btn_font_weight",
+      "label": "Peso font",
+      "options": [
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extrabold" },
+        { "value": "900", "label": "Black" }
+      ],
+      "default": "800"
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_y",
+      "label": "Padding Y (px)",
+      "min": 8,
+      "max": 28,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_x",
+      "label": "Padding X (px)",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    { "type": "checkbox", "id": "show_btn_shadow", "label": "Ombra pulsante", "default": true },
+    { "type": "range", "id": "btn_shadow_y", "label": "Ombra Y (px)", "min": 0, "max": 40, "step": 2, "default": 12 },
+    {
+      "type": "range",
+      "id": "btn_shadow_blur",
+      "label": "Ombra blur (px)",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 24
+    },
+    { "type": "color", "id": "btn_shadow_color", "label": "Colore ombra", "default": "#2F6F5766" },
+    { "type": "checkbox", "id": "show_btn_icon", "label": "Icona freccia", "default": true },
+    { "type": "text", "id": "btn_note", "label": "Nota sotto pulsante", "default": "Gratuito · Nessun impegno · 24h" },
+    { "type": "color", "id": "submit_note_color", "label": "Colore nota", "default": "#FFFFFF73" },
+    {
+      "type": "range",
+      "id": "btn_note_font_size",
+      "label": "Dim. nota (px)",
+      "min": 9,
+      "max": 14,
+      "step": 1,
+      "default": 11
+    },
+    { "type": "checkbox", "id": "show_btn_note_icon", "label": "Icona stellina nota", "default": true },
+    { "type": "color", "id": "submit_note_icon_color", "label": "Colore icona nota", "default": "#F0A800" },
+
+    { "type": "header", "content": "🛡️ Micro Garanzie" },
+    { "type": "checkbox", "id": "show_micro_guarantees", "label": "Mostra garanzie", "default": false },
+    { "type": "text", "id": "mg_1", "label": "Garanzia 1", "default": "Nessuna carta di credito" },
+    { "type": "text", "id": "mg_1_icon", "label": "Emoji 1", "default": "🔒" },
+    { "type": "text", "id": "mg_2", "label": "Garanzia 2", "default": "Cancella quando vuoi" },
+    { "type": "text", "id": "mg_2_icon", "label": "Emoji 2", "default": "✓" },
+    { "type": "text", "id": "mg_3", "label": "Garanzia 3", "default": "100% sicuro" },
+    { "type": "text", "id": "mg_3_icon", "label": "Emoji 3", "default": "🛡️" },
+    { "type": "color", "id": "mg_text_color", "label": "Colore testo", "default": "#FFFFFF66" },
+    {
+      "type": "range",
+      "id": "mg_font_size",
+      "label": "Dim. testo (px)",
+      "min": 9,
+      "max": 14,
+      "step": 1,
+      "default": 11
+    },
+
+    { "type": "header", "content": "✅ Stato Successo" },
+    { "type": "text", "id": "success_title", "label": "Titolo", "default": "Richiesta Inviata!" },
+    {
+      "type": "range",
+      "id": "success_title_size",
+      "label": "Dim. titolo (px)",
+      "min": 14,
+      "max": 28,
+      "step": 2,
+      "default": 20
+    },
+    { "type": "color", "id": "success_title_color", "label": "Colore titolo", "default": "#FFFFFF" },
+    { "type": "textarea", "id": "success_text", "label": "Testo", "default": "Ti contatteremo entro 24 ore." },
+    {
+      "type": "range",
+      "id": "success_text_size",
+      "label": "Dim. testo (px)",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "default": 14
+    },
+    { "type": "color", "id": "success_text_color", "label": "Colore testo", "default": "#FFFFFF99" },
+    { "type": "color", "id": "success_icon_color", "label": "Colore icona", "default": "#2F6F57" },
+    { "type": "color", "id": "success_bg", "label": "Sfondo pannello", "default": "#00000000" },
+    { "type": "range", "id": "success_radius", "label": "Raggio (px)", "min": 0, "max": 24, "step": 2, "default": 0 },
+    {
+      "type": "range",
+      "id": "success_padding",
+      "label": "Padding (px)",
+      "min": 12,
+      "max": 56,
+      "step": 4,
+      "default": 32
+    },
+    { "type": "text", "id": "success_cta_text", "label": "Testo CTA post-invio", "placeholder": "Scopri i servizi →" },
+    { "type": "url", "id": "success_cta_url", "label": "URL CTA post-invio" },
+    { "type": "color", "id": "success_cta_bg", "label": "Sfondo CTA", "default": "#2F6F57" },
+    { "type": "color", "id": "success_cta_text_color", "label": "Testo CTA", "default": "#FFFFFF" },
+
+    { "type": "header", "content": "⚙️ Impostazioni Form" },
+    {
+      "type": "checkbox",
+      "id": "use_shopify_form",
+      "label": "Usa form Shopify",
+      "default": true,
+      "info": "Invia al sistema contatti nativo Shopify."
+    },
+    { "type": "checkbox", "id": "use_honeypot", "label": "Anti-spam honeypot", "default": true },
+    { "type": "text", "id": "form_action", "label": "URL custom endpoint", "placeholder": "https://..." }
+  ],
+  "presets": [{ "name": "🚀 CTA — Impact Banner", "category": "CTA & Conversion" }]
+}
+{% endschema %}
